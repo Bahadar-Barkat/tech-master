@@ -21,6 +21,7 @@ export type StoreProduct = {
   description: string;
   image: string;
   category: ProductCategoryKey;
+  quantity: number;
   sortOrder: number;
 };
 
@@ -39,6 +40,7 @@ const staticDisplays: StoreProduct[] = [
     description: "A practical smaller screen for bedrooms, shops and everyday viewing.",
     image: "/images/display-32.jpg",
     category: "DISPLAYS",
+    quantity: 0,
     sortOrder: 1,
   },
   {
@@ -47,6 +49,7 @@ const staticDisplays: StoreProduct[] = [
     description: "A balanced mid-size display for living rooms and offices.",
     image: "/images/display-42.jpg",
     category: "DISPLAYS",
+    quantity: 0,
     sortOrder: 2,
   },
   {
@@ -55,6 +58,7 @@ const staticDisplays: StoreProduct[] = [
     description: "A larger screen option for bigger rooms — ask for current stock.",
     image: "/images/display-50.jpg",
     category: "DISPLAYS",
+    quantity: 0,
     sortOrder: 3,
   },
 ];
@@ -76,6 +80,7 @@ function staticByCategory(category: ProductCategoryKey): StoreProduct[] {
     description: "",
     image: item.image,
     category,
+    quantity: 0,
     sortOrder: index + 1,
   }));
 }
@@ -100,6 +105,7 @@ export async function getProductsByCategory(
       description: row.description,
       image: row.image,
       category: row.category as ProductCategoryKey,
+      quantity: row.quantity,
       sortOrder: row.sortOrder,
     }));
   } catch (error) {
@@ -126,6 +132,7 @@ export async function getAllActiveProducts(): Promise<StoreProduct[]> {
       description: row.description,
       image: row.image,
       category: row.category as ProductCategoryKey,
+      quantity: row.quantity,
       sortOrder: row.sortOrder,
     }));
   } catch (error) {
@@ -135,7 +142,12 @@ export async function getAllActiveProducts(): Promise<StoreProduct[]> {
 }
 
 export function toGalleryItems(products: StoreProduct[]) {
-  return products.map((p) => ({ name: p.name, image: p.image }));
+  return products.map((p) => ({
+    name: p.name,
+    image: p.image,
+    description: p.description,
+    quantity: p.quantity,
+  }));
 }
 
 export function categoryHref(category: ProductCategoryKey) {

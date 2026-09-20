@@ -59,6 +59,7 @@ export async function POST(request: Request) {
   const description = String(body.description || "").trim();
   const image = String(body.image || "").trim();
   const category = String(body.category || "");
+  const quantity = Number(body.quantity ?? 0);
   const sortOrder = Number(body.sortOrder ?? 0);
 
   if (!name || !image || !isCategory(category)) {
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
       description,
       image,
       category: category as ProductCategory,
+      quantity: Number.isFinite(quantity) && quantity >= 0 ? Math.floor(quantity) : 0,
       sortOrder: Number.isFinite(sortOrder) ? sortOrder : 0,
       active: true,
     },

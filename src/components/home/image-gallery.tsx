@@ -52,7 +52,7 @@ export function ImageGallery({
               className="basis-[78%] pl-2 sm:basis-[48%] sm:pl-3 md:basis-[36%] lg:basis-[28%] xl:basis-[22%]"
             >
               <article
-                className={`product-card group/card overflow-hidden rounded-lg border ${
+                className={`product-card group/card flex h-full flex-col overflow-hidden rounded-lg border ${
                   dark ? "border-background/15 bg-background/5" : "border-border bg-card"
                 }`}
               >
@@ -66,14 +66,32 @@ export function ImageGallery({
                     className="object-contain p-2 transition-transform duration-500 group-hover/card:scale-[1.03]"
                   />
                 </div>
-                <div className="px-3 py-2.5 sm:px-4 sm:py-3">
+                <div className="flex flex-1 flex-col px-3 py-2.5 sm:px-4 sm:py-3">
                   <h3
-                    className={`truncate text-xs font-bold sm:text-sm ${
+                    className={`text-xs font-bold leading-snug sm:text-sm ${
                       dark ? "text-background" : "text-foreground"
                     }`}
                   >
                     {item.name}
                   </h3>
+                  {item.description ? (
+                    <p
+                      className={`mt-1 line-clamp-2 text-[11px] leading-relaxed sm:text-xs ${
+                        dark ? "text-background/70" : "text-muted-foreground"
+                      }`}
+                    >
+                      {item.description}
+                    </p>
+                  ) : null}
+                  {typeof item.quantity === "number" && item.quantity > 0 ? (
+                    <p
+                      className={`mt-1.5 text-[11px] font-semibold sm:text-xs ${
+                        dark ? "text-accent-sky" : "text-accent-blue"
+                      }`}
+                    >
+                      Qty available: {item.quantity}
+                    </p>
+                  ) : null}
                 </div>
               </article>
             </CarouselItem>

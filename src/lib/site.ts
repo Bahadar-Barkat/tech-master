@@ -268,6 +268,8 @@ export const featuredCategories = [
 export type GalleryItem = {
   name: string;
   image: string;
+  description?: string;
+  quantity?: number;
 };
 
 /** Image-first galleries — unique photos per category, max 10 each. */

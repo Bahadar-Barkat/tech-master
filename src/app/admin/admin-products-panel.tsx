@@ -11,6 +11,7 @@ type AdminProduct = {
   description: string;
   image: string;
   category: ProductCategoryKey;
+  quantity: number;
   sortOrder: number;
   active: boolean;
 };
@@ -27,6 +28,7 @@ const emptyForm = {
   name: "",
   description: "",
   image: "",
+  quantity: "0",
   sortOrder: "0",
 };
 
@@ -83,6 +85,7 @@ export function AdminProductsPanel({ email }: Props) {
       name: product.name,
       description: product.description || "",
       image: product.image,
+      quantity: String(product.quantity ?? 0),
       sortOrder: String(product.sortOrder ?? 0),
     });
   }
@@ -118,6 +121,7 @@ export function AdminProductsPanel({ email }: Props) {
       description: form.description.trim(),
       image: form.image.trim(),
       category: tab,
+      quantity: Number(form.quantity) || 0,
       sortOrder: Number(form.sortOrder) || 0,
     };
 
@@ -242,9 +246,32 @@ export function AdminProductsPanel({ email }: Props) {
                 value={form.description}
                 onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-                placeholder="Shown on Displays cards"
+                placeholder="Shown on the public website under the product name"
               />
             </label>
+
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block text-sm font-medium">
+                Quantity
+                <input
+                  type="number"
+                  min={0}
+                  value={form.quantity}
+                  onChange={(e) => setForm((p) => ({ ...p, quantity: e.target.value }))}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                  placeholder="0"
+                />
+              </label>
+              <label className="block text-sm font-medium">
+                Sort order
+                <input
+                  type="number"
+                  value={form.sortOrder}
+                  onChange={(e) => setForm((p) => ({ ...p, sortOrder: e.target.value }))}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                />
+              </label>
+            </div>
 
             <div className="space-y-2">
               <p className="text-sm font-medium">Product image</p>
@@ -281,16 +308,6 @@ export function AdminProductsPanel({ email }: Props) {
                 <p className="text-xs text-slate-500">No image selected yet.</p>
               )}
             </div>
-
-            <label className="block text-sm font-medium">
-              Sort order
-              <input
-                type="number"
-                value={form.sortOrder}
-                onChange={(e) => setForm((p) => ({ ...p, sortOrder: e.target.value }))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-              />
-            </label>
           </div>
 
           {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
@@ -355,7 +372,9 @@ export function AdminProductsPanel({ email }: Props) {
                         {product.description}
                       </p>
                     ) : null}
-                    <p className="mt-1 text-[11px] text-slate-400">Order: {product.sortOrder}</p>
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      Qty: {product.quantity ?? 0} · Order: {product.sortOrder}
+                    </p>
                     <div className="mt-2 flex gap-2">
                       <button
                         type="button"

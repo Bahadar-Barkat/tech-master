@@ -53,6 +53,11 @@ export default async function DisplaysPage() {
                     {item.description ||
                       "Ask the store for current availability and pricing."}
                   </p>
+                  {item.quantity > 0 ? (
+                    <p className="mt-2 text-sm font-semibold text-accent-blue">
+                      Qty available: {item.quantity}
+                    </p>
+                  ) : null}
                   <Button asChild className="mt-5 w-full">
                     <a
                       href={whatsappUrl(
