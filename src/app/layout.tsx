@@ -35,6 +35,8 @@ export const viewport: Viewport = {
 
 // Always fetch live products from DB (admin changes must appear on public site)
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

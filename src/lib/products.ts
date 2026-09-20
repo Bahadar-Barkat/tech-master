@@ -1,4 +1,5 @@
 import type { ProductCategory } from "@prisma/client";
+import { unstable_noStore as noStore } from "next/cache";
 import {
   accessoryGallery,
   laptopGallery,
@@ -82,6 +83,7 @@ function staticByCategory(category: ProductCategoryKey): StoreProduct[] {
 export async function getProductsByCategory(
   category: ProductCategoryKey,
 ): Promise<StoreProduct[]> {
+  noStore();
   if (!hasDatabase()) return staticByCategory(category);
 
   try {
@@ -107,6 +109,7 @@ export async function getProductsByCategory(
 }
 
 export async function getAllActiveProducts(): Promise<StoreProduct[]> {
+  noStore();
   if (!hasDatabase()) {
     return PRODUCT_TABS.flatMap((tab) => staticByCategory(tab.key));
   }

@@ -14,9 +14,11 @@ function createClient() {
     });
   }
 
-  // HTTP avoids Windows ws/bufferutil crashes. DateTime columns must be
-  // omitted from selects (known PrismaNeonHTTP bug) — see product queries.
-  const sql = neon(connectionString);
+  // Neon HTTP uses fetch — Next.js caches fetch by default, which made
+  // public pages show stale products after admin updates. Always bypass cache.
+  const sql = neon(connectionString, {
+    fetchOptions: { cache: "no-store" },
+  });
   const adapter = new PrismaNeonHTTP(sql);
   return new PrismaClient({
     adapter,
