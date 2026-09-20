@@ -33,6 +33,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Always fetch live products from DB (admin changes must appear on public site)
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={sourceSans.variable}>

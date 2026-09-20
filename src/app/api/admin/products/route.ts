@@ -3,6 +3,7 @@ import type { ProductCategory } from "@prisma/client";
 import { getSession } from "@/lib/auth";
 import { hasDatabase, prisma, productSelect } from "@/lib/db";
 import type { ProductCategoryKey } from "@/lib/products";
+import { revalidateStorefront } from "@/lib/revalidate";
 
 const CATEGORIES: ProductCategoryKey[] = [
   "LAPTOPS",
@@ -79,5 +80,6 @@ export async function POST(request: Request) {
     select: productSelect,
   });
 
+  revalidateStorefront();
   return NextResponse.json({ product }, { status: 201 });
 }

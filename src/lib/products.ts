@@ -91,8 +91,7 @@ export async function getProductsByCategory(
       select: productSelect,
     });
 
-    if (rows.length === 0) return staticByCategory(category);
-
+    // DB connected: trust the database catalog (no static fallback)
     return rows.map((row) => ({
       id: row.id,
       name: row.name,
@@ -101,7 +100,8 @@ export async function getProductsByCategory(
       category: row.category as ProductCategoryKey,
       sortOrder: row.sortOrder,
     }));
-  } catch {
+  } catch (error) {
+    console.error(`[products] Failed to load ${category}`, error);
     return staticByCategory(category);
   }
 }
@@ -117,9 +117,6 @@ export async function getAllActiveProducts(): Promise<StoreProduct[]> {
       orderBy: [{ category: "asc" }, { sortOrder: "asc" }, { id: "asc" }],
       select: productSelect,
     });
-    if (rows.length === 0) {
-      return PRODUCT_TABS.flatMap((tab) => staticByCategory(tab.key));
-    }
     return rows.map((row) => ({
       id: row.id,
       name: row.name,
@@ -128,7 +125,8 @@ export async function getAllActiveProducts(): Promise<StoreProduct[]> {
       category: row.category as ProductCategoryKey,
       sortOrder: row.sortOrder,
     }));
-  } catch {
+  } catch (error) {
+    console.error("[products] Failed to load catalog", error);
     return PRODUCT_TABS.flatMap((tab) => staticByCategory(tab.key));
   }
 }

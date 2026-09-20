@@ -3,6 +3,7 @@ import type { ProductCategory } from "@prisma/client";
 import { getSession } from "@/lib/auth";
 import { hasDatabase, prisma, productSelect } from "@/lib/db";
 import type { ProductCategoryKey } from "@/lib/products";
+import { revalidateStorefront } from "@/lib/revalidate";
 
 const CATEGORIES: ProductCategoryKey[] = [
   "LAPTOPS",
@@ -62,6 +63,7 @@ export async function PATCH(request: Request, { params }: Params) {
       data,
       select: productSelect,
     });
+    revalidateStorefront();
     return NextResponse.json({ product });
   } catch {
     return NextResponse.json({ error: "Product not found." }, { status: 404 });
@@ -78,6 +80,7 @@ export async function DELETE(_request: Request, { params }: Params) {
   const { id } = await params;
   try {
     await prisma.product.delete({ where: { id } });
+    revalidateStorefront();
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Product not found." }, { status: 404 });
