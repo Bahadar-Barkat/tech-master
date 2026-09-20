@@ -180,18 +180,18 @@ export function AdminProductsPanel({ email }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
-      <header className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+      <header className="mb-6 flex items-start justify-between gap-3 sm:mb-8 sm:items-center">
+        <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
             Admin Panel
           </p>
           <h1 className="text-2xl font-bold sm:text-3xl">Manage Products</h1>
-          <p className="mt-1 text-sm text-slate-500">{email}</p>
+          <p className="mt-1 truncate text-sm text-slate-500">{email}</p>
         </div>
         <button
           type="button"
           onClick={() => void logout()}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50"
+          className="shrink-0 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-700"
         >
           Log out
         </button>
@@ -217,7 +217,7 @@ export function AdminProductsPanel({ email }: Props) {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[340px_1fr] lg:items-start">
         <form
           onSubmit={onSubmit}
           className="h-fit rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
@@ -332,8 +332,8 @@ export function AdminProductsPanel({ email }: Props) {
           </div>
         </form>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
+        <section className="flex max-h-[min(70vh,720px)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:max-h-[min(75vh,780px)]">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5 sm:py-4">
             <h2 className="text-lg font-bold">
               {TABS.find((t) => t.key === tab)?.label} ({filtered.length})
             </h2>
@@ -346,56 +346,60 @@ export function AdminProductsPanel({ email }: Props) {
             </button>
           </div>
 
-          {loading ? (
-            <p className="text-sm text-slate-500">Loading products…</p>
-          ) : filtered.length === 0 ? (
-            <p className="text-sm text-slate-500">No products in this tab yet. Add one on the left.</p>
-          ) : (
-            <ul className="space-y-3">
-              {filtered.map((product) => (
-                <li
-                  key={product.id}
-                  className="flex gap-3 rounded-lg border border-slate-200 p-3"
-                >
-                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-slate-100">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      className="object-contain p-1"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{product.name}</p>
-                    {product.description ? (
-                      <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">
-                        {product.description}
-                      </p>
-                    ) : null}
-                    <p className="mt-1 text-[11px] text-slate-400">
-                      Qty: {product.quantity ?? 0} · Order: {product.sortOrder}
-                    </p>
-                    <div className="mt-2 flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => startEdit(product)}
-                        className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void onDelete(product.id, product.name)}
-                        className="rounded-md border border-red-300 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
-                      >
-                        Delete
-                      </button>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5 sm:py-4">
+            {loading ? (
+              <p className="text-sm text-slate-500">Loading products…</p>
+            ) : filtered.length === 0 ? (
+              <p className="text-sm text-slate-500">
+                No products in this tab yet. Add one on the left.
+              </p>
+            ) : (
+              <ul className="space-y-3">
+                {filtered.map((product) => (
+                  <li
+                    key={product.id}
+                    className="flex gap-3 rounded-lg border border-slate-200 p-3"
+                  >
+                    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-slate-100">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        className="object-contain p-1"
+                      />
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-semibold">{product.name}</p>
+                      {product.description ? (
+                        <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">
+                          {product.description}
+                        </p>
+                      ) : null}
+                      <p className="mt-1 text-[11px] text-slate-400">
+                        Qty: {product.quantity ?? 0} · Order: {product.sortOrder}
+                      </p>
+                      <div className="mt-2 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => startEdit(product)}
+                          className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void onDelete(product.id, product.name)}
+                          className="rounded-md border border-red-300 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       </div>
     </div>
