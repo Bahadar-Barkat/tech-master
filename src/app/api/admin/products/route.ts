@@ -1,0 +1,83 @@
+import { NextResponse } from "next/server";
+import type { ProductCategory } from "@prisma/client";
+import { getSession } from "@/lib/auth";
+import { hasDatabase, prisma, productSelect } from "@/lib/db";
+import type { ProductCategoryKey } from "@/lib/products";
+
+const CATEGORIES: ProductCategoryKey[] = [
+  "LAPTOPS",
+  "COMPUTERS",
+  "ACCESSORIES",
+  "SPARE_PARTS",
+  "DISPLAYS",
+];
+
+function isCategory(value: string): value is ProductCategoryKey {
+  return CATEGORIES.includes(value as ProductCategoryKey);
+}
+
+async function requireAdmin() {
+  const session = await getSession();
+  if (!session) return null;
+  return session;
+}
+
+export async function GET(request: Request) {
+  const session = await requireAdmin();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasDatabase()) {
+    return NextResponse.json({ error: "Database not connected" }, { status: 503 });
+  }
+
+  const { searchParams } = new URL(request.url);
+  const category = searchParams.get("category");
+
+  const where =
+    category && isCategory(category)
+      ? { category: category as ProductCategory }
+      : undefined;
+
+  const products = await prisma.product.findMany({
+    where,
+    orderBy: [{ category: "asc" }, { sortOrder: "asc" }, { id: "asc" }],
+    select: productSelect,
+  });
+
+  return NextResponse.json({ products });
+}
+
+export async function POST(request: Request) {
+  const session = await requireAdmin();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasDatabase()) {
+    return NextResponse.json({ error: "Database not connected" }, { status: 503 });
+  }
+
+  const body = await request.json();
+  const name = String(body.name || "").trim();
+  const description = String(body.description || "").trim();
+  const image = String(body.image || "").trim();
+  const category = String(body.category || "");
+  const sortOrder = Number(body.sortOrder ?? 0);
+
+  if (!name || !image || !isCategory(category)) {
+    return NextResponse.json(
+      { error: "Name, image and valid category are required." },
+      { status: 400 },
+    );
+  }
+
+  const product = await prisma.product.create({
+    data: {
+      name,
+      description,
+      image,
+      category: category as ProductCategory,
+      sortOrder: Number.isFinite(sortOrder) ? sortOrder : 0,
+      active: true,
+    },
+    select: productSelect,
+  });
+
+  return NextResponse.json({ product }, { status: 201 });
+}

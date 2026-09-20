@@ -1,0 +1,18 @@
+/* Hide store chrome while on admin routes (root layout still wraps) */
+body:has(.admin-shell) > header,
+body:has(.admin-shell) > footer,
+body:has(.admin-shell) > a[aria-label*="WhatsApp"],
+body:has(.admin-shell) > div.fixed.bottom-0 {
+  display: none !important;
+}
+
+body:has(.admin-shell) main {
+  padding-bottom: 0 !important;
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea,
+.admin-shell button {
+  font: inherit;
+}

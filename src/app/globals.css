@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-source-sans), ui-sans-serif, sans-serif;
+  --font-display: var(--font-source-sans), ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-sky-soft: var(--accent-sky-soft);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-soft: var(--accent-green-soft);
+  --color-on-image: var(--on-image);
+  --color-on-image-muted: var(--on-image-muted);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.99 0.004 75);
+  --foreground: oklch(0.19 0.035 252);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  /* Warm orange-red from business card */
+  --primary: oklch(0.62 0.22 35);
+  --primary-foreground: oklch(0.99 0.004 75);
+  --secondary: oklch(0.95 0.025 71);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.96 0.008 75);
+  --muted-foreground: oklch(0.48 0.025 252);
+  --accent: oklch(0.94 0.035 55);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.89 0.015 75);
+  --input: oklch(0.89 0.015 75);
+  --ring: oklch(0.62 0.22 35);
+  /* Royal blue from card "Computers" wordmark */
+  --accent-blue: oklch(0.48 0.18 255);
+  --accent-sky: oklch(0.66 0.15 235);
+  --accent-sky-soft: oklch(0.96 0.025 235);
+  /* Deep purple from card service box */
+  --accent-purple: oklch(0.48 0.2 302);
+  /* Forest green from card service box */
+  --accent-green: oklch(0.48 0.14 150);
+  --accent-green-soft: oklch(0.94 0.04 150);
+  --on-image: oklch(0.99 0 0);
+  --on-image-muted: oklch(0.9 0.01 250);
+  --footer: oklch(0.16 0.035 252);
+  --footer-foreground: oklch(0.97 0.005 75);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  img:not([data-nimg="fill"]),
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+/* Hide horizontal scrollbars on swipe rows but keep swipe */
+@utility scrollbar-thin {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .product-card:hover,
+  .service-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@utility nav-link {
+  position: relative;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  transition: color 180ms ease;
+  &:hover {
+    color: var(--foreground);
+  }
+  &[data-active="true"] {
+    color: var(--foreground);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -0.55rem;
+    height: 2px;
+    background: var(--primary);
+    transition: right 180ms ease;
+  }
+  &:hover::after,
+  &[data-active="true"]::after {
+    right: 0;
+  }
+}
+
+@utility bg-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 85% 20%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, color-mix(in oklab, var(--accent-blue) 10%, transparent), transparent 50%),
+    linear-gradient(115deg, var(--background) 0%, var(--background) 50%, var(--accent-sky-soft) 100%);
+}
+
+@utility bg-contact {
+  background: linear-gradient(125deg, var(--footer) 0%, oklch(0.22 0.06 280) 100%);
+}
+
+@utility shadow-brand {
+  box-shadow: 0 7px 20px color-mix(in oklab, var(--primary) 28%, transparent);
+}
+
+@utility shadow-card {
+  box-shadow: 0 12px 35px color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+
+@utility shadow-hero {
+  box-shadow: 0 28px 70px color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+@utility product-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+    box-shadow: 0 16px 38px color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
+
+@utility service-card {
+  background: var(--card);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--accent-green) 40%, transparent);
+    box-shadow: 0 14px 32px color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+}
+
+@utility category-scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--foreground) 94%, transparent),
+    color-mix(in oklab, var(--foreground) 5%, transparent) 75%
+  );
+}
+
+@utility dark-scrim {
+  background: linear-gradient(to top, color-mix(in oklab, var(--footer) 94%, transparent), transparent 75%);
+}
+
+@utility accent-warm {
+  border-bottom: 3px solid var(--primary);
+}
+@utility accent-sky {
+  border-bottom: 3px solid var(--accent-sky);
+}
+@utility accent-purple {
+  border-bottom: 3px solid var(--accent-purple);
+}
+@utility accent-green {
+  border-bottom: 3px solid var(--accent-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
