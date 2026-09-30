@@ -12,6 +12,7 @@ type AdminProduct = {
   image: string;
   category: ProductCategoryKey;
   quantity: number;
+  price: number;
   sortOrder: number;
   active: boolean;
 };
@@ -29,6 +30,7 @@ const emptyForm = {
   description: "",
   image: "",
   quantity: "0",
+  price: "0",
   sortOrder: "0",
 };
 
@@ -86,6 +88,7 @@ export function AdminProductsPanel({ email }: Props) {
       description: product.description || "",
       image: product.image,
       quantity: String(product.quantity ?? 0),
+      price: String(product.price ?? 0),
       sortOrder: String(product.sortOrder ?? 0),
     });
   }
@@ -122,6 +125,7 @@ export function AdminProductsPanel({ email }: Props) {
       image: form.image.trim(),
       category: tab,
       quantity: Number(form.quantity) || 0,
+      price: Number(form.price) || 0,
       sortOrder: Number(form.sortOrder) || 0,
     };
 
@@ -247,6 +251,19 @@ export function AdminProductsPanel({ email }: Props) {
                 onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
                 placeholder="Shown on the public website under the product name"
+              />
+            </label>
+
+            <label className="block text-sm font-medium">
+              Price (PKR)
+              <input
+                type="number"
+                min={0}
+                step={1}
+                value={form.price}
+                onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                placeholder="e.g. 45000"
               />
             </label>
 
@@ -376,7 +393,8 @@ export function AdminProductsPanel({ email }: Props) {
                         </p>
                       ) : null}
                       <p className="mt-1 text-[11px] text-slate-400">
-                        Qty: {product.quantity ?? 0} · Order: {product.sortOrder}
+                        Price: Rs {product.price ?? 0} · Qty: {product.quantity ?? 0} · Order:{" "}
+                        {product.sortOrder}
                       </p>
                       <div className="mt-2 flex gap-2">
                         <button

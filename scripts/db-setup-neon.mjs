@@ -83,6 +83,7 @@ async function main() {
       "image" TEXT NOT NULL,
       "category" "ProductCategory" NOT NULL,
       "quantity" INTEGER NOT NULL DEFAULT 0,
+      "price" INTEGER NOT NULL DEFAULT 0,
       "sortOrder" INTEGER NOT NULL DEFAULT 0,
       "active" BOOLEAN NOT NULL DEFAULT true,
       "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -91,6 +92,7 @@ async function main() {
   `;
 
   await sql`ALTER TABLE "Product" ADD COLUMN IF NOT EXISTS "quantity" INTEGER NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE "Product" ADD COLUMN IF NOT EXISTS "price" INTEGER NOT NULL DEFAULT 0`;
 
   await sql`CREATE INDEX IF NOT EXISTS "Product_category_sortOrder_idx" ON "Product"("category", "sortOrder")`;
 

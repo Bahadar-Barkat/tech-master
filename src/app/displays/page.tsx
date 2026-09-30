@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PageHero, SectionHeading } from "@/components/ui/section";
-import { getProductsByCategory } from "@/lib/products";
+import { getProductsByCategory, formatPkr } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -53,6 +53,9 @@ export default async function DisplaysPage() {
                     {item.description ||
                       "Ask the store for current availability and pricing."}
                   </p>
+                  {item.price > 0 ? (
+                    <p className="mt-2 text-lg font-bold">{formatPkr(item.price)}</p>
+                  ) : null}
                   {item.quantity > 0 ? (
                     <p className="mt-2 text-sm font-semibold text-accent-blue">
                       Qty available: {item.quantity}

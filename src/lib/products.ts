@@ -22,8 +22,14 @@ export type StoreProduct = {
   image: string;
   category: ProductCategoryKey;
   quantity: number;
+  price: number;
   sortOrder: number;
 };
+
+export function formatPkr(price: number) {
+  if (!Number.isFinite(price) || price <= 0) return "";
+  return `Rs ${Math.floor(price).toLocaleString("en-PK")}`;
+}
 
 export const PRODUCT_TABS: Array<{ key: ProductCategoryKey; label: string; href: string }> = [
   { key: "LAPTOPS", label: "Laptops", href: "/laptops" },
@@ -41,6 +47,7 @@ const staticDisplays: StoreProduct[] = [
     image: "/images/display-32.jpg",
     category: "DISPLAYS",
     quantity: 0,
+    price: 0,
     sortOrder: 1,
   },
   {
@@ -50,6 +57,7 @@ const staticDisplays: StoreProduct[] = [
     image: "/images/display-42.jpg",
     category: "DISPLAYS",
     quantity: 0,
+    price: 0,
     sortOrder: 2,
   },
   {
@@ -59,6 +67,7 @@ const staticDisplays: StoreProduct[] = [
     image: "/images/display-50.jpg",
     category: "DISPLAYS",
     quantity: 0,
+    price: 0,
     sortOrder: 3,
   },
 ];
@@ -81,6 +90,7 @@ function staticByCategory(category: ProductCategoryKey): StoreProduct[] {
     image: item.image,
     category,
     quantity: 0,
+    price: 0,
     sortOrder: index + 1,
   }));
 }
@@ -106,6 +116,7 @@ export async function getProductsByCategory(
       image: row.image,
       category: row.category as ProductCategoryKey,
       quantity: row.quantity,
+      price: row.price,
       sortOrder: row.sortOrder,
     }));
   } catch (error) {
@@ -133,6 +144,7 @@ export async function getAllActiveProducts(): Promise<StoreProduct[]> {
       image: row.image,
       category: row.category as ProductCategoryKey,
       quantity: row.quantity,
+      price: row.price,
       sortOrder: row.sortOrder,
     }));
   } catch (error) {
@@ -147,6 +159,7 @@ export function toGalleryItems(products: StoreProduct[]) {
     image: p.image,
     description: p.description,
     quantity: p.quantity,
+    price: p.price,
   }));
 }
 

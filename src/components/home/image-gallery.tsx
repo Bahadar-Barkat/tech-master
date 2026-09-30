@@ -83,6 +83,15 @@ export function ImageGallery({
                       {item.description}
                     </p>
                   ) : null}
+                  {typeof item.price === "number" && item.price > 0 ? (
+                    <p
+                      className={`mt-1.5 text-sm font-bold sm:text-base ${
+                        dark ? "text-background" : "text-foreground"
+                      }`}
+                    >
+                      Rs {item.price.toLocaleString("en-PK")}
+                    </p>
+                  ) : null}
                   {typeof item.quantity === "number" && item.quantity > 0 ? (
                     <p
                       className={`mt-1.5 text-[11px] font-semibold sm:text-xs ${

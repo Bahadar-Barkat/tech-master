@@ -270,6 +270,7 @@ export type GalleryItem = {
   image: string;
   description?: string;
   quantity?: number;
+  price?: number;
 };
 
 /** Image-first galleries — unique photos per category, max 10 each. */

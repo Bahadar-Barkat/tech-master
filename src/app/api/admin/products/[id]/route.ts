@@ -34,6 +34,7 @@ export async function PATCH(request: Request, { params }: Params) {
     image?: string;
     category?: ProductCategory;
     quantity?: number;
+    price?: number;
     sortOrder?: number;
     active?: boolean;
   } = {};
@@ -44,6 +45,10 @@ export async function PATCH(request: Request, { params }: Params) {
   if (body.quantity !== undefined) {
     const q = Number(body.quantity);
     data.quantity = Number.isFinite(q) && q >= 0 ? Math.floor(q) : 0;
+  }
+  if (body.price !== undefined) {
+    const p = Number(body.price);
+    data.price = Number.isFinite(p) && p >= 0 ? Math.floor(p) : 0;
   }
   if (body.sortOrder !== undefined) data.sortOrder = Number(body.sortOrder) || 0;
   if (body.active !== undefined) data.active = Boolean(body.active);

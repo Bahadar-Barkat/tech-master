@@ -44,6 +44,7 @@ export const productSelect = {
   image: true,
   category: true,
   quantity: true,
+  price: true,
   sortOrder: true,
   active: true,
 } as const;
