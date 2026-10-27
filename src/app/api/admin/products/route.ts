@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { ProductCategory } from "@prisma/client";
 import { getSession } from "@/lib/auth";
 import { hasDatabase, prisma, productSelect } from "@/lib/db";
-import type { ProductCategoryKey } from "@/lib/products";
+import { getStaticProducts, type ProductCategoryKey } from "@/lib/products";
 import { revalidateStorefront } from "@/lib/revalidate";
 
 const CATEGORIES: ProductCategoryKey[] = [
@@ -44,7 +44,26 @@ export async function GET(request: Request) {
     select: productSelect,
   });
 
-  return NextResponse.json({ products });
+  const staticProducts = getStaticProducts().filter((item) => {
+    if (category && item.category !== category) return false;
+    return !products.some(
+      (product) =>
+        product.category === item.category &&
+        (product.image === item.image || product.name.trim().toLowerCase() === item.name.toLowerCase()),
+    );
+  });
+
+  return NextResponse.json({
+    products: [
+      ...products,
+      ...staticProducts.map((product) => ({ ...product, active: true })),
+    ].sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) ||
+        a.sortOrder - b.sortOrder ||
+        a.id.localeCompare(b.id),
+    ),
+  });
 }
 
 export async function POST(request: Request) {

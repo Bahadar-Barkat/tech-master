@@ -89,7 +89,10 @@ export async function DELETE(_request: Request, { params }: Params) {
 
   const { id } = await params;
   try {
-    await prisma.product.delete({ where: { id } });
+    await prisma.product.update({
+      where: { id },
+      data: { active: false },
+    });
     revalidateStorefront();
     return NextResponse.json({ ok: true });
   } catch {

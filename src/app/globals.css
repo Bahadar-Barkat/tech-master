@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-source-sans), ui-sans-serif, sans-serif;
-  --font-display: var(--font-source-sans), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -35,47 +35,51 @@
   --color-accent-purple: var(--accent-purple);
   --color-accent-green: var(--accent-green);
   --color-accent-green-soft: var(--accent-green-soft);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-soft: var(--accent-gold-soft);
+  --color-accent-cyan: var(--accent-cyan);
   --color-on-image: var(--on-image);
   --color-on-image-muted: var(--on-image-muted);
   --color-footer: var(--footer);
   --color-footer-foreground: var(--footer-foreground);
 }
 
+/* Shop-card palette: cool white + deep navy + cyan + yellow gold
+   Distinct from Zeeshan's warm cream + orange theme. */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.99 0.004 75);
-  --foreground: oklch(0.19 0.035 252);
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 230);
+  --foreground: oklch(0.22 0.05 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.05 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  /* Warm orange-red from business card */
-  --primary: oklch(0.62 0.22 35);
-  --primary-foreground: oklch(0.99 0.004 75);
-  --secondary: oklch(0.95 0.025 71);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.96 0.008 75);
-  --muted-foreground: oklch(0.48 0.025 252);
-  --accent: oklch(0.94 0.035 55);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.22 0.05 255);
+  --primary: oklch(0.32 0.09 255);
+  --primary-foreground: oklch(0.99 0.01 95);
+  --secondary: oklch(0.94 0.02 230);
+  --secondary-foreground: oklch(0.28 0.06 255);
+  --muted: oklch(0.95 0.015 230);
+  --muted-foreground: oklch(0.48 0.03 250);
+  --accent: oklch(0.93 0.04 95);
+  --accent-foreground: oklch(0.28 0.06 255);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.89 0.015 75);
-  --input: oklch(0.89 0.015 75);
-  --ring: oklch(0.62 0.22 35);
-  /* Royal blue from card "Computers" wordmark */
-  --accent-blue: oklch(0.48 0.18 255);
-  --accent-sky: oklch(0.66 0.15 235);
-  --accent-sky-soft: oklch(0.96 0.025 235);
-  /* Deep purple from card service box */
-  --accent-purple: oklch(0.48 0.2 302);
-  /* Forest green from card service box */
-  --accent-green: oklch(0.48 0.14 150);
-  --accent-green-soft: oklch(0.94 0.04 150);
+  --border: oklch(0.88 0.02 240);
+  --input: oklch(0.88 0.02 240);
+  --ring: oklch(0.72 0.14 85);
+  --accent-blue: oklch(0.42 0.12 255);
+  --accent-sky: oklch(0.72 0.12 220);
+  --accent-sky-soft: oklch(0.95 0.03 220);
+  --accent-purple: oklch(0.45 0.1 280);
+  --accent-green: oklch(0.52 0.12 155);
+  --accent-green-soft: oklch(0.95 0.03 155);
+  --accent-gold: oklch(0.82 0.16 90);
+  --accent-gold-soft: oklch(0.95 0.06 95);
+  --accent-cyan: oklch(0.72 0.12 210);
   --on-image: oklch(0.99 0 0);
-  --on-image-muted: oklch(0.9 0.01 250);
-  --footer: oklch(0.16 0.035 252);
-  --footer-foreground: oklch(0.97 0.005 75);
+  --on-image-muted: oklch(0.9 0.02 230);
+  --footer: oklch(0.22 0.06 255);
+  --footer-foreground: oklch(0.97 0.01 230);
 }
 
 @layer base {
@@ -102,11 +106,10 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 25%, transparent);
+    background: color-mix(in oklab, var(--accent-gold) 35%, transparent);
   }
 }
 
-/* Hide horizontal scrollbars on swipe rows but keep swipe */
 @utility scrollbar-thin {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -142,8 +145,8 @@
     left: 0;
     right: 100%;
     bottom: -0.55rem;
-    height: 2px;
-    background: var(--primary);
+    height: 3px;
+    background: var(--accent-gold);
     transition: right 180ms ease;
   }
   &:hover::after,
@@ -154,25 +157,25 @@
 
 @utility bg-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 85% 20%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, color-mix(in oklab, var(--accent-blue) 10%, transparent), transparent 50%),
-    linear-gradient(115deg, var(--background) 0%, var(--background) 50%, var(--accent-sky-soft) 100%);
+    radial-gradient(ellipse 70% 55% at 90% 10%, color-mix(in oklab, var(--accent-cyan) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 5% 90%, color-mix(in oklab, var(--accent-gold) 16%, transparent), transparent 50%),
+    linear-gradient(160deg, var(--footer) 0%, oklch(0.28 0.08 250) 55%, oklch(0.34 0.07 230) 100%);
 }
 
 @utility bg-contact {
-  background: linear-gradient(125deg, var(--footer) 0%, oklch(0.22 0.06 280) 100%);
+  background: linear-gradient(125deg, var(--footer) 0%, oklch(0.3 0.07 240) 100%);
 }
 
 @utility shadow-brand {
-  box-shadow: 0 7px 20px color-mix(in oklab, var(--primary) 28%, transparent);
+  box-shadow: 0 8px 22px color-mix(in oklab, var(--primary) 22%, transparent);
 }
 
 @utility shadow-card {
-  box-shadow: 0 12px 35px color-mix(in oklab, var(--foreground) 9%, transparent);
+  box-shadow: 0 10px 28px color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
 @utility shadow-hero {
-  box-shadow: 0 28px 70px color-mix(in oklab, var(--foreground) 16%, transparent);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--footer) 28%, transparent);
 }
 
 @utility product-card {
@@ -181,9 +184,9 @@
     box-shadow 220ms ease,
     border-color 220ms ease;
   &:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
-    box-shadow: 0 16px 38px color-mix(in oklab, var(--foreground) 10%, transparent);
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent-gold) 55%, transparent);
+    box-shadow: 0 14px 32px color-mix(in oklab, var(--foreground) 8%, transparent);
   }
 }
 
@@ -194,17 +197,17 @@
     border-color 220ms ease,
     box-shadow 220ms ease;
   &:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--accent-green) 40%, transparent);
-    box-shadow: 0 14px 32px color-mix(in oklab, var(--foreground) 8%, transparent);
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent-cyan) 45%, transparent);
+    box-shadow: 0 12px 28px color-mix(in oklab, var(--foreground) 7%, transparent);
   }
 }
 
 @utility category-scrim {
   background: linear-gradient(
     to top,
-    color-mix(in oklab, var(--foreground) 94%, transparent),
-    color-mix(in oklab, var(--foreground) 5%, transparent) 75%
+    color-mix(in oklab, var(--footer) 92%, transparent),
+    color-mix(in oklab, var(--footer) 8%, transparent) 70%
   );
 }
 
@@ -213,16 +216,25 @@
 }
 
 @utility accent-warm {
-  border-bottom: 3px solid var(--primary);
+  border-left: 4px solid var(--accent-gold);
 }
 @utility accent-sky {
-  border-bottom: 3px solid var(--accent-sky);
+  border-left: 4px solid var(--accent-sky);
+}
+@utility accent-navy {
+  border-left: 4px solid var(--primary);
+}
+@utility accent-gold {
+  border-left: 4px solid var(--accent-gold);
+}
+@utility accent-cyan {
+  border-left: 4px solid var(--accent-cyan);
 }
 @utility accent-purple {
-  border-bottom: 3px solid var(--accent-purple);
+  border-left: 4px solid var(--accent-purple);
 }
 @utility accent-green {
-  border-bottom: 3px solid var(--accent-green);
+  border-left: 4px solid var(--accent-green);
 }
 
 @media (prefers-reduced-motion: reduce) {

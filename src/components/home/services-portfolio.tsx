@@ -10,18 +10,18 @@ import {
   Laptop,
   MonitorCog,
   Settings,
+  AppWindow,
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  serviceCategories,
-  type ServiceCategoryId,
-} from "@/lib/site";
+import { useSite } from "@/components/site-provider";
+import type { ServiceCategoryId } from "@/lib/site";
 
-const icons: Record<ServiceCategoryId, typeof Wrench> = {
+const icons: Record<string, typeof Wrench> = {
   desktop: Cpu,
   laptop: Laptop,
   display: MonitorCog,
+  software: AppWindow,
   spares: HardDrive,
   tools: Wrench,
   setup: Settings,
@@ -32,22 +32,25 @@ type ServicesPortfolioProps = {
 };
 
 export function ServicesPortfolio({ showPageLink = true }: ServicesPortfolioProps) {
-  const [active, setActive] = useState<ServiceCategoryId>("desktop");
-  const current = serviceCategories.find((c) => c.id === active) ?? serviceCategories[0]!;
+  const site = useSite();
+  const galleries = site.serviceGalleries;
+  const [active, setActive] = useState<string>(galleries[0]?.id || "laptop");
+  const current = galleries.find((c) => c.id === active) ?? galleries[0];
+
+  if (!current) return null;
 
   return (
     <div className="min-w-0">
-      {/* Mobile: horizontal scroll chips · Desktop: grid */}
-      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-2 scrollbar-thin sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-6">
-        {serviceCategories.map((cat) => {
-          const Icon = icons[cat.id];
+      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-2 scrollbar-thin sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7">
+        {galleries.map((cat) => {
+          const Icon = icons[cat.id] || Wrench;
           const isActive = cat.id === active;
           return (
             <button
               key={cat.id}
               type="button"
-              onClick={() => setActive(cat.id)}
-              className={`flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition sm:gap-3 sm:px-3 sm:py-3 ${
+              onClick={() => setActive(cat.id as ServiceCategoryId)}
+              className={`flex shrink-0 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition sm:gap-3 sm:px-3 sm:py-3 ${
                 isActive
                   ? "border-primary bg-background shadow-sm ring-1 ring-primary/30"
                   : "border-border/60 bg-background/80 hover:border-border hover:shadow-sm"
@@ -89,7 +92,7 @@ export function ServicesPortfolio({ showPageLink = true }: ServicesPortfolioProp
           {current.images.map((item) => (
             <article
               key={`${current.id}-${item.image}`}
-              className="product-card group overflow-hidden rounded-lg border border-border bg-card"
+              className="product-card group overflow-hidden rounded-xl border border-border bg-card"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
@@ -98,7 +101,7 @@ export function ServicesPortfolio({ showPageLink = true }: ServicesPortfolioProp
                   fill
                   quality={90}
                   sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03] sm:p-3"
                 />
               </div>
               <p className="px-2 py-2 text-[11px] font-semibold leading-snug sm:px-3 sm:py-2.5 sm:text-sm">

@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { ImageGallery } from "@/components/home/image-gallery";
-import { PageHero } from "@/components/ui/section";
+import { CatalogCategoryPage } from "@/components/home/catalog-category-page";
 import { getProductsByCategory, toGalleryItems } from "@/lib/products";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Computers",
-  description:
-    "Desktop computer systems for home, office and business at Zeeshan Computers, Khanewal.",
+  title: "Desktop Computers",
+  description: `Desktop computers, complete systems and PC towers at ${site.name}, Khanewal.`,
 };
 
 export default async function ComputersPage() {
   const products = await getProductsByCategory("COMPUTERS");
-
   return (
-    <>
-      <PageHero
-        eyebrow="Desktop PCs"
-        title="Desktop Computer Systems"
-        copy="Browse desktop PC options below. Ask on WhatsApp for current systems and pricing."
-      />
-      <section className="py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <ImageGallery
-            items={toGalleryItems(products)}
-            cta="Ask on WhatsApp"
-            whatsappMessage="Hi Zeeshan Computers, I want to ask about desktop PC availability and pricing."
-          />
-        </div>
-      </section>
-    </>
+    <CatalogCategoryPage
+      eyebrow="Desktop PCs"
+      title="Desktop computers & systems"
+      copy="Explore desktop setups, PC towers and workstations. Call us to ask about available systems and pricing."
+      items={toGalleryItems(products)}
+      cta="Call about desktop systems"
+    />
   );
 }

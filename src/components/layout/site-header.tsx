@@ -13,25 +13,27 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { SiteSearch } from "@/components/layout/site-search";
-import { navigation, site } from "@/lib/site";
+import { useSite } from "@/components/site-provider";
+import { navigation } from "@/lib/site";
 
 function Brand({ compact = false }: { compact?: boolean }) {
+  const site = useSite();
   return (
     <Link
       href="/"
-      className="group flex min-w-0 items-center gap-2 sm:gap-3"
+      className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
       aria-label={`${site.name} home`}
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary font-display text-xs font-black text-primary-foreground shadow-brand transition-transform group-hover:-rotate-3 sm:size-9 sm:text-sm">
-        ZC
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary font-display text-[11px] font-black text-accent-gold shadow-brand transition-transform group-hover:-rotate-2 sm:size-10 sm:text-xs">
+        786
       </span>
       <span className="min-w-0 leading-none">
-        <strong className="block truncate font-display text-[13px] tracking-[0.04em] sm:text-[15px]">
-          ZEESHAN
+        <strong className="block truncate font-display text-[13px] tracking-tight sm:text-[15px]">
+          Laptop House
         </strong>
         {!compact ? (
-          <span className="text-[9px] font-bold tracking-[0.16em] text-accent-blue sm:text-[10px] sm:tracking-[0.2em]">
-            COMPUTERS
+          <span className="text-[9px] font-bold tracking-[0.14em] text-muted-foreground sm:text-[10px]">
+            786 COMPUTER · TVs · SERVICE
           </span>
         ) : null}
       </span>
@@ -41,30 +43,32 @@ function Brand({ compact = false }: { compact?: boolean }) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const site = useSite();
   if (pathname?.startsWith("/admin")) return null;
 
   return (
     <>
-      <div className="bg-foreground px-3 py-1.5 text-center text-[9px] font-semibold leading-snug tracking-[0.08em] text-background sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.14em] md:text-xs">
-        <span className="sm:hidden">COMPUTERS · LAPTOPS · LED/LCD · SALES &amp; REPAIR</span>
+      <div className="bg-primary px-3 py-1.5 text-center text-[9px] font-semibold leading-snug tracking-[0.08em] text-primary-foreground sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.12em] md:text-xs">
+        <span className="sm:hidden">LAPTOPS · PCs · LED TVs · PARTS · REPAIR</span>
         <span className="hidden sm:inline">
-          COMPUTERS <span className="text-primary">•</span> LAPTOPS{" "}
-          <span className="text-accent-sky">•</span> LED & LCD{" "}
-          <span className="text-accent-green">•</span> SALES & REPAIR SERVICES
+          LAPTOPS <span className="text-accent-gold">•</span> COMPUTERS{" "}
+          <span className="text-accent-cyan">•</span> LED TVs 32–85{" "}
+          <span className="text-accent-gold">•</span> ACCESSORIES &amp; PARTS{" "}
+          <span className="text-accent-cyan">•</span> GUARANTEED REPAIR
         </span>
       </div>
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-4 lg:px-8">
           <Brand />
           <nav
-            className="hidden flex-1 items-center justify-center gap-4 xl:flex"
+            className="hidden flex-1 items-center justify-center gap-2 xl:flex"
             aria-label="Main navigation"
           >
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="nav-link"
+                className="nav-link whitespace-nowrap"
                 data-active={pathname === item.href}
               >
                 {item.label}
@@ -73,6 +77,12 @@ export function SiteHeader() {
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <SiteSearch />
+            <Button asChild size="sm" className="hidden lg:inline-flex">
+              <a href={site.phoneHref}>
+                <Phone />
+                Call
+              </a>
+            </Button>
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -98,7 +108,7 @@ export function SiteHeader() {
                     <SheetClose asChild key={item.href}>
                       <Link
                         href={item.href}
-                        className={`rounded-md px-3 py-3.5 text-base font-semibold active:bg-muted ${
+                        className={`rounded-xl px-3 py-3.5 text-base font-semibold active:bg-muted ${
                           pathname === item.href ? "bg-muted text-foreground" : "hover:bg-muted"
                         }`}
                       >
@@ -116,8 +126,11 @@ export function SiteHeader() {
                   </Button>
                   <Button asChild variant="outline" className="w-full">
                     <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                      WhatsApp
+                      WhatsApp {site.whatsappNumber}
                     </a>
+                  </Button>
+                  <Button asChild variant="secondary" className="w-full">
+                    <a href={site.phones[2].href}>Call {site.phones[2].number}</a>
                   </Button>
                 </div>
               </SheetContent>

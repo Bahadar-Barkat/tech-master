@@ -48,9 +48,13 @@ const products = [
   ["Power Supply & Cooling", "", "/images/feat-psu-cooling.jpg", "SPARE_PARTS", 7],
   ["Laptop Spare Parts", "", "/images/spare-laptop-parts.jpg", "SPARE_PARTS", 8],
   ["Components Mix", "", "/images/category-components.jpg", "SPARE_PARTS", 9],
-  ['32" LED / LCD', "A practical smaller screen for bedrooms, shops and everyday viewing.", "/images/display-32.jpg", "DISPLAYS", 1],
-  ['42" LED / LCD', "A balanced mid-size display for living rooms and offices.", "/images/display-42.jpg", "DISPLAYS", 2],
-  ['50" LED / LCD', "A larger screen option for bigger rooms — ask for current stock.", "/images/display-50.jpg", "DISPLAYS", 3],
+  ['32" LED TV', "A compact screen for bedrooms, shops and everyday viewing.", "/images/display-32.jpg", "DISPLAYS", 1],
+  ['40" LED TV', "A versatile size for relaxed viewing at home.", "/images/display-42.jpg", "DISPLAYS", 2],
+  ['55" LED TV', "A larger screen for an immersive living-room setup.", "/images/display-50.jpg", "DISPLAYS", 3],
+  ['85" LED TV', "Ask the store about availability of this extra-large screen size.", "/images/feat-led-50.jpg", "DISPLAYS", 4],
+  ["LED TV Collection", "Browse display styles and ask the store about current models and availability.", "/images/category-displays.jpg", "DISPLAYS", 5],
+  ["Slim LED TV", "A slim-screen display style. Contact us to confirm current stock and pricing.", "/images/feat-led-42.jpg", "DISPLAYS", 6],
+  ["LED TV Display", "Explore another display style and ask us about available options.", "/images/feat-led-32.jpg", "DISPLAYS", 7],
 ];
 
 async function main() {
@@ -96,17 +100,18 @@ async function main() {
 
   await sql`CREATE INDEX IF NOT EXISTS "Product_category_sortOrder_idx" ON "Product"("category", "sortOrder")`;
 
-  const email = "zeeshanlaptop35@gmail.com";
-  const passwordHash = await bcrypt.hash("Zeeshan@xyz123", 12);
+  // Login credentials live in DB only; change later from /admin → Account.
+  const email = "admin@gmail.com";
+  const password = "admin@123";
+  const passwordHash = await bcrypt.hash(password, 12);
   const adminId = "admin_" + Date.now();
 
+  await sql`DELETE FROM "AdminUser"`;
   await sql`
     INSERT INTO "AdminUser" ("id", "email", "passwordHash", "createdAt", "updatedAt")
     VALUES (${adminId}, ${email}, ${passwordHash}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-    ON CONFLICT ("email") DO UPDATE
-    SET "passwordHash" = EXCLUDED."passwordHash", "updatedAt" = CURRENT_TIMESTAMP
   `;
-  console.log("Admin saved:", email);
+  console.log("Admin saved in DB:", email);
 
   const existing = await sql`SELECT COUNT(*)::int AS count FROM "Product"`;
   const count = Number(existing[0]?.count || 0);

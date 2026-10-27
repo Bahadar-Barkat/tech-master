@@ -2,22 +2,33 @@
 
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/site-provider";
 
-/** Mobile-only call bar — WhatsApp is handled by the floating button. */
+/** Mobile-only Call + WhatsApp shortcuts. */
 export function MobileActionBar() {
   const pathname = usePathname();
+  const site = useSite();
   if (pathname?.startsWith("/admin")) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
-      <a
-        href={site.phoneHref}
-        className="mx-auto flex h-11 w-full max-w-lg items-center justify-center gap-2 rounded-md bg-primary text-sm font-bold text-primary-foreground shadow-brand active:opacity-90"
-      >
-        <Phone className="size-4" />
-        Call {site.phone}
-      </a>
+      <div className="mx-auto flex w-full max-w-lg gap-2">
+        <a
+          href={site.phoneHref}
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-brand active:opacity-90"
+        >
+          <Phone className="size-4" />
+          Call
+        </a>
+        <a
+          href={site.whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent-gold text-sm font-bold text-footer active:opacity-90"
+        >
+          WhatsApp
+        </a>
+      </div>
     </div>
   );
 }

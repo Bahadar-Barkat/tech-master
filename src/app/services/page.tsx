@@ -1,43 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { ServicesPortfolio } from "@/components/home/services-portfolio";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/section";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Desktop repair, laptop service, LED/LCD support, spare parts and setup at Zeeshan Computers, Khanewal.",
+  title: "Repair & Software Services",
+  description: `Laptop/PC/LED repair, Windows installation, drivers and software setup at ${site.name} in Khanewal.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title="Computer & Electronics Services"
-        copy="Click a service type to see related workshop photos — repair work, spare parts, tools and setup support."
+        eyebrow="Repair · Windows · Software"
+        title="Hardware repair and software setup"
+        copy="Guaranteed repairs plus Windows installation, drivers, office apps and software help. Call or WhatsApp before you visit."
       />
-      <section className="bg-accent-sky-soft py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
+      <section className="bg-accent-gold-soft py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <ServicesPortfolio showPageLink={false} />
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild>
-              <a href={site.phoneHref}>
-                <Phone />
-                Call for Service
-              </a>
-            </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {site.phones.map((phone) => (
+              <Button key={phone.number} asChild>
+                <a href={phone.href}>
+                  <Phone />
+                  {phone.number}
+                </a>
+              </Button>
+            ))}
             <Button asChild variant="outline">
               <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp
-                <ArrowRight />
+                WhatsApp {site.whatsappNumber}
               </a>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/contact">Visit / Contact</Link>
             </Button>
           </div>
         </div>

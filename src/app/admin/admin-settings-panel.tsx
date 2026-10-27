@@ -1,0 +1,323 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
+
+type SettingsForm = {
+  name: string;
+  phone1: string;
+  phone2: string;
+  phone3: string;
+  whatsappNumber: string;
+  address: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  highlight1: string;
+  highlight2: string;
+  highlight3: string;
+};
+
+function PasswordField({
+  label,
+  value,
+  onChange,
+  required,
+  disabled,
+  autoComplete,
+  placeholder,
+}: {
+  label: React.ReactNode;
+  value: string;
+  onChange: (value: string) => void;
+  required?: boolean;
+  disabled?: boolean;
+  autoComplete?: string;
+  placeholder?: string;
+}) {
+  const [show, setShow] = useState(false);
+
+  return (
+    <label className="block text-sm font-medium">
+      {label}
+      <span className="relative mt-1 block">
+        <input
+          type={show ? "text" : "password"}
+          required={required}
+          disabled={disabled}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 pr-10 disabled:bg-slate-50"
+          autoComplete={autoComplete}
+          placeholder={placeholder}
+        />
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => setShow((v) => !v)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-800 disabled:opacity-40"
+          aria-label={show ? "Hide password" : "Show password"}
+        >
+          {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+        </button>
+      </span>
+    </label>
+  );
+}
+
+export function AdminSettingsPanel() {
+  const router = useRouter();
+  const [form, setForm] = useState<SettingsForm | null>(null);
+  const [loginEmail, setLoginEmail] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [savingSite, setSavingSite] = useState(false);
+  const [savingLogin, setSavingLogin] = useState(false);
+  const [error, setError] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [savedSite, setSavedSite] = useState(false);
+  const [savedLogin, setSavedLogin] = useState(false);
+
+  useEffect(() => {
+    void (async () => {
+      try {
+        const [settingsRes, accountRes] = await Promise.all([
+          fetch("/api/admin/settings"),
+          fetch("/api/admin/account"),
+        ]);
+        const settingsData = await settingsRes.json();
+        const accountData = await accountRes.json();
+
+        if (!settingsRes.ok) {
+          setError(settingsData.error || "Could not load settings");
+          return;
+        }
+
+        const s = settingsData.settings;
+        setForm({
+          name: s.name || "",
+          phone1: s.phone1 || "",
+          phone2: s.phone2 || "",
+          phone3: s.phone3 || "",
+          whatsappNumber: s.whatsappNumber || "",
+          address: s.address || "",
+          heroEyebrow: s.heroEyebrow || "",
+          heroTitle: s.heroTitle || "",
+          heroSubtitle: s.heroSubtitle || "",
+          highlight1: s.highlight1 || "",
+          highlight2: s.highlight2 || "",
+          highlight3: s.highlight3 || "",
+        });
+
+        if (accountRes.ok) {
+          setLoginEmail(accountData.email || "");
+        }
+      } catch {
+        setError("Could not load settings");
+      }
+    })();
+  }, []);
+
+  async function onSaveSite(e: FormEvent) {
+    e.preventDefault();
+    if (!form) return;
+    setSavingSite(true);
+    setSavedSite(false);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Save failed");
+        return;
+      }
+      setSavedSite(true);
+    } catch {
+      setError("Save failed");
+    } finally {
+      setSavingSite(false);
+    }
+  }
+
+  async function onSaveLogin(e: FormEvent) {
+    e.preventDefault();
+    setSavingLogin(true);
+    setLoginError("");
+    setSavedLogin(false);
+    try {
+      const res = await fetch("/api/admin/account", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: loginEmail,
+          currentPassword,
+          newPassword,
+          confirmPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || "Update failed");
+        return;
+      }
+      setLoginEmail(data.email || loginEmail);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setSavedLogin(true);
+      router.refresh();
+    } catch {
+      setLoginError("Update failed");
+    } finally {
+      setSavingLogin(false);
+    }
+  }
+
+  if (!form) {
+    return <p className="text-sm text-slate-500">{error || "Loading settings…"}</p>;
+  }
+
+  const field = (key: keyof SettingsForm, label: string, multiline = false) => (
+    <label className="block text-sm font-medium">
+      {label}
+      {multiline ? (
+        <textarea
+          rows={3}
+          value={form[key]}
+          onChange={(e) => setForm((p) => (p ? { ...p, [key]: e.target.value } : p))}
+          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+        />
+      ) : (
+        <input
+          value={form[key]}
+          onChange={(e) => setForm((p) => (p ? { ...p, [key]: e.target.value } : p))}
+          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+        />
+      )}
+    </label>
+  );
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <h2 className="text-lg font-bold sm:text-xl">Settings</h2>
+        <p className="mt-0.5 text-sm text-slate-500">
+          Hero text, contact info, and admin login only. Products and team have their own tabs.
+        </p>
+      </div>
+
+      <form
+        onSubmit={onSaveSite}
+        className="space-y-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      >
+        {error ? <p className="text-sm text-red-600">{error}</p> : null}
+        {savedSite ? (
+          <p className="text-sm text-green-700">Website settings saved.</p>
+        ) : null}
+
+        <section className="space-y-3">
+          <h3 className="font-bold">Hero section</h3>
+          {field("heroEyebrow", "Small top line (eyebrow)")}
+          {field("heroTitle", "Main title (under 786)")}
+          {field("heroSubtitle", "Short description under title", true)}
+          {field("highlight1", "Trust line 1")}
+          {field("highlight2", "Trust line 2")}
+          {field("highlight3", "Trust line 3")}
+        </section>
+
+        <section className="space-y-3 border-t border-slate-200 pt-5">
+          <h3 className="font-bold">Contact info</h3>
+          {field("name", "Shop name")}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {field("phone1", "Phone 1")}
+            {field("phone2", "Phone 2")}
+            {field("phone3", "Phone 3")}
+            {field("whatsappNumber", "WhatsApp number")}
+          </div>
+          {field("address", "Address")}
+        </section>
+
+        <button
+          type="submit"
+          disabled={savingSite}
+          className="rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60"
+        >
+          {savingSite ? "Saving…" : "Save website settings"}
+        </button>
+      </form>
+
+      <form
+        onSubmit={onSaveLogin}
+        className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      >
+        <div>
+          <h3 className="font-bold">Admin login</h3>
+          <p className="mt-1 text-sm text-slate-500">
+            After you change email or password, use the new details next time you log in.
+          </p>
+        </div>
+
+        {loginError ? <p className="text-sm text-red-600">{loginError}</p> : null}
+        {savedLogin ? (
+          <p className="text-sm text-green-700">
+            Login updated. Next time open admin with the new email/password.
+          </p>
+        ) : null}
+
+        <label className="block text-sm font-medium">
+          Login email
+          <input
+            type="email"
+            required
+            value={loginEmail}
+            onChange={(e) => setLoginEmail(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            autoComplete="username"
+          />
+        </label>
+
+        <PasswordField
+          label="Current password"
+          required
+          value={currentPassword}
+          onChange={setCurrentPassword}
+          autoComplete="current-password"
+        />
+
+        <PasswordField
+          label={
+            <>
+              New password <span className="font-normal text-slate-400">(optional)</span>
+            </>
+          }
+          value={newPassword}
+          onChange={setNewPassword}
+          autoComplete="new-password"
+          placeholder="Leave blank to keep current password"
+        />
+
+        <PasswordField
+          label="Confirm new password"
+          value={confirmPassword}
+          onChange={setConfirmPassword}
+          autoComplete="new-password"
+          disabled={!newPassword}
+        />
+
+        <button
+          type="submit"
+          disabled={savingLogin}
+          className="rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60"
+        >
+          {savingLogin ? "Saving…" : "Save login details"}
+        </button>
+      </form>
+    </div>
+  );
+}

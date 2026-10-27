@@ -2,11 +2,13 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("Zeeshanlaptop35@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -35,42 +37,54 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
-          Zeeshan Computers
-        </p>
-        <h1 className="mt-2 text-2xl font-bold">Admin Login</h1>
-        <p className="mt-1 text-sm text-slate-500">Sign in to manage products.</p>
+    <div className="admin-login">
+      <div className="admin-login-card">
+        <div className="admin-login-brand">
+          <span className="admin-login-mark">786</span>
+          <span>786Laptops · Admin</span>
+        </div>
+        <h1 className="admin-login-title">Welcome back</h1>
+        <p className="admin-login-copy">Sign in to manage your store catalog.</p>
 
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium">
+        <form onSubmit={onSubmit} className="admin-login-form">
+          <label className="admin-login-label">
             Email
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+              className="admin-login-field"
             />
           </label>
-          <label className="block text-sm font-medium">
+          <label className="admin-login-label">
             Password
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-            />
+            <span className="relative block">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="admin-login-field"
+                style={{ paddingRight: "2.75rem" }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-[#8aa0c2] hover:text-[#eef4ff]"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            </span>
           </label>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="admin-login-error">{error}</p> : null}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60"
+            className="admin-login-submit"
           >
             {loading ? "Signing in…" : "Sign in"}
           </button>

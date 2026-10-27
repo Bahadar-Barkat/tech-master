@@ -3,40 +3,46 @@ import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { StoreMap } from "@/components/contact/store-map";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/section";
-import { site } from "@/lib/site";
+import { getSiteConfig } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact ${site.name} at ${site.phone} — ${site.address}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteConfig();
+  return {
+    title: "Contact",
+    description: `Call ${site.name} or visit ${site.address}.`,
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSiteConfig();
+
   return (
     <>
       <PageHero
         eyebrow="Contact"
-        title="Need a Computer or Electronics Product?"
-        copy="Contact Zeeshan Computers to check product availability, pricing or service information."
+        title={`Talk to ${site.name}.`}
+        copy="Call or WhatsApp for laptops, computers, LED TVs, accessories, spare parts and guaranteed repairs."
       />
       <section className="py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto grid max-w-[1440px] gap-6 px-3 sm:gap-10 sm:px-4 lg:grid-cols-2 lg:px-8">
-          <div className="rounded-lg border border-border bg-card p-5 shadow-card sm:p-8">
-            <h2 className="font-display text-xl font-bold sm:text-2xl">Get in Touch</h2>
-            <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-              Call or visit the store in Computer Market, Khanewal. For quick chat, use the green
-              WhatsApp button at the bottom right.
+        <div className="mx-auto grid max-w-[1440px] gap-6 px-3 sm:px-4 lg:grid-cols-2 lg:gap-10 lg:px-8">
+          <div className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
+            <h2 className="font-display text-2xl font-bold">Call or WhatsApp</h2>
+            <p className="mt-3 text-muted-foreground">
+              Ask about current stock, pricing, LED TV sizes (32 / 40 / 55 / 85) or repair service.
             </p>
-            <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href={site.phoneHref}>
-                  <Phone />
-                  Call Now
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                <a href={site.directionsHref} target="_blank" rel="noreferrer">
-                  <MapPin />
-                  Get Directions
+            <div className="mt-6 grid gap-3">
+              {site.phones.map((phone) => (
+                <Button key={phone.number} asChild size="lg" className="w-full justify-start">
+                  <a href={phone.href}>
+                    <Phone />
+                    {phone.number}
+                    {phone.whatsapp ? " · WhatsApp" : ""}
+                  </a>
+                </Button>
+              ))}
+              <Button asChild size="lg" variant="outline" className="w-full justify-start">
+                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                  Open WhatsApp chat
                 </a>
               </Button>
             </div>
@@ -44,57 +50,52 @@ export default function ContactPage() {
               href={site.mapsHref}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 flex items-start gap-3 rounded-md border border-border bg-muted/40 p-4 text-sm transition hover:border-primary/40 hover:bg-muted"
+              className="mt-8 flex items-start gap-3 rounded-2xl border border-border bg-muted/40 p-4 text-sm transition hover:border-primary/40"
             >
               <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
               <span>
                 <strong className="block font-semibold text-foreground">{site.address}</strong>
                 <span className="mt-1 inline-flex items-center gap-1 text-muted-foreground">
-                  Open live location on Google Maps
+                  Open location on Google Maps
                   <ExternalLink className="size-3.5" />
                 </span>
               </span>
             </a>
           </div>
-          <div className="rounded-lg bg-contact p-5 text-background sm:p-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary sm:text-xs sm:tracking-[0.18em]">
-              Visit Our Store
+          <div className="rounded-3xl border border-border bg-contact p-5 text-footer-foreground sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-gold">
+              Visit our store
             </p>
-            <h2 className="mt-3 font-display text-xl font-bold sm:mt-4 sm:text-2xl">{site.name}</h2>
-            <p className="mt-1 text-sm text-background/70">{site.tagline}</p>
-            <address className="mt-5 space-y-3 not-italic text-sm text-background/85 sm:mt-8 sm:space-y-4 sm:text-base">
-              <a
-                href={site.mapsHref}
-                target="_blank"
-                rel="noreferrer"
-                className="flex gap-3 transition hover:text-primary"
-              >
-                <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
-                {site.address}
-              </a>
+            <h2 className="mt-3 font-display text-2xl font-bold">{site.name}</h2>
+            <p className="mt-2 text-footer-foreground/70">{site.tagline}</p>
+            <address className="mt-6 space-y-4 not-italic text-sm text-footer-foreground/85">
               <p className="flex gap-3">
-                <Phone className="size-5 shrink-0 text-primary" />
-                <a href={site.phoneHref}>{site.phone}</a>
+                <MapPin className="size-5 shrink-0 text-accent-gold" />
+                {site.address}
               </p>
-              <p className="text-sm text-background/65">Proprietor: {site.owner}</p>
+              {site.phones.map((phone) => (
+                <p key={phone.number} className="flex gap-3">
+                  <Phone className="size-5 shrink-0 text-accent-cyan" />
+                  <a href={phone.href}>{phone.number}</a>
+                </p>
+              ))}
             </address>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-8 max-w-[1440px] px-3 sm:mt-12 sm:px-4 lg:px-8">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-xl font-bold sm:text-2xl">Live Store Location</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{site.address}</p>
-            </div>
-            <Button asChild variant="outline" className="w-full sm:w-auto">
+            <Button
+              asChild
+              variant="outline"
+              className="mt-6 border-footer-foreground/25 text-footer-foreground hover:bg-footer-foreground/10 hover:text-footer-foreground"
+            >
               <a href={site.directionsHref} target="_blank" rel="noreferrer">
                 <MapPin />
-                Open in Google Maps
+                Get directions
               </a>
             </Button>
           </div>
-          <div className="overflow-hidden rounded-lg border border-border shadow-card">
+        </div>
+        <div className="mx-auto mt-10 max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <h2 className="font-display text-xl font-bold sm:text-2xl">Find us in Khanewal</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{site.address}</p>
+          <div className="mt-4 overflow-hidden rounded-3xl border border-border shadow-card">
             <StoreMap className="h-[280px] w-full sm:h-[420px]" />
           </div>
         </div>

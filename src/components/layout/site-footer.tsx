@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigation, site } from "@/lib/site";
+import { useSite } from "@/components/site-provider";
+import { navigation } from "@/lib/site";
 
 export function SiteFooter() {
   const pathname = usePathname();
+  const site = useSite();
   if (pathname?.startsWith("/admin")) return null;
 
   return (
@@ -14,17 +16,17 @@ export function SiteFooter() {
         <div className="grid gap-8 border-b border-footer-foreground/15 pb-8 sm:gap-10 sm:pb-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <Link href="/" className="group flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-md bg-primary font-display text-sm font-black text-primary-foreground">
-                ZC
+              <span className="grid size-10 place-items-center rounded-xl bg-accent-gold font-display text-sm font-black text-footer">
+                786
               </span>
               <span className="leading-none">
-                <strong className="block font-display text-[15px] tracking-[0.04em]">ZEESHAN</strong>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-primary/80">
-                  COMPUTERS
+                <strong className="block font-display text-[15px] tracking-tight">Laptop House</strong>
+                <span className="text-[10px] font-bold tracking-[0.16em] text-accent-cyan">
+                  786 COMPUTER · TVs · SERVICE
                 </span>
               </span>
             </Link>
-            <p className="mt-4 text-sm text-footer-foreground/65">{site.tagline}</p>
+            <p className="mt-4 max-w-sm text-sm text-footer-foreground/65">{site.tagline}</p>
           </div>
           <div>
             <h3 className="text-sm font-bold">Quick Links</h3>
@@ -33,7 +35,7 @@ export function SiteFooter() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="py-0.5 text-sm text-footer-foreground/60 hover:text-primary"
+                  className="py-0.5 text-sm text-footer-foreground/60 hover:text-accent-gold"
                 >
                   {item.label}
                 </Link>
@@ -42,13 +44,15 @@ export function SiteFooter() {
           </div>
           <div>
             <h3 className="text-sm font-bold">Contact</h3>
-            <p className="mt-4 text-sm text-footer-foreground/65">
-              <a href={site.phoneHref} className="hover:text-primary">
-                {site.phone}
-              </a>
-            </p>
-            <p className="mt-2 text-sm leading-6 text-footer-foreground/65">{site.address}</p>
-            <p className="mt-2 text-sm text-footer-foreground/65">Proprietor: {site.owner}</p>
+            <div className="mt-4 space-y-2 text-sm text-footer-foreground/65">
+              {site.phones.map((phone) => (
+                <a key={phone.number} href={phone.href} className="block hover:text-accent-gold">
+                  {phone.number}
+                  {"whatsapp" in phone && phone.whatsapp ? " · WhatsApp" : ""}
+                </a>
+              ))}
+            </div>
+            <p className="mt-3 text-sm leading-6 text-footer-foreground/65">{site.address}</p>
           </div>
         </div>
         <p className="pt-5 text-xs text-footer-foreground/45 sm:pt-6">

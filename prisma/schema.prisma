@@ -39,3 +39,46 @@ model Product {
 
   @@index([category, sortOrder])
 }
+
+model TeamMember {
+  id        String  @id @default(cuid())
+  name      String
+  role      String  @default("")
+  image     String
+  isOwner   Boolean @default(false)
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+
+  @@index([sortOrder])
+}
+
+// Singleton storefront settings (id = "default"). Image URLs should be Cloudinary.
+model SiteSettings {
+  id             String @id @default("default")
+  name           String @default("786 Laptop House")
+  shortName      String @default("786Laptops")
+  tagline        String @default("")
+  description    String @default("")
+  phone1         String @default("")
+  phone2         String @default("")
+  phone3         String @default("")
+  whatsappNumber String @default("")
+  address        String @default("")
+  mapsHref       String @default("")
+  directionsHref String @default("")
+  mapsEmbedSrc   String @default("")
+  heroEyebrow    String @default("")
+  heroTitle      String @default("")
+  heroSubtitle   String @default("")
+  highlight1     String @default("")
+  highlight2     String @default("")
+  highlight3     String @default("")
+  // JSON array: { title, copy, image, href }[]
+  serviceCards   String @default("[]")
+  // JSON array: { src, alt, label, wide }[]
+  heroTiles      String @default("[]")
+  // JSON array: { name, href, copy, image, accent }[]
+  categoryCards  String @default("[]")
+  // JSON array: { id, label, hint, images: { name, image }[] }[]
+  serviceGalleries String @default("[]")
+}

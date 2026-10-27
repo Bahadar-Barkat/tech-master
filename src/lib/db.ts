@@ -14,8 +14,6 @@ function createClient() {
     });
   }
 
-  // Neon HTTP uses fetch — Next.js caches fetch by default, which made
-  // public pages show stale products after admin updates. Always bypass cache.
   const sql = neon(connectionString, {
     fetchOptions: { cache: "no-store" },
   });
@@ -45,6 +43,16 @@ export const productSelect = {
   category: true,
   quantity: true,
   price: true,
+  sortOrder: true,
+  active: true,
+} as const;
+
+export const teamSelect = {
+  id: true,
+  name: true,
+  role: true,
+  image: true,
+  isOwner: true,
   sortOrder: true,
   active: true,
 } as const;

@@ -57,15 +57,15 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="border-b border-border bg-hero">
+    <section className="border-b border-border bg-hero text-on-image">
       <div className="mx-auto max-w-[1440px] px-3 py-10 sm:px-4 sm:py-14 lg:px-8 lg:py-20">
-        <p className="mb-2 text-[10px] font-extrabold tracking-[0.18em] text-primary sm:mb-3 sm:text-xs sm:tracking-[0.22em]">
+        <p className="mb-2 inline-flex rounded-md bg-accent-gold px-2.5 py-1 text-[10px] font-extrabold tracking-[0.16em] text-footer sm:mb-3 sm:text-xs sm:tracking-[0.18em]">
           {eyebrow}
         </p>
-        <h1 className="max-w-3xl font-display text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:mt-4 sm:text-base sm:leading-7 md:text-lg">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-on-image-muted sm:mt-4 sm:text-base sm:leading-7 md:text-lg">
           {copy}
         </p>
       </div>

@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/site-provider";
 
-/** Floating WhatsApp FAB — bottom-right, always visible. */
+/** Floating WhatsApp FAB — stays visible while scrolling. */
 export function WhatsAppFloat() {
   const pathname = usePathname();
+  const site = useSite();
   if (pathname?.startsWith("/admin")) return null;
 
   return (

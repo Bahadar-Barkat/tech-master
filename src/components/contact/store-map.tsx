@@ -1,10 +1,13 @@
-import { site } from "@/lib/site";
+"use client";
+
+import { useSite } from "@/components/site-provider";
 
 type StoreMapProps = {
   className?: string;
 };
 
 export function StoreMap({ className }: StoreMapProps) {
+  const site = useSite();
   return (
     <div className={className}>
       <iframe

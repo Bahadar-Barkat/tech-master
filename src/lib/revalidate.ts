@@ -9,5 +9,8 @@ export function revalidateStorefront() {
   revalidatePath("/computers");
   revalidatePath("/accessories");
   revalidatePath("/displays");
+  revalidatePath("/spare-parts");
   revalidatePath("/services");
+  revalidatePath("/about");
+  revalidatePath("/contact");
 }

@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
-import { ImageGallery } from "@/components/home/image-gallery";
-import { PageHero } from "@/components/ui/section";
+import { CatalogCategoryPage } from "@/components/home/catalog-category-page";
 import { getProductsByCategory, toGalleryItems } from "@/lib/products";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Accessories",
-  description: "Computer accessories including keyboards, mice, headsets, cables and storage.",
+  description: `Computer keyboards, mice, audio and accessories at ${site.name}.`,
 };
 
 export default async function AccessoriesPage() {
   const products = await getProductsByCategory("ACCESSORIES");
-
   return (
-    <>
-      <PageHero
-        eyebrow="Accessories"
-        title="Keyboards, Mice & Accessories"
-        copy="Essential accessories grouped together — ask on WhatsApp about current stock and pricing."
-      />
-      <section className="py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <ImageGallery
-            items={toGalleryItems(products)}
-            cta="Ask on WhatsApp"
-            whatsappMessage="Hi Zeeshan Computers, I want to ask about computer accessories availability and pricing."
-          />
-        </div>
-      </section>
-    </>
+    <CatalogCategoryPage
+      eyebrow="Computer accessories"
+      title="Keyboards, mice, audio & more"
+      copy="Explore useful computer accessories for your home, study or office setup."
+      items={toGalleryItems(products)}
+      cta="Call about accessories"
+    />
   );
 }

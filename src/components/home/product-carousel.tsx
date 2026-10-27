@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ActionLink } from "@/components/ui/section";
 import { categories, featuredCategories, products, site } from "@/lib/site";
+import { Phone } from "lucide-react";
 
 type CarouselItemData = {
   category: string;
@@ -22,7 +23,7 @@ type CarouselItemData = {
 };
 
 export function ProductCarousel({
-  items = products as unknown as CarouselItemData[],
+  items = products,
 }: {
   items?: readonly CarouselItemData[];
 }) {
@@ -57,8 +58,9 @@ export function ProductCarousel({
                 <div className="mt-4 flex items-center justify-between gap-2">
                   <ActionLink href={item.href} />
                   <Button asChild size="sm" variant="outline">
-                    <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                      Ask for Price
+                    <a href={site.phoneHref}>
+                      <Phone />
+                      Call for price
                     </a>
                   </Button>
                 </div>
@@ -77,6 +79,7 @@ export function FeaturedCategoriesCarousel() {
   return <ProductCarousel items={featuredCategories} />;
 }
 
+/** @deprecated Prefer CategoryRail for the 786 brand look. Kept for compatibility. */
 export function CategoryGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,7 +87,7 @@ export function CategoryGrid() {
         <Link
           key={category.name}
           href={category.href}
-          className={`category-card ${category.accent} group relative min-h-80 overflow-hidden rounded-lg border border-border bg-card`}
+          className={`category-card ${category.accent} group relative min-h-72 overflow-hidden rounded-2xl border border-border bg-card`}
         >
           <Image
             src={category.image}
@@ -95,10 +98,10 @@ export function CategoryGrid() {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="category-scrim absolute inset-0" />
-          <div className="absolute inset-x-0 bottom-0 p-6">
-            <h3 className="font-display text-2xl font-bold text-on-image">{category.name}</h3>
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <h3 className="font-display text-xl font-bold text-on-image sm:text-2xl">{category.name}</h3>
             <p className="mt-2 max-w-xs text-sm leading-6 text-on-image-muted">{category.copy}</p>
-            <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-accent-gold">
               Explore →
             </span>
           </div>

@@ -13,6 +13,7 @@
 
 # next.js
 /.next/
+/.next-dev*/
 /out/
 
 # production
@@ -33,6 +34,7 @@ pnpm-debug.log*
 # env
 .env
 .env*.local
+.admin-temp-pass.txt
 
 # uploaded product images (keep folder)
 /public/uploads/*

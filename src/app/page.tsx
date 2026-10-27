@@ -1,254 +1,282 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, MapPin, Phone, Wrench } from "lucide-react";
+import { CategoryRail } from "@/components/home/category-rail";
 import { ImageGallery } from "@/components/home/image-gallery";
-import { ServicesPortfolio } from "@/components/home/services-portfolio";
+import { TeamShowcase } from "@/components/home/team-showcase";
+import { TelevisionRange } from "@/components/home/television-range";
+import { StoreMap } from "@/components/contact/store-map";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section";
+import { getSiteConfig, getTeamMembers } from "@/lib/cms";
 import { getProductsByCategory, toGalleryItems } from "@/lib/products";
-import { site } from "@/lib/site";
 
 export default async function HomePage() {
-  const [laptopProducts, pcProducts, accessoryProducts, spareProducts] = await Promise.all([
-    getProductsByCategory("LAPTOPS"),
+  const [computers, laptops, accessories, spareParts, site, team] = await Promise.all([
     getProductsByCategory("COMPUTERS"),
+    getProductsByCategory("LAPTOPS"),
     getProductsByCategory("ACCESSORIES"),
     getProductsByCategory("SPARE_PARTS"),
+    getSiteConfig(),
+    getTeamMembers(),
   ]);
 
   return (
     <>
-      <section className="relative isolate min-h-[calc(100svh-5.75rem)] overflow-hidden bg-foreground sm:min-h-[88vh]">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-workstation.jpg"
-            alt="Computer workstation with desktop, monitor and laptop"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_40%] sm:object-center"
-            style={{ objectFit: "cover", objectPosition: "50% 40%" }}
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-foreground from-[12%] via-foreground/80 to-foreground/55 sm:bg-gradient-to-r sm:from-foreground/92 sm:via-foreground/75 sm:to-foreground/35"
-            aria-hidden
-          />
-        </div>
-
-        <div className="relative mx-auto flex min-h-[calc(100svh-5.75rem)] max-w-[1440px] flex-col justify-end px-4 pb-8 pt-10 sm:min-h-[88vh] sm:justify-center sm:px-4 sm:pb-16 sm:pt-28 lg:px-8 lg:pb-24 lg:pt-20">
-          <p className="mb-2.5 text-[10px] font-extrabold tracking-[0.2em] text-primary sm:mb-4 sm:text-xs sm:tracking-[0.28em]">
-            ZEESHAN COMPUTERS
-          </p>
-          <h1 className="max-w-3xl font-display text-[1.7rem] font-bold leading-[1.12] text-on-image sm:text-5xl lg:text-7xl">
-            Sales &amp; Service for Computers and Electronics
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-on-image-muted sm:mt-5 sm:text-base sm:leading-7 md:text-lg">
-            Buy computers, laptops and LED/LCD displays — or get repair, spare parts and setup
-            support at our store in Khanewal.
-          </p>
-          <div className="mt-5 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href="/shop">
-                Explore Products
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="contact" className="w-full sm:w-auto">
-              <Link href="/services">Repair Services</Link>
-            </Button>
-          </div>
-          <p className="mt-5 flex items-start gap-2 text-xs font-medium text-on-image/80 sm:mt-8 sm:items-center sm:text-sm">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-primary sm:mt-0" />
-            <span>{site.address}</span>
-          </p>
-        </div>
-      </section>
-
-      <section id="laptops" className="scroll-mt-24 py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Laptops"
-            title="Laptops"
-            copy="Laptop options for work, study and everyday use. Swipe to see more — ask the store for current models and pricing."
-          />
-          <ImageGallery
-            items={toGalleryItems(laptopProducts)}
-            cta="Ask on WhatsApp"
-            whatsappMessage="Hi Zeeshan Computers, I want to ask about laptop availability and pricing."
-          />
-        </div>
-      </section>
-
-      <section
-        id="computers"
-        className="scroll-mt-24 border-y border-border bg-foreground py-10 text-background sm:py-16 lg:py-24"
-      >
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary sm:text-xs sm:tracking-[0.18em]">
-            Desktop PCs
-          </p>
-          <h2 className="max-w-2xl font-display text-2xl font-bold sm:text-3xl md:text-4xl">
-            Desktop Computers
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-background/70 sm:mt-3 sm:text-base sm:leading-7">
-            Complete desktop systems and PC towers for home, office and business.
-          </p>
-          <div className="mt-6 sm:mt-8">
-            <ImageGallery
-              items={toGalleryItems(pcProducts)}
-              cta="Ask on WhatsApp"
-              whatsappMessage="Hi Zeeshan Computers, I want to ask about desktop PC availability and pricing."
-              dark
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="accessories" className="scroll-mt-24 py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Accessories"
-            title="Keyboards, Mice & More"
-            copy="Input devices, audio and cables grouped together — essentials for any computer setup."
-          />
-          <ImageGallery
-            items={toGalleryItems(accessoryProducts)}
-            cta="Ask on WhatsApp"
-            whatsappMessage="Hi Zeeshan Computers, I want to ask about computer accessories availability and pricing."
-          />
-        </div>
-      </section>
-
-      <section
-        id="spare-parts"
-        className="scroll-mt-24 border-y border-border bg-muted/45 py-10 sm:py-16 lg:py-24"
-      >
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Spare parts"
-            title="RAM, SSD, DVD & Components"
-            copy="Hardware and spare parts for upgrades, builds and repairs — RAM, storage, optical drives and more."
-          />
-          <ImageGallery
-            items={toGalleryItems(spareProducts)}
-            cta="Ask on WhatsApp"
-            whatsappMessage="Hi Zeeshan Computers, I want to ask about spare parts and components availability."
-          />
-        </div>
-      </section>
-
-      <section id="services-preview" className="scroll-mt-24 bg-accent-sky-soft py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Services"
-            title="Computer & Electronics Services"
-            copy="Choose a service type below to see related workshop photos — repair, spare parts, tools and setup support."
-          />
-          <ServicesPortfolio />
-        </div>
-      </section>
-
-      <section className="border-y border-border py-10 sm:py-16 lg:py-24">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-3 sm:gap-10 sm:px-4 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-lg shadow-hero sm:max-w-md">
-            <Image
-              src="/images/owner-m-zeeshan.jpg"
-              alt={`${site.owner}, proprietor of ${site.name}`}
-              fill
-              sizes="(max-width: 1024px) 90vw, 40vw"
-              className="object-cover object-top"
-              style={{ objectFit: "cover", objectPosition: "top" }}
-            />
-          </div>
-          <div>
-            <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary sm:text-xs sm:tracking-[0.18em]">
-              Meet the owner
+      {/* Brand-first hero — text + mosaic centered for desktop first viewport */}
+      <section className="bg-hero text-on-image">
+        <div className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-[1440px] items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-16">
+          <div className="max-w-xl">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-md bg-accent-gold px-3 py-1.5 text-[11px] font-extrabold tracking-[0.14em] text-footer sm:text-xs">
+              {site.heroEyebrow}
             </p>
-            <h2 className="font-display text-2xl font-bold sm:text-3xl md:text-4xl">{site.owner}</h2>
-            <p className="mt-2 text-sm font-semibold text-accent-blue">
-              Proprietor · {site.name}
+            <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+              <span className="block text-accent-gold">786</span>
+              <span className="block">{site.heroTitle}</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-7 text-on-image-muted sm:mt-6 sm:text-lg sm:leading-8">
+              {site.heroSubtitle}
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7">
-              {site.name} sells computers, laptops, displays and accessories — and provides
-              repair, spare parts and setup support for customers in Khanewal.
-            </p>
-            <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
-              <Button asChild className="w-full sm:w-auto">
-                <Link href="/about">
-                  About the Store
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                className="w-full bg-accent-gold text-footer hover:bg-accent-gold/90 sm:w-auto"
+              >
+                <Link href="/shop">
+                  Browse the shop
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="w-full sm:w-auto">
-                <a href={site.phoneHref}>
-                  <Phone />
-                  Call {site.phone}
+              <Button asChild size="lg" variant="contact" className="w-full sm:w-auto">
+                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                  WhatsApp {site.whatsappNumber}
                 </a>
               </Button>
             </div>
+            <p className="mt-6 flex items-start gap-2 text-sm text-on-image/75">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-accent-gold" />
+              <span>{site.address}</span>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:gap-4">
+            {site.heroTiles.map((tile) => (
+              <div
+                key={tile.label}
+                className={`relative overflow-hidden rounded-2xl border border-on-image/15 bg-footer/50 ${
+                  tile.wide ? "col-span-2 aspect-[16/10] sm:aspect-[2/1]" : "aspect-[4/3]"
+                }`}
+              >
+                <Image
+                  src={tile.src}
+                  alt={tile.alt}
+                  fill
+                  priority={tile.wide}
+                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  className="object-contain p-2 sm:p-3"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-footer/85 to-transparent" />
+                <span className="absolute bottom-3 left-3 font-display text-sm font-bold text-on-image">
+                  {tile.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-border bg-contact py-10 text-background sm:py-16 lg:py-24">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-3 sm:gap-12 sm:px-4 lg:grid-cols-2 lg:px-8">
+      {/* Trust strip from shop card */}
+      <section className="border-b border-border bg-accent-gold-soft">
+        <div className="mx-auto grid max-w-[1440px] gap-4 px-3 py-6 sm:grid-cols-3 sm:gap-6 sm:px-4 sm:py-8 lg:px-8">
+          {site.highlights.map((item) => (
+            <div key={item} className="flex items-start gap-3">
+              <BadgeCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+              <p className="text-sm font-semibold leading-6 text-foreground">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Shop departments"
+            title="What do you need today?"
+            copy="Browse a department, then call or WhatsApp for live stock and prices. Products below update from the admin panel."
+          />
+          <CategoryRail />
+        </div>
+      </section>
+
+      <section id="laptops" className="scroll-mt-24 border-y border-border bg-card py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Laptops"
+            title="New & used laptops"
+            copy="Work, study and everyday models. Admin-managed catalog — ask for current specs and pricing."
+          />
+          <ImageGallery items={toGalleryItems(laptops)} cta="Call about laptops" />
+        </div>
+      </section>
+
+      <div id="displays" className="scroll-mt-24">
+        <TelevisionRange />
+      </div>
+
+      <section
+        id="computers"
+        className="scroll-mt-24 border-y border-border bg-footer py-12 text-footer-foreground sm:py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Desktop PCs"
+            title="Desktop computers & systems"
+            copy="Complete desktop setups, towers and office systems."
+          />
+          <ImageGallery items={toGalleryItems(computers)} dark cta="Call about desktops" />
+        </div>
+      </section>
+
+      <section id="accessories" className="scroll-mt-24 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Accessories"
+            title="Keyboards, mice & everyday essentials"
+            copy="Input devices, audio, cables and useful add-ons for any setup."
+          />
+          <ImageGallery items={toGalleryItems(accessories)} cta="Call about accessories" />
+        </div>
+      </section>
+
+      <section id="spare-parts" className="scroll-mt-24 border-y border-border bg-muted/50 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Spare parts"
+            title="Parts for repairs and upgrades"
+            copy="RAM, storage, boards and laptop parts. Ask about compatibility before you buy."
+          />
+          <ImageGallery items={toGalleryItems(spareParts)} cta="Call about spare parts" />
+        </div>
+      </section>
+
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Repair · Windows · Software"
+            title="Not only sales — full shop services"
+            copy="Hardware repair, Windows installation, drivers and software setup. Guaranteed work with satisfaction focus."
+          />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+            {site.serviceCards.map((item) => (
+              <Link
+                key={`${item.title}-${item.image}`}
+                href={item.href}
+                className="product-card group overflow-hidden rounded-2xl border border-border bg-card"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
+                    unoptimized={item.image.includes("res.cloudinary.com")}
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-display text-base font-bold sm:text-lg">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{item.copy}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                    Ask about this →
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Button asChild>
+              <Link href="/services">
+                <Wrench />
+                Open all services
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                WhatsApp {site.whatsappNumber}
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-3 sm:px-4 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:px-8">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary sm:text-xs sm:tracking-[0.18em]">
-              Visit or contact us
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl md:text-5xl">
-              Need a Product or a Repair?
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Visit the shop</p>
+            <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
+              Find {site.name} in Khanewal.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-7 text-background/75 sm:mt-5 sm:text-lg sm:leading-8">
-              Call us or tap the green WhatsApp button anytime for product availability, pricing,
-              repair service, or spare parts support.
-            </p>
-            <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href={site.phoneHref}>
-                  <Phone />
-                  Call Now
+            <p className="mt-4 leading-7 text-muted-foreground">{site.address}</p>
+            <div className="mt-5 space-y-2 text-sm font-semibold">
+              {site.phones.map((phone) => (
+                <a key={phone.number} href={phone.href} className="flex items-center gap-2 hover:text-primary">
+                  <Phone className="size-4 text-accent-gold" />
+                  {phone.number}
+                  {"whatsapp" in phone && phone.whatsapp ? (
+                    <span className="rounded bg-accent-gold-soft px-1.5 py-0.5 text-[10px] font-bold text-primary">
+                      WhatsApp
+                    </span>
+                  ) : null}
                 </a>
-              </Button>
-              <Button asChild size="lg" variant="contact" className="w-full sm:w-auto">
+              ))}
+            </div>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button asChild>
                 <a href={site.directionsHref} target="_blank" rel="noreferrer">
                   <MapPin />
-                  Get Directions
+                  Get directions
                 </a>
               </Button>
+              <Button asChild variant="outline">
+                <Link href="/contact">Contact page</Link>
+              </Button>
             </div>
-            <p className="mt-4 text-sm text-background/55">
-              Prefer chat? Use the WhatsApp button at the bottom right of the screen.
-            </p>
           </div>
-          <div className="rounded-lg border border-background/15 bg-background/5 p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary sm:text-xs sm:tracking-[0.18em]">
-              Visit Our Store
+          <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+            <StoreMap className="h-[300px] w-full sm:h-[390px]" />
+          </div>
+        </div>
+      </section>
+
+      <TeamShowcase members={team} />
+
+      <section className="bg-contact py-12 text-footer-foreground sm:py-16">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-3 sm:px-4 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-gold">
+              Ready to buy or repair?
             </p>
-            <h3 className="mt-3 font-display text-xl font-bold sm:mt-4 sm:text-2xl">{site.name}</h3>
-            <address className="mt-5 space-y-3 not-italic text-sm text-background/80 sm:mt-6 sm:space-y-4 sm:text-base">
-              <a
-                href={site.mapsHref}
-                target="_blank"
-                rel="noreferrer"
-                className="flex gap-3 transition hover:text-primary"
-              >
-                <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
-                {site.address}
+            <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+              Call or WhatsApp {site.name} today.
+            </h2>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+            <Button
+              asChild
+              size="lg"
+              className="w-full bg-accent-gold text-footer hover:bg-accent-gold/90 md:w-auto"
+            >
+              <a href={site.phoneHref}>
+                <Phone />
+                Call {site.phone}
               </a>
-              <p className="flex gap-3">
-                <Phone className="size-5 shrink-0 text-primary" />
-                <a href={site.phoneHref}>{site.phone}</a>
-              </p>
-            </address>
-            <div className="mt-6 flex items-center gap-2 border-t border-background/15 pt-4 text-sm text-background/70 sm:mt-8 sm:pt-5">
-              <CheckCircle2 className="size-4 shrink-0 text-accent-green" />
-              Sales and repair under one roof
-            </div>
-            <div className="mt-3 flex items-center gap-2 text-sm text-background/70">
-              <ShieldCheck className="size-4 shrink-0 text-accent-green" />
-              Direct support from {site.owner}
-            </div>
+            </Button>
+            <Button asChild size="lg" variant="contact" className="w-full md:w-auto">
+              <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
+            </Button>
           </div>
         </div>
       </section>

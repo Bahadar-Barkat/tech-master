@@ -1,92 +1,57 @@
 import { PrismaClient, ProductCategory } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import {
+  accessoryGallery,
+  laptopGallery,
+  pcGallery,
+  sparePartsGallery,
+  televisionSizes,
+  type GalleryItem,
+} from "../src/lib/site";
 
 const prisma = new PrismaClient();
 
-const seedProducts: Array<{
-  name: string;
-  description?: string;
-  image: string;
-  category: ProductCategory;
-  sortOrder: number;
-}> = [
-  // Laptops
-  { name: "Professional Laptop", image: "/images/category-laptop.jpg", category: "LAPTOPS", sortOrder: 1 },
-  { name: "Everyday Laptop", image: "/images/feat-laptop-everyday.jpg", category: "LAPTOPS", sortOrder: 2 },
-  { name: "Slim Ultrabook", image: "/images/laptop-01.jpg", category: "LAPTOPS", sortOrder: 3 },
-  { name: "Closed Laptop", image: "/images/laptop-02.jpg", category: "LAPTOPS", sortOrder: 4 },
-  { name: "Business Laptop", image: "/images/laptop-03.jpg", category: "LAPTOPS", sortOrder: 5 },
-  { name: "Keyboard View", image: "/images/laptop-04.jpg", category: "LAPTOPS", sortOrder: 6 },
-  { name: "Work Laptop", image: "/images/laptop-05.jpg", category: "LAPTOPS", sortOrder: 7 },
-  { name: "Student Laptop", image: "/images/laptop-06.jpg", category: "LAPTOPS", sortOrder: 8 },
-  { name: "Laptop with Mouse", image: "/images/laptop-07.jpg", category: "LAPTOPS", sortOrder: 9 },
-  { name: "Performance Laptop", image: "/images/laptop-08.jpg", category: "LAPTOPS", sortOrder: 10 },
-  // Computers
-  { name: "Desktop Setup", image: "/images/category-desktop.jpg", category: "COMPUTERS", sortOrder: 1 },
-  { name: "Workstation", image: "/images/hero-workstation.jpg", category: "COMPUTERS", sortOrder: 2 },
-  { name: "PC Tower", image: "/images/pc-01.jpg", category: "COMPUTERS", sortOrder: 3 },
-  { name: "Full Desktop Kit", image: "/images/pc-02.jpg", category: "COMPUTERS", sortOrder: 4 },
-  { name: "All-in-One Style", image: "/images/pc-03.jpg", category: "COMPUTERS", sortOrder: 5 },
-  { name: "Glass Side Panel PC", image: "/images/pc-04.jpg", category: "COMPUTERS", sortOrder: 6 },
-  { name: "Office Desktop", image: "/images/pc-05.jpg", category: "COMPUTERS", sortOrder: 7 },
-  { name: "Monitor + Tower", image: "/images/pc-06.jpg", category: "COMPUTERS", sortOrder: 8 },
-  { name: "PC Case", image: "/images/feat-pc-case.jpg", category: "COMPUTERS", sortOrder: 9 },
-  // Accessories
-  { name: "Keyboard", image: "/images/acc-keyboard.jpg", category: "ACCESSORIES", sortOrder: 1 },
-  { name: "Mouse", image: "/images/acc-mouse.jpg", category: "ACCESSORIES", sortOrder: 2 },
-  { name: "Keyboard & Mouse Set", image: "/images/feat-keyboard-mouse.jpg", category: "ACCESSORIES", sortOrder: 3 },
-  { name: "Headset", image: "/images/feat-headset.jpg", category: "ACCESSORIES", sortOrder: 4 },
-  { name: "Speakers", image: "/images/feat-speakers.jpg", category: "ACCESSORIES", sortOrder: 5 },
-  { name: "Cables & Adapters", image: "/images/feat-cables.jpg", category: "ACCESSORIES", sortOrder: 6 },
-  { name: "Accessories Bundle", image: "/images/category-accessories.jpg", category: "ACCESSORIES", sortOrder: 7 },
-  // Spare parts
-  { name: "RAM / Memory", image: "/images/feat-ram.jpg", category: "SPARE_PARTS", sortOrder: 1 },
-  { name: "SSD Storage", image: "/images/feat-storage.jpg", category: "SPARE_PARTS", sortOrder: 2 },
-  { name: "Hard Disk (HDD)", image: "/images/part-hdd.jpg", category: "SPARE_PARTS", sortOrder: 3 },
-  { name: "DVD / Optical Drive", image: "/images/part-dvd.jpg", category: "SPARE_PARTS", sortOrder: 4 },
-  { name: "GPU / Graphics", image: "/images/feat-gpu.jpg", category: "SPARE_PARTS", sortOrder: 5 },
-  { name: "Motherboard & CPU", image: "/images/feat-motherboard.jpg", category: "SPARE_PARTS", sortOrder: 6 },
-  { name: "Power Supply & Cooling", image: "/images/feat-psu-cooling.jpg", category: "SPARE_PARTS", sortOrder: 7 },
-  { name: "Laptop Spare Parts", image: "/images/spare-laptop-parts.jpg", category: "SPARE_PARTS", sortOrder: 8 },
-  { name: "Components Mix", image: "/images/category-components.jpg", category: "SPARE_PARTS", sortOrder: 9 },
-  // Displays
-  {
-    name: '32" LED / LCD',
-    description: "A practical smaller screen for bedrooms, shops and everyday viewing.",
-    image: "/images/display-32.jpg",
-    category: "DISPLAYS",
-    sortOrder: 1,
-  },
-  {
-    name: '42" LED / LCD',
-    description: "A balanced mid-size display for living rooms and offices.",
-    image: "/images/display-42.jpg",
-    category: "DISPLAYS",
-    sortOrder: 2,
-  },
-  {
-    name: '50" LED / LCD',
-    description: "A larger screen option for bigger rooms — ask for current stock.",
-    image: "/images/display-50.jpg",
-    category: "DISPLAYS",
-    sortOrder: 3,
-  },
+function seedCategory(category: ProductCategory, items: GalleryItem[]) {
+  return items.map((item, index) => ({
+    name: item.name,
+    description: item.description ?? "",
+    image: item.image,
+    category,
+    sortOrder: index + 1,
+    price: item.price && item.price > 0 ? item.price : 0,
+    quantity: item.quantity && item.quantity > 0 ? item.quantity : 0,
+  }));
+}
+
+const seedProducts = [
+  ...seedCategory("LAPTOPS", laptopGallery),
+  ...seedCategory("COMPUTERS", pcGallery),
+  ...seedCategory("ACCESSORIES", accessoryGallery),
+  ...seedCategory("SPARE_PARTS", sparePartsGallery),
+  ...seedCategory("DISPLAYS", televisionSizes),
 ];
 
 async function main() {
-  const email = "zeeshanlaptop35@gmail.com";
-  const password = "Zeeshan@xyz123";
+  // Bootstrap credentials live in DB only (not used at runtime from .env).
+  const email = "admin@gmail.com";
+  const password = "admin@123";
   const passwordHash = await bcrypt.hash(password, 12);
 
   let lastError: unknown;
   for (let attempt = 1; attempt <= 5; attempt++) {
     try {
-      await prisma.adminUser.upsert({
-        where: { email },
-        update: { passwordHash },
-        create: { email, passwordHash },
-      });
-      console.log(`Admin saved (bcrypt): ${email}`);
+      const existing = await prisma.adminUser.findFirst({ orderBy: { createdAt: "asc" } });
+      if (existing) {
+        await prisma.adminUser.update({
+          where: { id: existing.id },
+          data: { email, passwordHash },
+        });
+        // Remove any leftover extra admin rows so login stays single-account.
+        await prisma.adminUser.deleteMany({ where: { id: { not: existing.id } } });
+      } else {
+        await prisma.adminUser.create({ data: { email, passwordHash } });
+      }
+      console.log(`Admin saved in DB (bcrypt): ${email}`);
       lastError = null;
       break;
     } catch (error) {
@@ -106,12 +71,51 @@ async function main() {
         image: p.image,
         category: p.category,
         sortOrder: p.sortOrder,
+        price: p.price,
+        quantity: p.quantity,
         active: true,
       })),
     });
     console.log(`Seeded ${seedProducts.length} products.`);
   } else {
-    console.log(`Skipped product seed — ${existing} products already exist.`);
+    // Fill assumed prices/qty on sale products that still have 0 (admin can edit later)
+    let updated = 0;
+    for (const item of seedProducts) {
+      if (!item.price) continue;
+      const result = await prisma.product.updateMany({
+        where: {
+          active: true,
+          price: 0,
+          OR: [{ name: item.name }, { image: item.image }],
+        },
+        data: {
+          price: item.price,
+          ...(item.quantity > 0 ? { quantity: item.quantity } : {}),
+        },
+      });
+      updated += result.count;
+    }
+
+    const categoryDefaults: Record<ProductCategory, { price: number; quantity: number }> = {
+      LAPTOPS: { price: 55000, quantity: 3 },
+      COMPUTERS: { price: 52000, quantity: 3 },
+      DISPLAYS: { price: 45000, quantity: 2 },
+      ACCESSORIES: { price: 1500, quantity: 10 },
+      SPARE_PARTS: { price: 4500, quantity: 5 },
+    };
+    for (const [category, defaults] of Object.entries(categoryDefaults) as Array<
+      [ProductCategory, { price: number; quantity: number }]
+    >) {
+      const result = await prisma.product.updateMany({
+        where: { active: true, price: 0, category },
+        data: defaults,
+      });
+      updated += result.count;
+    }
+
+    console.log(
+      `Skipped full product seed — ${existing} products already exist. Updated assumed price on ${updated} zero-price rows.`,
+    );
   }
 }
 
