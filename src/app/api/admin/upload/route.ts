@@ -52,11 +52,10 @@ export async function POST(request: Request) {
         const form = await request.formData();
         const file = form.get("file");
         folderRaw = String(form.get("folder") || "products");
-        if (file instanceof File || (typeof Blob !== "undefined" && file instanceof Blob)) {
-          const blob = file as Blob & { name?: string; type?: string };
-          fileName = blob.name || "upload.jpg";
-          mime = normalizeMime(blob.type, fileName);
-          buffer = Buffer.from(await blob.arrayBuffer());
+        if (file instanceof File) {
+          fileName = file.name || "upload.jpg";
+          mime = normalizeMime(file.type, fileName);
+          buffer = Buffer.from(await file.arrayBuffer());
         }
       } catch {
         return NextResponse.json(

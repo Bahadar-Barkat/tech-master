@@ -111,7 +111,7 @@ export function SiteSearch() {
               }}
               placeholder="Search"
               aria-controls={listId}
-              aria-expanded={open && results.length > 0}
+              aria-autocomplete="list"
               className="h-full w-full min-w-0 bg-transparent px-2 text-[11px] outline-none placeholder:text-muted-foreground sm:px-2.5 sm:text-sm"
             />
             {query ? (
