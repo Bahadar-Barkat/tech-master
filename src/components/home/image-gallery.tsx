@@ -143,11 +143,6 @@ export function ImageGallery({
             {cta}
           </a>
         </Button>
-        <Button asChild variant={dark ? "contact" : "outline"} className="w-full sm:w-auto">
-          <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-            WhatsApp {site.whatsappNumber}
-          </a>
-        </Button>
       </div>
     </div>
   );

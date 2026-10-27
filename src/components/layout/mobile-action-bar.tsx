@@ -2,9 +2,10 @@
 
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useSite } from "@/components/site-provider";
 
-/** Mobile-only Call + WhatsApp shortcuts. */
+/** Mobile-only Call + Contact shortcuts (WhatsApp stays as floating icon). */
 export function MobileActionBar() {
   const pathname = usePathname();
   const site = useSite();
@@ -20,14 +21,12 @@ export function MobileActionBar() {
           <Phone className="size-4" />
           Call
         </a>
-        <a
-          href={site.whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent-gold text-sm font-bold text-footer active:opacity-90"
+        <Link
+          href="/contact"
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-card text-sm font-bold text-foreground active:opacity-90"
         >
-          WhatsApp
-        </a>
+          Contact
+        </Link>
       </div>
     </div>
   );

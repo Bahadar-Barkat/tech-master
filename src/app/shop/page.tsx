@@ -31,7 +31,7 @@ export default async function ShopPage() {
       <PageHero
         eyebrow={`Shop ${site.shortName}`}
         title="Browse the full range"
-        copy="Find computers, laptops, LED TVs, accessories and spare parts. Products update from the admin panel — call or WhatsApp for live stock and pricing."
+        copy="Find computers, laptops, LED TVs, accessories and spare parts. Contact the shop for live stock and pricing."
       />
       <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">

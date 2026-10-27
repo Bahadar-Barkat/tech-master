@@ -18,7 +18,7 @@ export function TelevisionRange() {
         <SectionHeading
           eyebrow="LED TVs"
           title="32 · 40 · 55 · 85 inch available"
-          copy="Pick a screen size, then call or WhatsApp for current models and stock. Full TV list is also on the LED TVs page."
+          copy="Pick a screen size, then contact the shop for current models and stock. Full TV list is also on the LED TVs page."
         />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
           {televisionSizes.map((item, index) => {

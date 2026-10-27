@@ -48,9 +48,11 @@ export function SiteFooter() {
               {site.phones.map((phone) => (
                 <a key={phone.number} href={phone.href} className="block hover:text-accent-gold">
                   {phone.number}
-                  {"whatsapp" in phone && phone.whatsapp ? " · WhatsApp" : ""}
                 </a>
               ))}
+              <Link href="/contact" className="block font-semibold text-accent-gold hover:underline">
+                Contact page
+              </Link>
             </div>
             <p className="mt-3 text-sm leading-6 text-footer-foreground/65">{site.address}</p>
           </div>

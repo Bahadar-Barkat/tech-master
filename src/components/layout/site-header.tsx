@@ -83,6 +83,9 @@ export function SiteHeader() {
                 Call
               </a>
             </Button>
+            <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
+              <Link href="/contact">Contact</Link>
+            </Button>
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -121,17 +124,14 @@ export function SiteHeader() {
                   <Button asChild className="w-full">
                     <a href={site.phoneHref}>
                       <Phone />
-                      Call {site.phone}
+                      Call
                     </a>
                   </Button>
-                  <Button asChild variant="outline" className="w-full">
-                    <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                      WhatsApp {site.whatsappNumber}
-                    </a>
-                  </Button>
-                  <Button asChild variant="secondary" className="w-full">
-                    <a href={site.phones[2].href}>Call {site.phones[2].number}</a>
-                  </Button>
+                  <SheetClose asChild>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/contact">Contact details</Link>
+                    </Button>
+                  </SheetClose>
                 </div>
               </SheetContent>
             </Sheet>

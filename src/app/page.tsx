@@ -49,9 +49,7 @@ export default async function HomePage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="contact" className="w-full sm:w-auto">
-                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                  WhatsApp {site.whatsappNumber}
-                </a>
+                <Link href="/contact">Contact us</Link>
               </Button>
             </div>
             <p className="mt-6 flex items-start gap-2 text-sm text-on-image/75">
@@ -103,7 +101,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Shop departments"
             title="What do you need today?"
-            copy="Browse a department, then call or WhatsApp for live stock and prices. Products below update from the admin panel."
+            copy="Browse a department, then contact the shop for live stock and prices."
           />
           <CategoryRail />
         </div>
@@ -202,9 +200,7 @@ export default async function HomePage() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp {site.whatsappNumber}
-              </a>
+              <Link href="/contact">Contact us</Link>
             </Button>
           </div>
         </div>
@@ -218,19 +214,6 @@ export default async function HomePage() {
               Find {site.name} in Khanewal.
             </h2>
             <p className="mt-4 leading-7 text-muted-foreground">{site.address}</p>
-            <div className="mt-5 space-y-2 text-sm font-semibold">
-              {site.phones.map((phone) => (
-                <a key={phone.number} href={phone.href} className="flex items-center gap-2 hover:text-primary">
-                  <Phone className="size-4 text-accent-gold" />
-                  {phone.number}
-                  {"whatsapp" in phone && phone.whatsapp ? (
-                    <span className="rounded bg-accent-gold-soft px-1.5 py-0.5 text-[10px] font-bold text-primary">
-                      WhatsApp
-                    </span>
-                  ) : null}
-                </a>
-              ))}
-            </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button asChild>
                 <a href={site.directionsHref} target="_blank" rel="noreferrer">
@@ -239,7 +222,7 @@ export default async function HomePage() {
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/contact">Contact page</Link>
+                <Link href="/contact">Contact</Link>
               </Button>
             </div>
           </div>
@@ -258,7 +241,7 @@ export default async function HomePage() {
               Ready to buy or repair?
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-              Call or WhatsApp {site.name} today.
+              Visit or contact {site.name} today.
             </h2>
           </div>
           <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
@@ -269,13 +252,11 @@ export default async function HomePage() {
             >
               <a href={site.phoneHref}>
                 <Phone />
-                Call {site.phone}
+                Call
               </a>
             </Button>
             <Button asChild size="lg" variant="contact" className="w-full md:w-auto">
-              <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp
-              </a>
+              <Link href="/contact">Contact</Link>
             </Button>
           </div>
         </div>

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: product.name,
     description:
       product.description ||
-      `Ask ${site.name} about ${product.name} — call or WhatsApp for price and availability.`,
+      `Ask ${site.name} about ${product.name} — contact the shop for price and availability.`,
   };
 }
 
@@ -36,9 +36,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const priceLabel = formatPkr(product.price);
   const categoryPath = categoryHref(product.category);
   const categoryName = categoryLabel(product.category);
-  const whatsappMessage = encodeURIComponent(
-    `Hi ${site.name}, I want to ask about: ${product.name}`,
-  );
 
   return (
     <>
@@ -94,7 +91,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     Price
                   </dt>
                   <dd className="mt-1 font-display text-2xl font-bold text-primary">
-                    {priceLabel || "Call / WhatsApp for price"}
+                    {priceLabel || "Ask shop for price"}
                   </dd>
                 </div>
                 <div>
@@ -117,37 +114,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 ) : null}
               </dl>
               <p className="mt-5 rounded-2xl bg-accent-gold-soft px-4 py-3 text-sm font-medium leading-6 text-foreground">
-                No online payment on this site. Call or WhatsApp the shop to confirm price,
-                stock and visit timing.
+                No online payment on this site. Contact the shop to confirm price, stock and visit
+                timing.
               </p>
             </div>
 
             <div className="mt-5 rounded-3xl border border-border bg-footer p-5 text-footer-foreground sm:p-7">
-              <h2 className="font-display text-xl font-bold">Contact to buy / enquire</h2>
+              <h2 className="font-display text-xl font-bold">Enquire about this product</h2>
               <p className="mt-2 text-sm text-footer-foreground/70">{site.address}</p>
               <div className="mt-5 grid gap-2.5">
-                {site.phones.map((phone) => (
-                  <Button
-                    key={phone.number}
-                    asChild
-                    size="lg"
-                    className="w-full justify-start bg-accent-gold text-footer hover:bg-accent-gold/90"
-                  >
-                    <a href={phone.href}>
-                      <Phone />
-                      {phone.number}
-                      {"whatsapp" in phone && phone.whatsapp ? " · WhatsApp" : ""}
-                    </a>
-                  </Button>
-                ))}
-                <Button asChild size="lg" variant="contact" className="w-full justify-start">
-                  <a
-                    href={`${site.whatsappHref}?text=${whatsappMessage}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    WhatsApp about this product
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full justify-start bg-accent-gold text-footer hover:bg-accent-gold/90"
+                >
+                  <a href={site.phoneHref}>
+                    <Phone />
+                    Call
                   </a>
+                </Button>
+                <Button asChild size="lg" variant="contact" className="w-full justify-start">
+                  <Link href="/contact">Contact details</Link>
                 </Button>
                 <Button asChild size="lg" variant="contact" className="w-full justify-start">
                   <a href={site.directionsHref} target="_blank" rel="noreferrer">

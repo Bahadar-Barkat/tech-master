@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Computer, HardDrive, MapPin, Phone, ShieldCheck, Tv, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/section";
@@ -22,7 +23,7 @@ export default function AboutPage() {
           <p className="text-lg leading-8 text-muted-foreground">
             Buy and sell laptops, computers and LED TVs. We also stock accessories and spare parts,
             and offer repair work with a guarantee for your satisfaction. Visit us at Block No. 8,
-            Computer Market, Khanewal — or call / WhatsApp for current stock and pricing.
+            Computer Market, Khanewal — or contact us for current stock and pricing.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {site.highlights.map((item) => (
@@ -76,18 +77,14 @@ export default function AboutPage() {
               {site.address}
             </a>
             <div className="mt-4 flex flex-wrap gap-3">
-              {site.phones.map((phone) => (
-                <Button key={phone.number} asChild variant="outline">
-                  <a href={phone.href}>
-                    <Phone />
-                    {phone.number}
-                  </a>
-                </Button>
-              ))}
               <Button asChild>
-                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                  WhatsApp
+                <a href={site.phoneHref}>
+                  <Phone />
+                  Call
                 </a>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/contact">Contact</Link>
               </Button>
             </div>
           </div>
