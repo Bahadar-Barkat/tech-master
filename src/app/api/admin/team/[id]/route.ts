@@ -19,6 +19,14 @@ export async function PATCH(request: Request, context: Ctx) {
   const { id } = await context.params;
 
   try {
+    const existing = await prisma.teamMember.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!existing) {
+      return NextResponse.json({ error: "Team member not found." }, { status: 404 });
+    }
+
     const body = await request.json();
     const data: {
       name?: string;
@@ -36,11 +44,30 @@ export async function PATCH(request: Request, context: Ctx) {
     if (body.active != null) data.active = Boolean(body.active);
     if (body.isOwner != null) data.isOwner = Boolean(body.isOwner);
 
-    if (data.isOwner) {
-      await prisma.teamMember.updateMany({
-        where: { NOT: { id } },
-        data: { isOwner: false },
+    if (data.name !== undefined && !data.name) {
+      return NextResponse.json({ error: "Name is required." }, { status: 400 });
+    }
+    if (data.image !== undefined && !data.image) {
+      return NextResponse.json({ error: "Image is required." }, { status: 400 });
+    }
+
+    // Only one owner allowed — do not auto-clear; ask admin to uncheck the current owner first.
+    if (data.isOwner === true) {
+      const currentOwner = await prisma.teamMember.findFirst({
+        where: { isOwner: true, active: true },
+        select: { id: true, name: true },
       });
+      if (currentOwner && currentOwner.id !== id) {
+        return NextResponse.json(
+          {
+            error: `Only one owner is allowed. Please edit "${currentOwner.name}" first and uncheck Owner, then try again.`,
+            code: "OWNER_EXISTS",
+            ownerName: currentOwner.name,
+            ownerId: currentOwner.id,
+          },
+          { status: 409 },
+        );
+      }
     }
 
     const member = await prisma.teamMember.update({
@@ -52,8 +79,9 @@ export async function PATCH(request: Request, context: Ctx) {
     revalidateStorefront();
     return NextResponse.json({ member });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Could not update team member." }, { status: 404 });
+    console.error("[admin/team PATCH]", error);
+    const message = error instanceof Error ? error.message : "Could not update team member.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -72,7 +100,7 @@ export async function DELETE(_request: Request, context: Ctx) {
     revalidateStorefront();
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Could not hide team member." }, { status: 404 });
+    console.error("[admin/team DELETE]", error);
+    return NextResponse.json({ error: "Could not hide team member." }, { status: 500 });
   }
 }

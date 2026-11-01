@@ -29,6 +29,8 @@ export function AdminTeamPanel() {
   const [form, setForm] = useState(empty);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [ownerWarnOpen, setOwnerWarnOpen] = useState(false);
+  const [ownerWarnName, setOwnerWarnName] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -83,6 +85,26 @@ export function AdminTeamPanel() {
     setError("");
   }
 
+  function otherActiveOwner() {
+    return members.find(
+      (m) => m.active && m.isOwner && (!editingId || m.id !== editingId),
+    );
+  }
+
+  function onOwnerCheckbox(checked: boolean) {
+    if (!checked) {
+      setForm((p) => ({ ...p, isOwner: false }));
+      return;
+    }
+    const existing = otherActiveOwner();
+    if (existing) {
+      setOwnerWarnName(existing.name);
+      setOwnerWarnOpen(true);
+      return;
+    }
+    setForm((p) => ({ ...p, isOwner: true }));
+  }
+
   async function uploadImage(file: File) {
     setUploading(true);
     setError("");
@@ -102,6 +124,16 @@ export function AdminTeamPanel() {
       setError("Upload a Cloudinary image first.");
       return;
     }
+
+    if (form.isOwner) {
+      const existing = otherActiveOwner();
+      if (existing) {
+        setOwnerWarnName(existing.name);
+        setOwnerWarnOpen(true);
+        return;
+      }
+    }
+
     setSaving(true);
     setError("");
     try {
@@ -119,6 +151,11 @@ export function AdminTeamPanel() {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.code === "OWNER_EXISTS") {
+          setOwnerWarnName(data.ownerName || "the current owner");
+          setOwnerWarnOpen(true);
+          return;
+        }
         setError(data.error || "Save failed");
         return;
       }
@@ -143,7 +180,7 @@ export function AdminTeamPanel() {
         <div>
           <h2 className="text-lg font-bold sm:text-xl">Team members</h2>
           <p className="mt-0.5 text-sm text-slate-500">
-            Click Edit to open the member form in a popup.
+            Only one Owner can be marked. That person stays centered on the website.
           </p>
         </div>
         <button
@@ -253,7 +290,7 @@ export function AdminTeamPanel() {
               <input
                 type="checkbox"
                 checked={form.isOwner}
-                onChange={(e) => setForm((p) => ({ ...p, isOwner: e.target.checked }))}
+                onChange={(e) => onOwnerCheckbox(e.target.checked)}
               />
               Owner (centered in team section)
             </label>
@@ -295,6 +332,29 @@ export function AdminTeamPanel() {
               </button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={ownerWarnOpen} onOpenChange={setOwnerWarnOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Owner already set</DialogTitle>
+            <DialogDescription>
+              Only one owner is allowed. Please edit{" "}
+              <strong className="text-foreground">{ownerWarnName || "the current owner"}</strong>{" "}
+              first and uncheck <strong className="text-foreground">Owner</strong>, then mark this
+              member as owner.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <button
+              type="button"
+              onClick={() => setOwnerWarnOpen(false)}
+              className="rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+            >
+              Got it
+            </button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>

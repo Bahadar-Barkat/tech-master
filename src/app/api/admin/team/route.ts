@@ -39,7 +39,21 @@ export async function POST(request: Request) {
     }
 
     if (isOwner) {
-      await prisma.teamMember.updateMany({ data: { isOwner: false } });
+      const currentOwner = await prisma.teamMember.findFirst({
+        where: { isOwner: true, active: true },
+        select: { id: true, name: true },
+      });
+      if (currentOwner) {
+        return NextResponse.json(
+          {
+            error: `Only one owner is allowed. Please edit "${currentOwner.name}" first and uncheck Owner, then try again.`,
+            code: "OWNER_EXISTS",
+            ownerName: currentOwner.name,
+            ownerId: currentOwner.id,
+          },
+          { status: 409 },
+        );
+      }
     }
 
     const member = await prisma.teamMember.create({
@@ -57,7 +71,8 @@ export async function POST(request: Request) {
     revalidateStorefront();
     return NextResponse.json({ member }, { status: 201 });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Could not create team member." }, { status: 500 });
+    console.error("[admin/team POST]", error);
+    const message = error instanceof Error ? error.message : "Could not create team member.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
