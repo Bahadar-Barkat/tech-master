@@ -6,10 +6,19 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CmsTeamMember } from "@/lib/site-config";
 
+function findOwnerIndex(members: readonly CmsTeamMember[]) {
+  const flagged = members.findIndex((m) => m.isOwner);
+  if (flagged >= 0) return flagged;
+  // Fallback if admin forgot the Owner checkbox
+  return members.findIndex(
+    (m) => /\bowner\b/i.test(m.name) || /\bowner\b/i.test(m.role),
+  );
+}
+
 /** Always place owner in the geometric center; remaining members split left/right. */
 function orderedWithOwnerCenter(members: readonly CmsTeamMember[]) {
   if (members.length <= 1) return [...members];
-  const ownerIndex = members.findIndex((m) => m.isOwner);
+  const ownerIndex = findOwnerIndex(members);
   if (ownerIndex < 0) return [...members];
   const owner = members[ownerIndex]!;
   const others = members.filter((_, i) => i !== ownerIndex);
