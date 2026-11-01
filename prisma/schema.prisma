@@ -81,4 +81,8 @@ model SiteSettings {
   categoryCards  String @default("[]")
   // JSON array: { id, label, hint, images: { name, image }[] }[]
   serviceGalleries String @default("[]")
+  // Owner intro video (Cloudinary URL). Thumbnail = owner team photo on the frontend.
+  ownerIntroVideoUrl  String @default("")
+  ownerIntroTitle     String @default("")
+  ownerIntroSubtitle  String @default("")
 }

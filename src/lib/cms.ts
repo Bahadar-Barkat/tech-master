@@ -129,6 +129,9 @@ export async function getSiteConfig(): Promise<SiteConfig> {
         heroTiles: true,
         categoryCards: true,
         serviceGalleries: true,
+        ownerIntroVideoUrl: true,
+        ownerIntroTitle: true,
+        ownerIntroSubtitle: true,
       },
     });
     if (!row) return fallback;
@@ -163,6 +166,9 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       heroTiles: parseHeroTiles(row.heroTiles, fallback.heroTiles),
       categoryCards: parseCategoryCards(row.categoryCards, fallback.categoryCards),
       serviceGalleries: parseServiceGalleries(row.serviceGalleries, fallback.serviceGalleries),
+      ownerIntroVideoUrl: row.ownerIntroVideoUrl?.trim() || fallback.ownerIntroVideoUrl,
+      ownerIntroTitle: row.ownerIntroTitle?.trim() || fallback.ownerIntroTitle,
+      ownerIntroSubtitle: row.ownerIntroSubtitle?.trim() || fallback.ownerIntroSubtitle,
     };
   } catch (error) {
     console.error("[cms] getSiteConfig failed", error);

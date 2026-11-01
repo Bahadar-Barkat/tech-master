@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, MapPin, Phone, Wrench } from "lucide-react";
 import { CategoryRail } from "@/components/home/category-rail";
 import { ImageGallery } from "@/components/home/image-gallery";
 import { TeamShowcase } from "@/components/home/team-showcase";
+import { OwnerIntroVideo } from "@/components/home/owner-intro-video";
 import { TelevisionRange } from "@/components/home/television-range";
 import { StoreMap } from "@/components/contact/store-map";
 import { Button } from "@/components/ui/button";
@@ -233,6 +234,8 @@ export default async function HomePage() {
       </section>
 
       <TeamShowcase members={team} />
+
+      <OwnerIntroVideo posterUrl={team.find((m) => m.isOwner)?.image || team[0]?.image} />
 
       <section className="bg-contact py-12 text-footer-foreground sm:py-16">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-3 sm:px-4 md:flex-row md:items-center md:justify-between lg:px-8">

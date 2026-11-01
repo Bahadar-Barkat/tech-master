@@ -70,6 +70,9 @@ export type SiteConfig = {
   heroTiles: HeroTile[];
   categoryCards: CategoryCard[];
   serviceGalleries: ServiceGallery[];
+  ownerIntroVideoUrl: string;
+  ownerIntroTitle: string;
+  ownerIntroSubtitle: string;
 };
 
 export type CmsTeamMember = {
@@ -147,5 +150,9 @@ export function defaultSiteConfig(): SiteConfig {
     heroTiles: defaultHeroTiles(),
     categoryCards: defaultCategoryCards(),
     serviceGalleries: defaultServiceGalleries(),
+    ownerIntroVideoUrl: "",
+    ownerIntroTitle: "A message from the owner",
+    ownerIntroSubtitle:
+      "Hear about 786 Laptop House — our products, repairs, and how we help customers in Khanewal.",
   };
 }

@@ -32,6 +32,9 @@ export async function GET() {
         highlight1: fallback.highlights[0] || "",
         highlight2: fallback.highlights[1] || "",
         highlight3: fallback.highlights[2] || "",
+        ownerIntroVideoUrl: fallback.ownerIntroVideoUrl,
+        ownerIntroTitle: fallback.ownerIntroTitle,
+        ownerIntroSubtitle: fallback.ownerIntroSubtitle,
       },
     });
   }
@@ -50,6 +53,9 @@ export async function GET() {
       highlight1: row.highlight1,
       highlight2: row.highlight2,
       highlight3: row.highlight3,
+      ownerIntroVideoUrl: row.ownerIntroVideoUrl || "",
+      ownerIntroTitle: row.ownerIntroTitle || "",
+      ownerIntroSubtitle: row.ownerIntroSubtitle || "",
     },
   });
 }
@@ -75,6 +81,9 @@ export async function PUT(request: Request) {
       highlight1: String(body.highlight1 || "").trim(),
       highlight2: String(body.highlight2 || "").trim(),
       highlight3: String(body.highlight3 || "").trim(),
+      ownerIntroVideoUrl: String(body.ownerIntroVideoUrl || "").trim(),
+      ownerIntroTitle: String(body.ownerIntroTitle || "").trim(),
+      ownerIntroSubtitle: String(body.ownerIntroSubtitle || "").trim(),
     };
 
     if (!data.name || !data.phone1 || !data.address) {
@@ -84,7 +93,6 @@ export async function PUT(request: Request) {
       );
     }
 
-    // Only update basic fields — keep other CMS JSON columns untouched.
     const settings = await prisma.siteSettings.upsert({
       where: { id: "default" },
       create: {
@@ -115,6 +123,9 @@ export async function PUT(request: Request) {
         highlight1: settings.highlight1,
         highlight2: settings.highlight2,
         highlight3: settings.highlight3,
+        ownerIntroVideoUrl: settings.ownerIntroVideoUrl,
+        ownerIntroTitle: settings.ownerIntroTitle,
+        ownerIntroSubtitle: settings.ownerIntroSubtitle,
       },
     });
   } catch (error) {

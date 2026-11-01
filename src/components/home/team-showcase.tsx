@@ -6,10 +6,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CmsTeamMember } from "@/lib/site-config";
 
+/** Always place owner in the geometric center; remaining members split left/right. */
 function orderedWithOwnerCenter(members: readonly CmsTeamMember[]) {
-  if (members.length === 0) return [];
+  if (members.length <= 1) return [...members];
   const ownerIndex = members.findIndex((m) => m.isOwner);
-  if (ownerIndex <= 0) return [...members];
+  if (ownerIndex < 0) return [...members];
   const owner = members[ownerIndex]!;
   const others = members.filter((_, i) => i !== ownerIndex);
   const mid = Math.floor(others.length / 2);

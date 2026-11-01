@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import { uploadAdminVideo } from "@/lib/admin-upload";
 
 type SettingsForm = {
   name: string;
@@ -17,6 +18,9 @@ type SettingsForm = {
   highlight1: string;
   highlight2: string;
   highlight3: string;
+  ownerIntroVideoUrl: string;
+  ownerIntroTitle: string;
+  ownerIntroSubtitle: string;
 };
 
 function PasswordField({
@@ -79,6 +83,8 @@ export function AdminSettingsPanel() {
   const [loginError, setLoginError] = useState("");
   const [savedSite, setSavedSite] = useState(false);
   const [savedLogin, setSavedLogin] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
 
   useEffect(() => {
     void (async () => {
@@ -109,6 +115,9 @@ export function AdminSettingsPanel() {
           highlight1: s.highlight1 || "",
           highlight2: s.highlight2 || "",
           highlight3: s.highlight3 || "",
+          ownerIntroVideoUrl: s.ownerIntroVideoUrl || "",
+          ownerIntroTitle: s.ownerIntroTitle || "",
+          ownerIntroSubtitle: s.ownerIntroSubtitle || "",
         });
 
         if (accountRes.ok) {
@@ -208,7 +217,7 @@ export function AdminSettingsPanel() {
       <div>
         <h2 className="text-lg font-bold sm:text-xl">Settings</h2>
         <p className="mt-0.5 text-sm text-slate-500">
-          Hero text, contact info, and admin login only. Products and team have their own tabs.
+          Hero, contact, owner intro video, and admin login. Products and team have their own tabs.
         </p>
       </div>
 
@@ -243,9 +252,69 @@ export function AdminSettingsPanel() {
           {field("address", "Address")}
         </section>
 
+        <section className="space-y-3 border-t border-slate-200 pt-5">
+          <h3 className="font-bold">Owner intro video</h3>
+          <p className="text-sm text-slate-500">
+            Homepage section. Max 5 minutes / 100MB. Thumbnail uses the Owner photo from the Team
+            tab.
+          </p>
+          {field("ownerIntroTitle", "Video section title")}
+          {field("ownerIntroSubtitle", "Short description under title", true)}
+          <div>
+            <p className="text-sm font-medium">Upload video (Cloudinary)</p>
+            <input
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime,video/*"
+              className="mt-1 block w-full text-sm"
+              disabled={uploadingVideo}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file || !form) return;
+                setUploadingVideo(true);
+                setVideoProgress(0);
+                setError("");
+                void uploadAdminVideo(file, "intro", setVideoProgress)
+                  .then((data) => {
+                    setForm((p) => (p ? { ...p, ownerIntroVideoUrl: data.url } : p));
+                  })
+                  .catch((err: unknown) => {
+                    setError(err instanceof Error ? err.message : "Video upload failed");
+                  })
+                  .finally(() => {
+                    setUploadingVideo(false);
+                    setVideoProgress(0);
+                  });
+              }}
+            />
+            {uploadingVideo ? (
+              <p className="mt-1 text-xs text-slate-500">Uploading… {videoProgress}%</p>
+            ) : null}
+            {form.ownerIntroVideoUrl ? (
+              <div className="mt-3 space-y-2">
+                <video
+                  src={form.ownerIntroVideoUrl}
+                  className="aspect-video w-full rounded-lg border border-slate-200 bg-black object-contain"
+                  controls
+                  preload="metadata"
+                />
+                <button
+                  type="button"
+                  className="text-sm font-semibold text-red-600"
+                  onClick={() => setForm((p) => (p ? { ...p, ownerIntroVideoUrl: "" } : p))}
+                >
+                  Remove video
+                </button>
+              </div>
+            ) : (
+              <p className="mt-1 text-xs text-slate-500">No intro video uploaded yet.</p>
+            )}
+          </div>
+        </section>
+
         <button
           type="submit"
-          disabled={savingSite}
+          disabled={savingSite || uploadingVideo}
           className="rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60"
         >
           {savingSite ? "Saving…" : "Save website settings"}

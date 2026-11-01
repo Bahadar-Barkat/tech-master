@@ -85,6 +85,9 @@ try {
   await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "heroTiles" TEXT NOT NULL DEFAULT '[]'`;
   await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "categoryCards" TEXT NOT NULL DEFAULT '[]'`;
   await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "serviceGalleries" TEXT NOT NULL DEFAULT '[]'`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroVideoUrl" TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroTitle" TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroSubtitle" TEXT NOT NULL DEFAULT ''`;
 
   console.log("[ensure-schema] Product + TeamMember + SiteSettings ready");
 } catch (error) {

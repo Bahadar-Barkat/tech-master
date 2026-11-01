@@ -42,3 +42,26 @@ export async function uploadImageBuffer(buffer: Buffer, folder = "786-laptops") 
     stream.end(buffer);
   });
 }
+
+/** Signed params so the browser can upload large videos straight to Cloudinary (bypasses Vercel body limits). */
+export function createCloudinaryUploadSignature(params: {
+  folder: string;
+  resourceType?: "image" | "video" | "auto";
+}) {
+  const client = configureCloudinary();
+  const timestamp = Math.round(Date.now() / 1000);
+  const folder = params.folder;
+  const signature = client.utils.api_sign_request(
+    { timestamp, folder },
+    process.env.CLOUDINARY_API_SECRET as string,
+  );
+
+  return {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME as string,
+    apiKey: process.env.CLOUDINARY_API_KEY as string,
+    timestamp,
+    folder,
+    signature,
+    resourceType: params.resourceType || "auto",
+  };
+}
