@@ -70,6 +70,34 @@ function PasswordField({
   );
 }
 
+/** Must stay outside the panel — defining it inside remounts inputs on every keystroke and jumps scroll. */
+function SettingsBlock({
+  step,
+  title,
+  hint,
+  children,
+}: {
+  step: string;
+  title: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-orange-600 text-sm font-bold text-white">
+          {step}
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-base font-bold sm:text-lg">{title}</h3>
+          <p className="mt-0.5 text-sm text-slate-500">{hint}</p>
+        </div>
+      </div>
+      <div className="space-y-3">{children}</div>
+    </section>
+  );
+}
+
 export function AdminSettingsPanel() {
   const router = useRouter();
   const [form, setForm] = useState<SettingsForm | null>(null);
@@ -212,33 +240,6 @@ export function AdminSettingsPanel() {
     </label>
   );
 
-  function Block({
-    step,
-    title,
-    hint,
-    children,
-  }: {
-    step: string;
-    title: string;
-    hint: string;
-    children: React.ReactNode;
-  }) {
-    return (
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-orange-600 text-sm font-bold text-white">
-            {step}
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-base font-bold sm:text-lg">{title}</h3>
-            <p className="mt-0.5 text-sm text-slate-500">{hint}</p>
-          </div>
-        </div>
-        <div className="space-y-3">{children}</div>
-      </section>
-    );
-  }
-
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
@@ -253,7 +254,7 @@ export function AdminSettingsPanel() {
       {savedSite ? <p className="text-sm text-green-700">Website settings saved.</p> : null}
 
       <form onSubmit={onSaveSite} className="space-y-5">
-        <Block
+        <SettingsBlock
           step="1"
           title="Hero section"
           hint="Homepage top banner text only (not images)."
@@ -271,9 +272,9 @@ export function AdminSettingsPanel() {
               {field("highlight3", "Trust line 3")}
             </div>
           </div>
-        </Block>
+        </SettingsBlock>
 
-        <Block
+        <SettingsBlock
           step="2"
           title="Contact info"
           hint="Shop name, phones, WhatsApp and address used across the site."
@@ -286,9 +287,9 @@ export function AdminSettingsPanel() {
             {field("whatsappNumber", "WhatsApp number")}
           </div>
           {field("address", "Address")}
-        </Block>
+        </SettingsBlock>
 
-        <Block
+        <SettingsBlock
           step="3"
           title="Owner intro video"
           hint="Shows on homepage under the team section. Max 5 min / 100MB. Thumbnail = Owner photo from Team tab."
@@ -345,7 +346,7 @@ export function AdminSettingsPanel() {
               <p className="mt-2 text-xs text-slate-500">No intro video uploaded yet.</p>
             )}
           </div>
-        </Block>
+        </SettingsBlock>
 
         <button
           type="submit"
