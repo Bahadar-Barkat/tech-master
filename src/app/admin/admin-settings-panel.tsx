@@ -212,36 +212,72 @@ export function AdminSettingsPanel() {
     </label>
   );
 
+  function Block({
+    step,
+    title,
+    hint,
+    children,
+  }: {
+    step: string;
+    title: string;
+    hint: string;
+    children: React.ReactNode;
+  }) {
+    return (
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-orange-600 text-sm font-bold text-white">
+            {step}
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-base font-bold sm:text-lg">{title}</h3>
+            <p className="mt-0.5 text-sm text-slate-500">{hint}</p>
+          </div>
+        </div>
+        <div className="space-y-3">{children}</div>
+      </section>
+    );
+  }
+
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-5">
       <div>
         <h2 className="text-lg font-bold sm:text-xl">Settings</h2>
         <p className="mt-0.5 text-sm text-slate-500">
-          Hero, contact, owner intro video, and admin login. Products and team have their own tabs.
+          Each block is separate. Save website settings once after editing blocks 1–3. Login is
+          saved separately.
         </p>
       </div>
 
-      <form
-        onSubmit={onSaveSite}
-        className="space-y-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-      >
-        {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        {savedSite ? (
-          <p className="text-sm text-green-700">Website settings saved.</p>
-        ) : null}
+      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {savedSite ? <p className="text-sm text-green-700">Website settings saved.</p> : null}
 
-        <section className="space-y-3">
-          <h3 className="font-bold">Hero section</h3>
+      <form onSubmit={onSaveSite} className="space-y-5">
+        <Block
+          step="1"
+          title="Hero section"
+          hint="Homepage top banner text only (not images)."
+        >
           {field("heroEyebrow", "Small top line (eyebrow)")}
           {field("heroTitle", "Main title (under 786)")}
           {field("heroSubtitle", "Short description under title", true)}
-          {field("highlight1", "Trust line 1")}
-          {field("highlight2", "Trust line 2")}
-          {field("highlight3", "Trust line 3")}
-        </section>
+          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+              Trust lines (3 short points under hero)
+            </p>
+            <div className="space-y-3">
+              {field("highlight1", "Trust line 1")}
+              {field("highlight2", "Trust line 2")}
+              {field("highlight3", "Trust line 3")}
+            </div>
+          </div>
+        </Block>
 
-        <section className="space-y-3 border-t border-slate-200 pt-5">
-          <h3 className="font-bold">Contact info</h3>
+        <Block
+          step="2"
+          title="Contact info"
+          hint="Shop name, phones, WhatsApp and address used across the site."
+        >
           {field("name", "Shop name")}
           <div className="grid gap-3 sm:grid-cols-2">
             {field("phone1", "Phone 1")}
@@ -250,22 +286,21 @@ export function AdminSettingsPanel() {
             {field("whatsappNumber", "WhatsApp number")}
           </div>
           {field("address", "Address")}
-        </section>
+        </Block>
 
-        <section className="space-y-3 border-t border-slate-200 pt-5">
-          <h3 className="font-bold">Owner intro video</h3>
-          <p className="text-sm text-slate-500">
-            Homepage section. Max 5 minutes / 100MB. Thumbnail uses the Owner photo from the Team
-            tab.
-          </p>
+        <Block
+          step="3"
+          title="Owner intro video"
+          hint="Shows on homepage under the team section. Max 5 min / 100MB. Thumbnail = Owner photo from Team tab."
+        >
           {field("ownerIntroTitle", "Video section title")}
           {field("ownerIntroSubtitle", "Short description under title", true)}
-          <div>
+          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
             <p className="text-sm font-medium">Upload video (Cloudinary)</p>
             <input
               type="file"
               accept="video/mp4,video/webm,video/quicktime,video/*"
-              className="mt-1 block w-full text-sm"
+              className="mt-2 block w-full text-sm"
               disabled={uploadingVideo}
               onChange={(e) => {
                 const file = e.target.files?.[0];
@@ -307,30 +342,38 @@ export function AdminSettingsPanel() {
                 </button>
               </div>
             ) : (
-              <p className="mt-1 text-xs text-slate-500">No intro video uploaded yet.</p>
+              <p className="mt-2 text-xs text-slate-500">No intro video uploaded yet.</p>
             )}
           </div>
-        </section>
+        </Block>
 
         <button
           type="submit"
           disabled={savingSite || uploadingVideo}
-          className="rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60"
+          className="w-full rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60 sm:w-auto"
         >
-          {savingSite ? "Saving…" : "Save website settings"}
+          {savingSite ? "Saving…" : "Save website settings (1–3)"}
         </button>
       </form>
 
       <form
         onSubmit={onSaveLogin}
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+        className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
       >
-        <div>
-          <h3 className="font-bold">Admin login</h3>
-          <p className="mt-1 text-sm text-slate-500">
-            After you change email or password, use the new details next time you log in.
-          </p>
+        <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-800 text-sm font-bold text-white">
+            4
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-base font-bold sm:text-lg">Admin login</h3>
+            <p className="mt-0.5 text-sm text-slate-500">
+              Change email/password here. Use the new details next time you log in. Saved
+              separately from website settings.
+            </p>
+          </div>
         </div>
+
+        <div className="space-y-3">
 
         {loginError ? <p className="text-sm text-red-600">{loginError}</p> : null}
         {savedLogin ? (
@@ -386,6 +429,7 @@ export function AdminSettingsPanel() {
         >
           {savingLogin ? "Saving…" : "Save login details"}
         </button>
+        </div>
       </form>
     </div>
   );
