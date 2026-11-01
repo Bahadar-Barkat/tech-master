@@ -151,8 +151,8 @@ export function defaultSiteConfig(): SiteConfig {
     categoryCards: defaultCategoryCards(),
     serviceGalleries: defaultServiceGalleries(),
     ownerIntroVideoUrl: "",
-    ownerIntroTitle: "A message from the owner",
+    ownerIntroTitle: "A word from the owner",
     ownerIntroSubtitle:
-      "Hear about 786 Laptop House — our products, repairs, and how we help customers in Khanewal.",
+      "Short intro to 786 Laptop House — laptops, repairs, and trusted service in Khanewal.",
   };
 }

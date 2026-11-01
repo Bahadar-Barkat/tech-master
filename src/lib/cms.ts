@@ -167,8 +167,9 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       categoryCards: parseCategoryCards(row.categoryCards, fallback.categoryCards),
       serviceGalleries: parseServiceGalleries(row.serviceGalleries, fallback.serviceGalleries),
       ownerIntroVideoUrl: row.ownerIntroVideoUrl?.trim() || fallback.ownerIntroVideoUrl,
-      ownerIntroTitle: row.ownerIntroTitle?.trim() || fallback.ownerIntroTitle,
-      ownerIntroSubtitle: row.ownerIntroSubtitle?.trim() || fallback.ownerIntroSubtitle,
+      // Fixed copy — not editable in admin
+      ownerIntroTitle: fallback.ownerIntroTitle,
+      ownerIntroSubtitle: fallback.ownerIntroSubtitle,
     };
   } catch (error) {
     console.error("[cms] getSiteConfig failed", error);

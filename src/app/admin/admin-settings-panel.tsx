@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { uploadAdminVideo } from "@/lib/admin-upload";
+import { defaultSiteConfig } from "@/lib/site-config";
 
 type SettingsForm = {
   name: string;
@@ -19,8 +20,6 @@ type SettingsForm = {
   highlight2: string;
   highlight3: string;
   ownerIntroVideoUrl: string;
-  ownerIntroTitle: string;
-  ownerIntroSubtitle: string;
 };
 
 function PasswordField({
@@ -70,6 +69,11 @@ function PasswordField({
   );
 }
 
+const INTRO_COPY = (() => {
+  const d = defaultSiteConfig();
+  return { title: d.ownerIntroTitle, subtitle: d.ownerIntroSubtitle };
+})();
+
 /** Must stay outside the panel — defining it inside remounts inputs on every keystroke and jumps scroll. */
 function SettingsBlock({
   step,
@@ -95,6 +99,33 @@ function SettingsBlock({
       </div>
       <div className="space-y-3">{children}</div>
     </section>
+  );
+}
+
+function AdminVideoPreview({ src }: { src: string }) {
+  const [aspect, setAspect] = useState<number | null>(null);
+  const isPortrait = aspect != null && aspect < 0.9;
+
+  return (
+    <div
+      className={`overflow-hidden rounded-lg border border-slate-200 bg-black ${
+        isPortrait ? "mx-auto max-w-[240px]" : "w-full"
+      }`}
+      style={aspect ? { aspectRatio: `${aspect}` } : { aspectRatio: "16 / 9" }}
+    >
+      <video
+        src={src}
+        className="h-full w-full object-contain"
+        controls
+        preload="metadata"
+        onLoadedMetadata={(e) => {
+          const el = e.currentTarget;
+          if (el.videoWidth > 0 && el.videoHeight > 0) {
+            setAspect(el.videoWidth / el.videoHeight);
+          }
+        }}
+      />
+    </div>
   );
 }
 
@@ -144,8 +175,6 @@ export function AdminSettingsPanel() {
           highlight2: s.highlight2 || "",
           highlight3: s.highlight3 || "",
           ownerIntroVideoUrl: s.ownerIntroVideoUrl || "",
-          ownerIntroTitle: s.ownerIntroTitle || "",
-          ownerIntroSubtitle: s.ownerIntroSubtitle || "",
         });
 
         if (accountRes.ok) {
@@ -167,7 +196,11 @@ export function AdminSettingsPanel() {
       const res = await fetch("/api/admin/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          ownerIntroTitle: INTRO_COPY.title,
+          ownerIntroSubtitle: INTRO_COPY.subtitle,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -292,10 +325,13 @@ export function AdminSettingsPanel() {
         <SettingsBlock
           step="3"
           title="Owner intro video"
-          hint="Shows on homepage under the team section. Max 5 min / 100MB. Thumbnail = Owner photo from Team tab."
+          hint="Homepage under team. Title/intro are fixed. Any ratio OK (16:9, 9:16, square). Max 5 min / 100MB. Thumbnail = Owner photo."
         >
-          {field("ownerIntroTitle", "Video section title")}
-          {field("ownerIntroSubtitle", "Short description under title", true)}
+          <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            <span className="font-semibold text-slate-800">{INTRO_COPY.title}</span>
+            <br />
+            {INTRO_COPY.subtitle}
+          </p>
           <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
             <p className="text-sm font-medium">Upload video (Cloudinary)</p>
             <input
@@ -328,12 +364,7 @@ export function AdminSettingsPanel() {
             ) : null}
             {form.ownerIntroVideoUrl ? (
               <div className="mt-3 space-y-2">
-                <video
-                  src={form.ownerIntroVideoUrl}
-                  className="aspect-video w-full rounded-lg border border-slate-200 bg-black object-contain"
-                  controls
-                  preload="metadata"
-                />
+                <AdminVideoPreview src={form.ownerIntroVideoUrl} />
                 <button
                   type="button"
                   className="text-sm font-semibold text-red-600"
