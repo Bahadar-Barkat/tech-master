@@ -19,8 +19,6 @@ type MarqueeRailProps = {
   gapClassName?: string;
 };
 
-const RESUME_DELAY_MS = 2000;
-
 function readTranslateX(el: HTMLElement) {
   const transform = window.getComputedStyle(el).transform;
   if (!transform || transform === "none") return 0;
@@ -33,7 +31,7 @@ function readTranslateX(el: HTMLElement) {
 
 /**
  * Infinite horizontal marquee for home teasers.
- * Tap/drag pauses auto-move and lets the user scrub; idle resumes animation.
+ * Touch pauses; release resumes immediately from the same spot & direction.
  */
 export function MarqueeRail({
   children,
@@ -44,7 +42,6 @@ export function MarqueeRail({
 }: MarqueeRailProps) {
   const maskRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const suppressClickRef = useRef(false);
   const offsetRef = useRef(0);
   const dragRef = useRef<{
@@ -52,13 +49,6 @@ export function MarqueeRail({
     startX: number;
     startOffset: number;
   } | null>(null);
-
-  const clearResumeTimer = useCallback(() => {
-    if (resumeTimerRef.current !== null) {
-      clearTimeout(resumeTimerRef.current);
-      resumeTimerRef.current = null;
-    }
-  }, []);
 
   const applyOffset = useCallback((x: number) => {
     const track = trackRef.current;
@@ -80,8 +70,6 @@ export function MarqueeRail({
     const mask = maskRef.current;
     if (!track || !mask) return;
 
-    clearResumeTimer();
-
     if (!track.classList.contains("marquee-track--manual")) {
       const x = readTranslateX(track);
       offsetRef.current = x;
@@ -89,26 +77,41 @@ export function MarqueeRail({
       mask.classList.add("marquee-mask--manual");
       track.style.transform = `translate3d(${x}px, 0, 0)`;
     }
-  }, [clearResumeTimer]);
+  }, []);
 
-  const exitManual = useCallback(() => {
+  /** Resume auto-move right away from the frozen offset, same direction. */
+  const resumeFromHere = useCallback(() => {
     const track = trackRef.current;
     const mask = maskRef.current;
     if (!track || !mask) return;
+    if (!track.classList.contains("marquee-track--manual")) return;
 
+    const loopWidth = track.scrollWidth / 2;
+    const offset = offsetRef.current;
+    let progress = 0;
+
+    if (loopWidth > 0) {
+      if (direction === "right") {
+        // keyframes: -50% → 0
+        progress = (offset + loopWidth) / loopWidth;
+      } else {
+        // keyframes: 0 → -50%
+        progress = -offset / loopWidth;
+      }
+      progress = ((progress % 1) + 1) % 1;
+    }
+
+    const delaySec = -(progress * duration);
+    track.style.setProperty("--marquee-delay", `${delaySec}s`);
+    track.style.transform = "";
     track.classList.remove("marquee-track--manual");
     mask.classList.remove("marquee-mask--manual");
-    track.style.transform = "";
-    offsetRef.current = 0;
-  }, []);
 
-  const scheduleResume = useCallback(() => {
-    clearResumeTimer();
-    resumeTimerRef.current = setTimeout(() => {
-      exitManual();
-      resumeTimerRef.current = null;
-    }, RESUME_DELAY_MS);
-  }, [clearResumeTimer, exitManual]);
+    // Restart keyframes so negative delay seeks to the exact spot
+    track.style.animation = "none";
+    void track.offsetWidth;
+    track.style.animation = "";
+  }, [direction, duration]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -146,7 +149,7 @@ export function MarqueeRail({
       mask.releasePointerCapture(event.pointerId);
     }
     dragRef.current = null;
-    scheduleResume();
+    resumeFromHere();
   };
 
   useEffect(() => {
@@ -161,11 +164,8 @@ export function MarqueeRail({
     };
 
     mask.addEventListener("click", onClickCapture, true);
-    return () => {
-      mask.removeEventListener("click", onClickCapture, true);
-      clearResumeTimer();
-    };
-  }, [clearResumeTimer]);
+    return () => mask.removeEventListener("click", onClickCapture, true);
+  }, []);
 
   return (
     <div
@@ -181,7 +181,12 @@ export function MarqueeRail({
         className={`marquee-track ${gapClassName} ${
           direction === "right" ? "marquee-dir-right" : ""
         }`}
-        style={{ ["--marquee-duration"]: `${duration}s` } as CSSProperties}
+        style={
+          {
+            ["--marquee-duration"]: `${duration}s`,
+            ["--marquee-delay"]: "0s",
+          } as CSSProperties
+        }
       >
         <div className={`flex shrink-0 flex-nowrap ${gapClassName}`}>{children}</div>
         <div className={`flex shrink-0 flex-nowrap ${gapClassName}`} aria-hidden>

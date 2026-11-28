@@ -281,9 +281,11 @@
   backface-visibility: hidden;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
-  /* Full shorthand — more reliable on Android/iOS than split animation-* props */
+  /* Negative --marquee-delay seeks resume position after user releases */
   -webkit-animation: marquee-left var(--marquee-duration, 42s) linear infinite;
   animation: marquee-left var(--marquee-duration, 42s) linear infinite;
+  -webkit-animation-delay: var(--marquee-delay, 0s);
+  animation-delay: var(--marquee-delay, 0s);
   -webkit-animation-play-state: running;
   animation-play-state: running;
 }
