@@ -25,7 +25,11 @@ function Brand({ compact = false }: { compact?: boolean }) {
       className="group flex min-w-0 items-center"
       aria-label={`${site.name} home`}
     >
-      <span className={`relative block ${compact ? "h-8 w-[9.5rem]" : "h-9 w-[11rem] sm:h-10 sm:w-[13rem]"}`}>
+      <span
+        className={`relative block ${
+          compact ? "h-8 w-[8.5rem]" : "h-8 w-[8.75rem] xs:w-[9.5rem] sm:h-10 sm:w-[13rem]"
+        }`}
+      >
         <Image
           src={site.logoSrc}
           alt={`${site.name} logo`}
@@ -35,6 +39,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
           className="object-contain object-left"
         />
       </span>
+
     </Link>
   );
 }
@@ -55,8 +60,8 @@ export function SiteHeader() {
       </div>
 
       <header className="sticky top-0 z-40 border-b-2 border-primary bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-4 lg:gap-10 lg:px-8">
-          <div className="shrink-0 pr-2 sm:pr-4 lg:pr-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-2 px-3 sm:h-16 sm:gap-6 sm:px-4 lg:gap-10 lg:px-8">
+          <div className="min-w-0 shrink overflow-hidden pr-1 sm:shrink-0 sm:pr-4 lg:pr-6">
             <Brand />
           </div>
           <nav
@@ -74,7 +79,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+          <div className="relative ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <SiteSearch />
             <Sheet>
               <SheetTrigger asChild>
