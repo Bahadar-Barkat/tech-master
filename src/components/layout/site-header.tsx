@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone } from "lucide-react";
@@ -21,26 +22,18 @@ function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link
       href="/"
-      className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
+      className="group flex min-w-0 items-center"
       aria-label={`${site.name} home`}
     >
-      {/* Matches shop sign: angled red TECH box + MASTER */}
-      <span className="flex min-w-0 items-baseline gap-1.5 leading-none">
-        <span className="inline-block -skew-x-12 bg-primary px-2 py-1.5 sm:px-2.5">
-          <span className="block skew-x-12 font-display text-[11px] font-black tracking-wide text-primary-foreground sm:text-xs">
-            TECH
-          </span>
-        </span>
-        <span className="min-w-0">
-          <strong className="block font-display text-[15px] font-extrabold tracking-tight text-foreground sm:text-lg">
-            MASTER
-          </strong>
-          {!compact ? (
-            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.16em] text-primary sm:text-[10px]">
-              Repairing Lab
-            </span>
-          ) : null}
-        </span>
+      <span className={`relative block ${compact ? "h-8 w-[9.5rem]" : "h-9 w-[11rem] sm:h-10 sm:w-[13rem]"}`}>
+        <Image
+          src={site.logoSrc}
+          alt={`${site.name} logo`}
+          fill
+          priority
+          sizes="220px"
+          className="object-contain object-left"
+        />
       </span>
     </Link>
   );
@@ -54,12 +47,13 @@ export function SiteHeader() {
   return (
     <>
       <div className="border-b border-primary/20 bg-primary px-3 py-1.5 text-center text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground sm:px-4 sm:text-[10px]">
-        <span className="sm:hidden">Laptop · Mobile · LCD · Console · CCTV</span>
+        <span className="sm:hidden">Laptop · Computer · Phone · Tablet · Fix</span>
         <span className="hidden sm:inline">
-          We can fix — Laptop · Mobile · Desktop · LCD · Xbox/PS · GPU · Networking · CCTV · Home
-          Service
+          Laptop · Computers · Smartphone · Tablet · Fix — Chip-level repair · Networking · IT
+          Solutions
         </span>
       </div>
+
       <header className="sticky top-0 z-40 border-b-2 border-primary bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-4 lg:gap-10 lg:px-8">
           <div className="shrink-0 pr-2 sm:pr-4 lg:pr-6">

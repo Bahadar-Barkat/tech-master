@@ -52,6 +52,7 @@ export type ServiceGallery = {
 export type SiteConfig = {
   name: string;
   shortName: string;
+  ownerName: string;
   tagline: string;
   description: string;
   phones: SitePhone[];
@@ -59,7 +60,11 @@ export type SiteConfig = {
   phoneHref: string;
   whatsappNumber: string;
   whatsappHref: string;
+  email: string;
+  emailHref: string;
   address: string;
+  logoSrc: string;
+  cardSrc: string;
   mapsHref: string;
   directionsHref: string;
   mapsEmbedSrc: string;
@@ -121,6 +126,7 @@ export function defaultSiteConfig(): SiteConfig {
   return {
     name: site.name,
     shortName: site.shortName,
+    ownerName: site.ownerName,
     tagline: site.tagline,
     description: site.description,
     phones: site.phones.map((p) => ({
@@ -133,14 +139,18 @@ export function defaultSiteConfig(): SiteConfig {
     phoneHref: site.phoneHref,
     whatsappNumber: site.whatsappNumber,
     whatsappHref: site.whatsappHref,
+    email: site.email,
+    emailHref: site.emailHref,
     address: site.address,
+    logoSrc: site.logoSrc,
+    cardSrc: site.cardSrc,
     mapsHref: site.mapsHref,
     directionsHref: site.directionsHref,
     mapsEmbedSrc: site.mapsEmbedSrc,
-    heroEyebrow: "TECH MASTER REPAIRING LAB · SHOP 240 · PWD",
-    heroTitle: "Hardware & software repair you can trust",
+    heroEyebrow: "TECH MASTER · SHOP #240 · PWD ISLAMABAD",
+    heroTitle: "Laptop, computer & phone repair you can trust",
     heroSubtitle:
-      "Laptop, mobile, desktop, LCD, Xbox/PlayStation, GPU, networking and CCTV — plus Windows setup and home service. Advanced micro-soldering at Mobile Market, PWD.",
+      "Chip-level repair, networking and IT solutions — Khizar Hayat at Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad.",
     highlights: [...site.highlights],
     ledSizes: site.ledSizes,
     serviceCards: defaultServiceCards(),
@@ -150,6 +160,6 @@ export function defaultSiteConfig(): SiteConfig {
     ownerIntroVideoUrl: "",
     ownerIntroTitle: "A word from the owner",
     ownerIntroSubtitle:
-      "Short intro to Tech Master — hardware and software repair in PWD Islamabad.",
+      "Short intro from Khizar Hayat — Tech Master repair lab in PWD Islamabad.",
   };
 }

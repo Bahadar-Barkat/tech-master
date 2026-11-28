@@ -59,3 +59,7 @@ _next_corrupt_*/
 _next_old_*/
 _DELETE_ME_*/
 node_modules_broken/
+
+# raw client logo dump (published copies live in public/images/brand)
+/logos/
+

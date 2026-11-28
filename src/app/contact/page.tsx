@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ExternalLink, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, Mail, MapPin, Phone, User } from "lucide-react";
 import { StoreMap } from "@/components/contact/store-map";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/section";
@@ -21,57 +22,100 @@ export default async function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={`Talk to ${site.name}.`}
-        copy="Call, WhatsApp, or visit the shop for stock, pricing and repair support."
+        copy="Call, WhatsApp, email, or visit the shop — details match our visiting card."
       />
 
       <section className="py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-3 sm:px-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-8">
-          <div className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
-            <h2 className="font-display text-2xl font-bold">Get in touch</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Ask about laptop, mobile or PC repair, Windows/software setup, parts or accessories.
-            </p>
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-3 sm:px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-8">
+          <div className="space-y-6">
+            <div className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
+              <h2 className="font-display text-2xl font-bold">Get in touch</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Laptop, computer, phone/tablet, chip-level repair, networking and IT solutions.
+              </p>
 
-            <div className="mt-6 space-y-2.5">
-              {site.phones.map((phone) => (
-                <Button key={phone.number} asChild size="lg" className="w-full justify-start">
-                  <a href={phone.href}>
-                    <Phone />
-                    {phone.number}
+              <div className="mt-5 space-y-2 text-sm">
+                <p className="flex items-center gap-2 font-semibold text-foreground">
+                  <User className="size-4 text-primary" />
+                  {site.ownerName}
+                </p>
+                <a
+                  href={site.emailHref}
+                  className="flex items-center gap-2 text-muted-foreground hover:text-primary"
+                >
+                  <Mail className="size-4 text-primary" />
+                  {site.email}
+                </a>
+              </div>
+
+              <div className="mt-6 space-y-2.5">
+                {site.phones.map((phone) => (
+                  <Button key={phone.number} asChild size="lg" className="w-full justify-start">
+                    <a href={phone.href}>
+                      <Phone />
+                      {phone.number}
+                    </a>
+                  </Button>
+                ))}
+                <Button asChild size="lg" variant="outline" className="w-full justify-start">
+                  <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                    WhatsApp
                   </a>
                 </Button>
-              ))}
-              <Button asChild size="lg" variant="outline" className="w-full justify-start">
-                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
-                  WhatsApp
-                </a>
-              </Button>
+                <Button asChild size="lg" variant="outline" className="w-full justify-start">
+                  <a href={site.emailHref}>
+                    <Mail />
+                    Email {site.email}
+                  </a>
+                </Button>
+              </div>
+
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Visit the shop
+                </p>
+                <p className="mt-2 text-sm font-semibold leading-6 text-foreground">{site.address}</p>
+                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                  <Button asChild variant="outline" className="w-full sm:w-auto">
+                    <a href={site.directionsHref} target="_blank" rel="noreferrer">
+                      <MapPin />
+                      Get directions
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" className="w-full sm:w-auto">
+                    <a href={site.mapsHref} target="_blank" rel="noreferrer">
+                      Open in Google Maps
+                      <ExternalLink className="size-3.5" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-8 border-t border-border pt-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                Visit the shop
-              </p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-foreground">{site.address}</p>
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                <Button asChild variant="outline" className="w-full sm:w-auto">
-                  <a href={site.directionsHref} target="_blank" rel="noreferrer">
-                    <MapPin />
-                    Get directions
-                  </a>
-                </Button>
-                <Button asChild variant="ghost" className="w-full sm:w-auto">
-                  <a href={site.mapsHref} target="_blank" rel="noreferrer">
-                    Open in Google Maps
-                    <ExternalLink className="size-3.5" />
-                  </a>
-                </Button>
+            <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+              <div className="border-b border-border px-4 py-3 sm:px-5">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Visiting card
+                </p>
+                <p className="mt-1 text-sm font-semibold text-foreground">
+                  Official Tech Master card from the shop
+                </p>
+              </div>
+              <div className="relative aspect-[16/10] bg-muted">
+                <Image
+                  src={site.cardSrc}
+                  alt={`${site.name} visiting card — ${site.ownerName}`}
+                  fill
+                  quality={90}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-2 sm:p-3"
+                />
               </div>
             </div>
           </div>
 
           <div className="overflow-hidden rounded-3xl border border-border shadow-card">
-            <StoreMap className="h-[300px] w-full sm:h-full sm:min-h-[420px]" />
+            <StoreMap className="h-[300px] w-full sm:h-full sm:min-h-[520px]" />
           </div>
         </div>
       </section>

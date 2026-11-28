@@ -2,9 +2,11 @@ export const site = {
   name: "Tech Master",
   /** Browser tab title — matches old site: TechMaster (no space). */
   shortName: "TechMaster",
-  tagline: "Laptop · Mobile · PC · LCD · Console · Networking · CCTV",
+  /** From client business card. */
+  ownerName: "Khizar Hayat",
+  tagline: "Laptop · Computers · Smartphone · Tablet · Fix",
   description:
-    "Tech Master Repairing Lab — laptop, mobile, desktop, LCD, Xbox/PlayStation, graphic card, networking and CCTV repair with advanced micro-soldering. Windows/software setup and home service in Mobile Market, PWD Islamabad.",
+    "Tech Master — laptop, computer, phone/tablet and chip-level repair, plus networking and IT solutions. Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad.",
   phones: [
     { number: "0311-7101110", href: "tel:+923117101110", label: "Call / WhatsApp", whatsapp: true },
   ],
@@ -12,8 +14,14 @@ export const site = {
   phoneHref: "tel:+923117101110",
   whatsappNumber: "0311-7101110",
   whatsappHref: "https://wa.me/923117101110",
-  address: "Shop 240, Mobile Market, PWD Sector C, Islamabad, 04403, Pakistan",
+  email: "info@techmaster.pk",
+  emailHref: "mailto:info@techmaster.pk",
+  /** Address from client visiting card. */
+  address: "Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad",
   mapPlace: "Tech Master laptop Repairing | Mobile Repairing, Shop 240, Mobile Market, PWD Sector C, Islamabad",
+  /** Official brand logo + visiting card (client assets). */
+  logoSrc: "/images/brand/tech-master-logo.png",
+  cardSrc: "/images/brand/tech-master-card.jpg",
   /** Real Google Business listing — Shop 240, Mobile Market PWD. */
   mapsHref:
     "https://www.google.com/maps/place/Tech+Master+laptop+Repairing+%7C+Mobile+Repairing/@33.567703,73.1384837,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfed9ac7dd0ffd:0x8563422099b1462a!8m2!3d33.567703!4d73.1384837!16s%2Fg%2F11ssf956pt?entry=ttu",
@@ -23,9 +31,9 @@ export const site = {
   mapsEmbedSrc:
     "https://maps.google.com/maps?cid=9628855828732347946&hl=en&z=17&output=embed",
   highlights: [
-    "Laptop, mobile, PC, LCD & motherboard micro-soldering",
-    "Xbox, PlayStation, GPU, networking & CCTV support",
-    "Windows/software setup · home service · 5.0 Google rating",
+    "Laptop, computer, phone & tablet repair",
+    "Chip-level repair · networking · IT solutions",
+    "Shop #240 Basement Mobile Market · PWD Islamabad",
   ],
   ledSizes: ["32\"", "40\"", "55\"", "85\""],
 } as const;
@@ -392,7 +400,7 @@ export type TeamMember = {
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Khizar",
+    name: "Khizar Hayat",
     role: "Owner · Tech Master",
     image: "/images/team/team-owner.jpg",
     isOwner: true,

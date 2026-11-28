@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Cpu, Home, MapPin, Phone, ShieldCheck, Smartphone, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Learn about ${site.name} — laptop, mobile, LCD, console, networking and CCTV repair in PWD Islamabad.`,
+  description: `Learn about ${site.name} — laptop, computer, phone/tablet and chip-level repair in PWD Islamabad.`,
 };
 
 export default function AboutPage() {
@@ -16,15 +17,16 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Tech Master"
         title="Trusted repair workshop in PWD Islamabad."
-        copy={`${site.name} covers laptop, mobile, desktop, LCD, Xbox/PlayStation, GPU, networking and CCTV — with advanced micro-soldering and home service.`}
+        copy={`${site.name} — run by ${site.ownerName}. Laptop, computer, phone/tablet, chip-level repair, networking and IT solutions.`}
       />
       <section className="py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-4xl px-3 sm:px-4 lg:px-8">
           <p className="text-lg leading-8 text-muted-foreground">
             From dead motherboards and water-damaged phones to LCD panels, consoles, graphic cards,
-            networking and CCTV — we diagnose first, explain the fix, and charge fairly. Visit Shop
-            240, Mobile Market, PWD Sector C, or ask about home service before you book.
+            networking and CCTV — we diagnose first, explain the fix, and charge fairly. Visit{" "}
+            {site.address}, or ask about home service before you book.
           </p>
+
           <div className="mt-6 flex flex-wrap gap-2">
             {site.highlights.map((item) => (
               <span
@@ -66,6 +68,27 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <div className="border-b border-border px-4 py-3 sm:px-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                Official visiting card
+              </p>
+              <p className="mt-1 text-sm font-semibold">
+                {site.ownerName} · {site.email} · {site.phone}
+              </p>
+            </div>
+            <div className="relative aspect-[16/10] bg-muted">
+              <Image
+                src={site.cardSrc}
+                alt={`${site.name} visiting card`}
+                fill
+                quality={90}
+                sizes="(max-width: 768px) 100vw, 720px"
+                className="object-contain p-2 sm:p-4"
+              />
+            </div>
+          </div>
+
           <div className="mt-8 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
             <a
               href={site.mapsHref}
