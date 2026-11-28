@@ -255,10 +255,19 @@
   mask-image: none;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Keep vertical page scroll; horizontal scrub is handled in JS */
+  touch-action: pan-y;
+}
+
+.marquee-mask--manual {
+  cursor: grabbing;
 }
 
 @media (min-width: 640px) {
-  .marquee-mask {
+  .marquee-mask:not(.marquee-mask--manual) {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
   }
@@ -284,12 +293,10 @@
   animation-name: marquee-right;
 }
 
-/* Sticky :hover on touch pauses forever — pause only for real mouse */
-@media (hover: hover) and (pointer: fine) {
-  .marquee-track:hover {
-    -webkit-animation-play-state: paused;
-    animation-play-state: paused;
-  }
+/* Manual browse: stop keyframes; position comes from inline transform */
+.marquee-track--manual {
+  -webkit-animation: none !important;
+  animation: none !important;
 }
 
 /*
