@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type MarqueeRailProps = {
   children: ReactNode;
@@ -15,7 +15,7 @@ type MarqueeRailProps = {
 /**
  * Infinite horizontal marquee for home teasers.
  * Duplicates children for a seamless loop.
- * Pause-on-hover only on real desktop pointers (not sticky mobile :hover).
+ * CSS animation (not hover-gated) so real mobile keeps moving.
  */
 export function MarqueeRail({
   children,
@@ -24,16 +24,13 @@ export function MarqueeRail({
   className = "",
   gapClassName = "gap-3 sm:gap-4",
 }: MarqueeRailProps) {
-  const anim = direction === "right" ? "animate-marquee-right" : "animate-marquee-left";
-
   return (
     <div className={`marquee-mask relative overflow-hidden ${className}`}>
       <div
-        className={`marquee-track flex w-max flex-nowrap ${gapClassName} ${anim}`}
-        style={{
-          animationDuration: `${duration}s`,
-          WebkitAnimationDuration: `${duration}s`,
-        }}
+        className={`marquee-track ${gapClassName} ${
+          direction === "right" ? "marquee-dir-right" : ""
+        }`}
+        style={{ ["--marquee-duration"]: `${duration}s` } as CSSProperties}
       >
         <div className={`flex shrink-0 flex-nowrap ${gapClassName}`}>{children}</div>
         <div className={`flex shrink-0 flex-nowrap ${gapClassName}`} aria-hidden>

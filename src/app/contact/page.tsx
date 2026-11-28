@@ -93,7 +93,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="flex overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:flex-col">
+            <div className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card">
               <div className="border-b border-border px-4 py-3 sm:px-5">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                   Visiting card
@@ -102,14 +102,15 @@ export default async function ContactPage() {
                   Official Tech Master card from the shop
                 </p>
               </div>
-              <div className="relative aspect-[16/10] flex-1 bg-muted lg:min-h-0">
+              <div className="relative aspect-[16/10] w-full min-h-[13.5rem] bg-muted sm:min-h-[16rem] lg:min-h-[18rem]">
                 <Image
                   src={site.cardSrc}
                   alt={`${site.name} visiting card — ${site.ownerName}`}
                   fill
                   quality={90}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-2 sm:p-3"
+                  className="object-contain p-3 sm:p-4"
+                  priority
                 />
               </div>
             </div>

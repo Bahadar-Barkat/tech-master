@@ -226,49 +226,35 @@
   border-left: 4px solid var(--accent-green);
 }
 
-/* Home marquee rails — seamless LTR / RTL loops (mobile + desktop) */
+/* Home marquee rails — seamless LTR / RTL loops (real mobile + desktop) */
 @keyframes marquee-left {
   from {
+    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
   to {
+    -webkit-transform: translate3d(-50%, 0, 0);
     transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes marquee-right {
   from {
+    -webkit-transform: translate3d(-50%, 0, 0);
     transform: translate3d(-50%, 0, 0);
   }
   to {
+    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
 }
 
-@utility animate-marquee-left {
-  animation-name: marquee-left;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-play-state: running;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-@utility animate-marquee-right {
-  animation-name: marquee-right;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-play-state: running;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
 .marquee-mask {
-  /* Avoid CSS mask on small screens — Safari/iOS can freeze masked transform animations */
+  /* No CSS mask on small screens — Safari/iOS can freeze masked transform animations */
   -webkit-mask-image: none;
   mask-image: none;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 @media (min-width: 640px) {
@@ -278,34 +264,51 @@
   }
 }
 
-/* Sticky :hover on touch devices pauses the rail forever — only pause for real mouse */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  /* Full shorthand — more reliable on Android/iOS than split animation-* props */
+  -webkit-animation: marquee-left var(--marquee-duration, 42s) linear infinite;
+  animation: marquee-left var(--marquee-duration, 42s) linear infinite;
+  -webkit-animation-play-state: running;
+  animation-play-state: running;
+}
+
+.marquee-track.marquee-dir-right {
+  -webkit-animation-name: marquee-right;
+  animation-name: marquee-right;
+}
+
+/* Sticky :hover on touch pauses forever — pause only for real mouse */
 @media (hover: hover) and (pointer: fine) {
   .marquee-track:hover {
+    -webkit-animation-play-state: paused;
     animation-play-state: paused;
   }
 }
 
+/*
+  Keep product marquees moving on real phones.
+  Many Android/iOS devices report prefers-reduced-motion (a11y / battery),
+  which made F12 mobile look fine while real devices stayed frozen.
+*/
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  .animate-marquee-left,
-  .animate-marquee-right,
   .marquee-track {
-    animation: none !important;
-    transform: none !important;
-    will-change: auto !important;
+    --marquee-duration: 70s;
   }
 
   .marquee-mask {
     -webkit-mask-image: none;
     mask-image: none;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }
 
