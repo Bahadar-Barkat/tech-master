@@ -26,8 +26,9 @@ export default async function ContactPage() {
       />
 
       <section className="py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-3 sm:px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-8">
-          <div className="space-y-6">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-3 sm:px-4 lg:gap-8 lg:px-8">
+          {/* Mobile: stacked. Desktop: Get in touch | Visiting card side by side */}
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-8">
             <div className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
               <h2 className="font-display text-2xl font-bold">Get in touch</h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -92,7 +93,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+            <div className="flex overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:flex-col">
               <div className="border-b border-border px-4 py-3 sm:px-5">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                   Visiting card
@@ -101,7 +102,7 @@ export default async function ContactPage() {
                   Official Tech Master card from the shop
                 </p>
               </div>
-              <div className="relative aspect-[16/10] bg-muted">
+              <div className="relative aspect-[16/10] flex-1 bg-muted lg:min-h-0">
                 <Image
                   src={site.cardSrc}
                   alt={`${site.name} visiting card — ${site.ownerName}`}
@@ -114,8 +115,9 @@ export default async function ContactPage() {
             </div>
           </div>
 
+          {/* Map below both cards on desktop; after stack on mobile */}
           <div className="overflow-hidden rounded-3xl border border-border shadow-card">
-            <StoreMap className="h-[300px] w-full sm:h-full sm:min-h-[520px]" />
+            <StoreMap className="h-[280px] w-full sm:h-[340px] lg:h-[400px]" />
           </div>
         </div>
       </section>
