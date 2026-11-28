@@ -236,10 +236,10 @@ export const serviceCategories: ServiceCategory[] = [
     label: "Laptop Repair",
     hint: "Diagnosis, screen, board and gaming laptop repair.",
     images: [
-      { name: "Laptop Diagnosis Bench", image: "/images/tech-master/13.png" },
+      { name: "Laptop Diagnosis Bench", image: "/images/tech-master/13.PNG" },
       { name: "Opened Laptop Service", image: "/images/tech-master/svc-laptop-open.jpg" },
       { name: "Hinge & Screen Cable", image: "/images/tech-master/svc-laptop-hinge.jpg" },
-      { name: "Gaming Laptop Repair", image: "/images/tech-master/1.png" },
+      { name: "Gaming Laptop Repair", image: "/images/tech-master/1.PNG" },
     ],
   },
   {
@@ -272,7 +272,7 @@ export const serviceCategories: ServiceCategory[] = [
       { name: "Micro-soldering Station", image: "/images/tech-master/micro-solder.jpg" },
       { name: "Hot-Air Board Work", image: "/images/tech-master/svc-board-hotair.jpg" },
       { name: "Chip-Level Repair", image: "/images/tech-master/svc-board-chip.jpg" },
-      { name: "Board Diagnostics", image: "/images/tech-master/51.png" },
+      { name: "Board Diagnostics", image: "/images/tech-master/51.PNG" },
     ],
   },
   {
