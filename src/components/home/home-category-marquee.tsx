@@ -11,12 +11,12 @@ export function HomeCategoryMarquee() {
   const site = useSite();
 
   return (
-    <MarqueeRail direction="right" duration={40} className="px-3 sm:px-4 lg:px-8">
+    <MarqueeRail direction="right" duration={30} className="px-3 sm:px-4 lg:px-8">
       {site.categoryCards.map((category) => (
         <Link
           key={category.name}
           href={category.href}
-          className={`${category.accent} product-card group flex w-[11.5rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[13rem]`}
+          className={`${category.accent} product-card group flex w-[10.5rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[13rem]`}
         >
           <div className="relative aspect-[5/4] overflow-hidden bg-muted">
             <Image

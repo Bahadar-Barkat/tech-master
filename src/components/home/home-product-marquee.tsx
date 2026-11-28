@@ -31,14 +31,14 @@ export function HomeProductMarquee({
 
   return (
     <div className="min-w-0">
-      <MarqueeRail direction={direction} duration={duration}>
+      <MarqueeRail direction={direction} duration={Math.min(duration, 36)}>
         {items.map((item) => {
           const cardHref = item.href ?? href;
           return (
             <Link
               key={`${item.id ?? item.name}-${item.image}`}
               href={cardHref}
-              className={`product-card group relative block w-[13.5rem] shrink-0 overflow-hidden rounded-2xl border sm:w-[15.5rem] ${
+              className={`product-card group relative block w-[12.5rem] shrink-0 overflow-hidden rounded-2xl border sm:w-[15.5rem] ${
                 dark
                   ? "border-footer-foreground/15 bg-footer-foreground/5"
                   : "border-border bg-card"

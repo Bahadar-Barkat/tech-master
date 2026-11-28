@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 type MarqueeRailProps = {
   children: ReactNode;
-  /** left = content moves left-to-right feel (track translates left). right = opposite. */
+  /** left = track moves left; right = opposite direction. */
   direction?: "left" | "right";
   /** Animation duration in seconds — longer = slower. */
   duration?: number;
@@ -14,7 +14,8 @@ type MarqueeRailProps = {
 
 /**
  * Infinite horizontal marquee for home teasers.
- * Duplicates children for a seamless loop; pauses on hover / reduced motion.
+ * Duplicates children for a seamless loop.
+ * Pause-on-hover only on real desktop pointers (not sticky mobile :hover).
  */
 export function MarqueeRail({
   children,
@@ -28,11 +29,14 @@ export function MarqueeRail({
   return (
     <div className={`marquee-mask relative overflow-hidden ${className}`}>
       <div
-        className={`marquee-track flex w-max ${gapClassName} ${anim}`}
-        style={{ animationDuration: `${duration}s` }}
+        className={`marquee-track flex w-max flex-nowrap ${gapClassName} ${anim}`}
+        style={{
+          animationDuration: `${duration}s`,
+          WebkitAnimationDuration: `${duration}s`,
+        }}
       >
-        <div className={`flex shrink-0 ${gapClassName}`}>{children}</div>
-        <div className={`flex shrink-0 ${gapClassName}`} aria-hidden>
+        <div className={`flex shrink-0 flex-nowrap ${gapClassName}`}>{children}</div>
+        <div className={`flex shrink-0 flex-nowrap ${gapClassName}`} aria-hidden>
           {children}
         </div>
       </div>

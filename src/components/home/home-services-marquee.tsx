@@ -14,12 +14,12 @@ export function HomeServicesMarquee() {
 
   return (
     <div className="min-w-0">
-      <MarqueeRail direction="left" duration={48} className="px-3 sm:px-4 lg:px-8">
+      <MarqueeRail direction="left" duration={32} className="px-3 sm:px-4 lg:px-8">
         {cards.map((item) => (
           <Link
             key={`${item.title}-${item.image}`}
             href={item.href}
-            className="product-card group relative w-[16.5rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-card sm:w-[18.5rem]"
+            className="product-card group relative w-[14.5rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-card sm:w-[18.5rem]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-muted">
               <Image
