@@ -65,7 +65,7 @@ export function ImageGallery({
                     className="object-contain p-2 transition-transform duration-500 group-hover/card:scale-[1.03] sm:p-3"
                   />
                   {typeof item.price === "number" && item.price > 0 ? (
-                    <span className="absolute bottom-2 left-2 rounded-full bg-accent-gold px-2.5 py-1 text-[11px] font-bold text-footer shadow-sm">
+                    <span className="absolute bottom-2 left-2 rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
                       Rs {item.price.toLocaleString("en-PK")}
                     </span>
                   ) : (

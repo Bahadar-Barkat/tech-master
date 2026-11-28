@@ -15,14 +15,16 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
         <div className="grid gap-8 border-b border-footer-foreground/15 pb-8 sm:gap-10 sm:pb-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <Link href="/" className="group flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-accent-gold font-display text-sm font-black text-footer">
-                786
+            <Link href="/" className="group flex items-baseline gap-1.5">
+              <span className="inline-block -skew-x-12 bg-primary px-2 py-1">
+                <span className="block skew-x-12 font-display text-[11px] font-black text-primary-foreground">
+                  TECH
+                </span>
               </span>
               <span className="leading-none">
-                <strong className="block font-display text-[15px] tracking-tight">Laptop House</strong>
-                <span className="text-[10px] font-bold tracking-[0.16em] text-accent-cyan">
-                  786 COMPUTER · TVs · SERVICE
+                <strong className="block font-display text-[15px] tracking-tight">MASTER</strong>
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                  Repairing Lab
                 </span>
               </span>
             </Link>
@@ -35,7 +37,7 @@ export function SiteFooter() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="py-0.5 text-sm text-footer-foreground/60 hover:text-accent-gold"
+                  className="py-0.5 text-sm text-footer-foreground/60 hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -46,11 +48,11 @@ export function SiteFooter() {
             <h3 className="text-sm font-bold">Contact</h3>
             <div className="mt-4 space-y-2 text-sm text-footer-foreground/65">
               {site.phones.map((phone) => (
-                <a key={phone.number} href={phone.href} className="block hover:text-accent-gold">
+                <a key={phone.number} href={phone.href} className="block hover:text-primary">
                   {phone.number}
                 </a>
               ))}
-              <Link href="/contact" className="block font-semibold text-accent-gold hover:underline">
+              <Link href="/contact" className="block font-semibold text-primary hover:underline">
                 Contact page
               </Link>
             </div>

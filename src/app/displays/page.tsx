@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "LED TVs",
-  description: `Explore LED TVs in a range of screen sizes at ${site.name}, Khanewal.`,
+  description: `Display options and service enquiries at ${site.name}, PWD Islamabad.`,
 };
 
 export default async function DisplaysPage() {

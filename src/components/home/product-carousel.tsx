@@ -79,7 +79,7 @@ export function FeaturedCategoriesCarousel() {
   return <ProductCarousel items={featuredCategories} />;
 }
 
-/** @deprecated Prefer CategoryRail for the 786 brand look. Kept for compatibility. */
+/** @deprecated Prefer CategoryRail. Kept for compatibility. */
 export function CategoryGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

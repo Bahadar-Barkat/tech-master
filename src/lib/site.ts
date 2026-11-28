@@ -1,45 +1,43 @@
 export const site = {
-  /** Matches shop card: لیپ ٹاپ ہاؤس / 786 کمپیوٹر (domain may still be 786laptops) */
-  name: "786 Laptop House",
-  shortName: "786Laptops",
-  tagline: "Laptops, Computers, LED TVs — Sales & Service",
+  name: "Tech Master",
+  /** Browser tab title — matches old site: TechMaster (no space). */
+  shortName: "TechMaster",
+  tagline: "Laptop · Mobile · PC · LCD · Console · Networking · CCTV",
   description:
-    "Buy and sell laptops, computers and LED TVs, with accessories, spare parts and guaranteed repair service at 786 Laptop House, Block No. 8, Computer Market, Khanewal.",
+    "Tech Master Repairing Lab — laptop, mobile, desktop, LCD, Xbox/PlayStation, graphic card, networking and CCTV repair with advanced micro-soldering. Windows/software setup and home service in Mobile Market, PWD Islamabad.",
   phones: [
-    { number: "0313-6109002", href: "tel:+923136109002", label: "Call" },
-    { number: "0317-6468109", href: "tel:+923176468109", label: "Call / WhatsApp", whatsapp: true },
-    { number: "0301-0786567", href: "tel:+923010786567", label: "Call" },
+    { number: "0311-7101110", href: "tel:+923117101110", label: "Call / WhatsApp", whatsapp: true },
   ],
-  phone: "0313-6109002",
-  phoneHref: "tel:+923136109002",
-  whatsappNumber: "0317-6468109",
-  whatsappHref: "https://wa.me/923176468109",
-  address: "Block No. 8, Computer Market, Khanewal, Punjab",
-  /** Text search so Google resolves Computer Market Block 8 (not a wrong Plus Code pin). */
-  mapPlace: "Block No. 8, Computer Market, Khanewal, Punjab, Pakistan",
+  phone: "0311-7101110",
+  phoneHref: "tel:+923117101110",
+  whatsappNumber: "0311-7101110",
+  whatsappHref: "https://wa.me/923117101110",
+  address: "Shop 240, Mobile Market, PWD Sector C, Islamabad, 04403, Pakistan",
+  mapPlace: "Tech Master laptop Repairing | Mobile Repairing, Shop 240, Mobile Market, PWD Sector C, Islamabad",
+  /** Real Google Business listing — Shop 240, Mobile Market PWD. */
   mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Block+No.+8%2C+Computer+Market%2C+Khanewal%2C+Punjab%2C+Pakistan",
+    "https://www.google.com/maps/place/Tech+Master+laptop+Repairing+%7C+Mobile+Repairing/@33.567703,73.1384837,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfed9ac7dd0ffd:0x8563422099b1462a!8m2!3d33.567703!4d73.1384837!16s%2Fg%2F11ssf956pt?entry=ttu",
   directionsHref:
-    "https://www.google.com/maps/dir/?api=1&destination=Block+No.+8%2C+Computer+Market%2C+Khanewal%2C+Punjab%2C+Pakistan",
+    "https://www.google.com/maps/dir/?api=1&destination=33.567703,73.1384837",
+  /** Same place pin in embed (cid of the Google profile). */
   mapsEmbedSrc:
-    "https://www.google.com/maps?q=Block+No.+8%2C+Computer+Market%2C+Khanewal%2C+Punjab%2C+Pakistan&z=17&output=embed",
+    "https://maps.google.com/maps?cid=9628855828732347946&hl=en&z=17&output=embed",
   highlights: [
-    "Laptops, computers & LED TVs — buy and sell",
-    "LED TVs available in 32, 40, 55 and 85 inch",
-    "Guaranteed, satisfaction-focused repair work",
+    "Laptop, mobile, PC, LCD & motherboard micro-soldering",
+    "Xbox, PlayStation, GPU, networking & CCTV support",
+    "Windows/software setup · home service · 5.0 Google rating",
   ],
   ledSizes: ["32\"", "40\"", "55\"", "85\""],
 } as const;
 
 export const navigation = [
   { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "Shop", href: "/shop" },
-  { label: "Computers", href: "/computers" },
   { label: "Laptops", href: "/laptops" },
-  { label: "LED TVs", href: "/displays" },
+  { label: "Computers", href: "/computers" },
   { label: "Accessories", href: "/accessories" },
   { label: "Spare Parts", href: "/spare-parts" },
-  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -59,116 +57,112 @@ export const televisionSizes: GalleryItem[] = [
   {
     name: '32" LED TV',
     description: "Compact screen for bedrooms, shops and everyday viewing.",
-    image: "/images/display-32.jpg",
+    image: "/images/tech-master/tv-32.jpg",
     price: 32000,
     quantity: 4,
   },
   {
     name: '40" LED TV',
     description: "Versatile size for relaxed viewing at home.",
-    image: "/images/display-42.jpg",
+    image: "/images/tech-master/tv-40.jpg",
     price: 48000,
     quantity: 3,
   },
   {
     name: '55" LED TV',
     description: "Larger screen for an immersive living-room setup.",
-    image: "/images/display-50.jpg",
+    image: "/images/tech-master/tv-55.jpg",
     price: 85000,
     quantity: 2,
   },
   {
     name: '85" LED TV',
     description: "Ask the store about availability of this extra-large size.",
-    image: "/images/feat-led-50.jpg",
+    image: "/images/tech-master/tv-85.jpg",
     price: 185000,
     quantity: 1,
   },
 ];
 
 export const laptopGallery: GalleryItem[] = [
-  { name: "Business Laptop", image: "/images/category-laptop.jpg", description: "Ask for current business models and specs.", price: 72000, quantity: 3 },
-  { name: "Everyday Laptop", image: "/images/feat-laptop-everyday.jpg", description: "Study, office and daily use options.", price: 55000, quantity: 5 },
-  { name: "Slim Notebook", image: "/images/laptop-01.jpg", description: "Lightweight styles — call for stock.", price: 68000, quantity: 2 },
-  { name: "Office Laptop", image: "/images/laptop-03.jpg", description: "Reliable picks for work and study.", price: 62000, quantity: 4 },
-  { name: "Student Laptop", image: "/images/laptop-06.jpg", description: "Budget-friendly options for students.", price: 42000, quantity: 6 },
-  { name: "Performance Laptop", image: "/images/laptop-08.jpg", description: "Ask about higher-spec configurations.", price: 95000, quantity: 2 },
-  { name: "Work Laptop", image: "/images/laptop-05.jpg", description: "Ready for everyday productivity.", price: 58000, quantity: 3 },
-  { name: "Laptop Bundle", image: "/images/laptop-07.jpg", description: "Laptop with accessories — ask in store.", price: 65000, quantity: 2 },
+  { name: "Business Laptop", image: "/images/tech-master/laptop-business.jpg", description: "Ask for current business models and specs.", price: 72000, quantity: 3 },
+  { name: "Everyday Laptop", image: "/images/tech-master/cat-laptop.jpg", description: "Study, office and daily use options.", price: 55000, quantity: 5 },
+  { name: "Gaming Laptop", image: "/images/tech-master/laptop-gaming.jpg", description: "Gaming and performance repairs & sales — ask in store.", price: 95000, quantity: 2 },
+  { name: "Office Laptop", image: "/images/tech-master/laptop-office.jpg", description: "Reliable picks for work and study.", price: 62000, quantity: 4 },
+  { name: "Student Laptop", image: "/images/tech-master/laptop-student.jpg", description: "Budget-friendly options for students.", price: 42000, quantity: 6 },
+  { name: "Slim Notebook", image: "/images/tech-master/laptop-slim.jpg", description: "Lightweight styles — call for stock.", price: 68000, quantity: 2 },
 ];
 
 export const pcGallery: GalleryItem[] = [
-  { name: "Desktop Setup", image: "/images/category-desktop.jpg", description: "Complete PC setups for home and office.", price: 55000, quantity: 3 },
-  { name: "Workstation", image: "/images/hero-workstation.jpg", description: "Desktop systems built for daily work.", price: 78000, quantity: 2 },
-  { name: "PC Tower", image: "/images/pc-01.jpg", description: "Towers ready for custom builds.", price: 45000, quantity: 4 },
-  { name: "Full Desktop Kit", image: "/images/pc-02.jpg", description: "Monitor, tower and essentials.", price: 65000, quantity: 3 },
-  { name: "Office Desktop", image: "/images/pc-05.jpg", description: "Reliable systems for shops and offices.", price: 52000, quantity: 4 },
-  { name: "Monitor + Tower", image: "/images/pc-06.jpg", description: "Ask about available desktop packages.", price: 58000, quantity: 3 },
-  { name: "PC Case", image: "/images/feat-pc-case.jpg", description: "Cases and upgrade-ready systems.", price: 8500, quantity: 8 },
+  { name: "Desktop Setup", image: "/images/tech-master/pc-desktop.jpg", description: "Complete PC setups for home and office.", price: 55000, quantity: 3 },
+  { name: "Gaming PC", image: "/images/tech-master/pc-gaming.jpg", description: "Custom builds and high-performance systems.", price: 120000, quantity: 2 },
+  { name: "Workstation", image: "/images/tech-master/pc-office.jpg", description: "Desktop systems built for daily work.", price: 78000, quantity: 2 },
+  { name: "PC Tower", image: "/images/tech-master/pc-tower.jpg", description: "Towers ready for custom builds.", price: 45000, quantity: 4 },
+  { name: "Office Desktop", image: "/images/tech-master/cat-desktop.jpg", description: "Reliable systems for shops and offices.", price: 52000, quantity: 4 },
 ];
 
 export const accessoryGallery: GalleryItem[] = [
-  { name: "Keyboard", image: "/images/acc-keyboard.jpg", price: 1200, quantity: 15 },
-  { name: "Mouse", image: "/images/acc-mouse.jpg", price: 800, quantity: 20 },
-  { name: "Keyboard & Mouse Set", image: "/images/feat-keyboard-mouse.jpg", price: 1800, quantity: 12 },
-  { name: "Headset", image: "/images/feat-headset.jpg", price: 2500, quantity: 10 },
-  { name: "Speakers", image: "/images/feat-speakers.jpg", price: 3200, quantity: 8 },
-  { name: "Cables & Adapters", image: "/images/feat-cables.jpg", price: 500, quantity: 25 },
-  { name: "Accessories Bundle", image: "/images/category-accessories.jpg", price: 4500, quantity: 6 },
+  { name: "Keyboard", image: "/images/tech-master/acc-keyboard.jpg", price: 1200, quantity: 15 },
+  { name: "Mouse", image: "/images/tech-master/acc-mouse.jpg", price: 800, quantity: 20 },
+  { name: "Keyboard & Mouse Set", image: "/images/tech-master/acc-km-set.jpg", price: 1800, quantity: 12 },
+  { name: "Headset", image: "/images/tech-master/acc-headset.jpg", price: 2500, quantity: 10 },
+  { name: "Speakers", image: "/images/tech-master/acc-speakers.jpg", price: 3200, quantity: 8 },
+  { name: "Cables & Adapters", image: "/images/tech-master/acc-cables.jpg", price: 500, quantity: 25 },
+  { name: "Accessories Bundle", image: "/images/tech-master/acc-bundle.jpg", price: 4500, quantity: 6 },
 ];
 
 export const sparePartsGallery: GalleryItem[] = [
-  { name: "RAM / Memory", image: "/images/feat-ram.jpg", price: 4500, quantity: 10 },
-  { name: "SSD Storage", image: "/images/feat-storage.jpg", price: 6500, quantity: 8 },
-  { name: "Hard Disk (HDD)", image: "/images/part-hdd.jpg", price: 5500, quantity: 7 },
-  { name: "DVD / Optical Drive", image: "/images/part-dvd.jpg", price: 2800, quantity: 5 },
-  { name: "GPU / Graphics", image: "/images/feat-gpu.jpg", price: 22000, quantity: 3 },
-  { name: "Motherboard & CPU", image: "/images/feat-motherboard.jpg", price: 18500, quantity: 4 },
-  { name: "Power Supply & Cooling", image: "/images/feat-psu-cooling.jpg", price: 4500, quantity: 6 },
-  { name: "Laptop Spare Parts", image: "/images/spare-laptop-parts.jpg", price: 3500, quantity: 9 },
+  { name: "RAM / Memory", image: "/images/tech-master/spare-ram.jpg", description: "Desktop & laptop memory modules.", price: 4500, quantity: 10 },
+  { name: "SSD Storage", image: "/images/tech-master/spare-ssd.jpg", description: "Fast solid-state drives for upgrades.", price: 6500, quantity: 8 },
+  { name: "Hard Disk (HDD)", image: "/images/tech-master/spare-hdd.jpg", description: "SATA hard drives for storage.", price: 5500, quantity: 7 },
+  { name: "Laptop Screen", image: "/images/tech-master/spare-screen.jpg", description: "Replacement LCD / LED panels.", price: 12000, quantity: 5 },
+  { name: "Laptop Battery", image: "/images/tech-master/spare-battery.jpg", description: "Compatible laptop battery packs.", price: 5500, quantity: 6 },
+  { name: "Motherboard", image: "/images/tech-master/spare-motherboard.jpg", description: "Boards for laptop & PC repair.", price: 18500, quantity: 4 },
+  { name: "GPU / Graphics", image: "/images/tech-master/spare-gpu.jpg", description: "Graphics cards for desktop upgrades.", price: 22000, quantity: 3 },
+  { name: "Laptop Charger", image: "/images/tech-master/spare-charger.jpg", description: "Power adapters for common brands.", price: 2500, quantity: 12 },
 ];
 
 export const categories = [
   {
-    name: "Desktop Computers",
-    href: "/computers",
-    copy: "Desktop systems, towers and complete PC setups.",
-    image: "/images/pc-06.jpg",
-    accent: "accent-navy",
+    name: "All Services",
+    href: "/services",
+    copy: "Laptop, mobile, LCD, console, network & more.",
+    image: "/images/tech-master/svc-laptop-mobile.jpg",
+    accent: "accent-cyan",
   },
   {
     name: "Laptops",
     href: "/laptops",
-    copy: "New and used laptop choices for work and study.",
-    image: "/images/laptop-07.jpg",
+    copy: "Sales support and laptop repair options.",
+    image: "/images/tech-master/cat-laptop.jpg",
     accent: "accent-gold",
   },
   {
-    name: "LED TVs",
-    href: "/displays",
-    copy: "32, 40, 55 and 85-inch LED TV options.",
-    image: "/images/feat-led-42.jpg",
-    accent: "accent-cyan",
+    name: "Desktop Computers",
+    href: "/computers",
+    copy: "PC builds, towers and desktop repair.",
+    image: "/images/tech-master/cat-computers.jpg",
+    accent: "accent-navy",
   },
   {
-    name: "Accessories",
-    href: "/accessories",
-    copy: "Keyboards, mice, audio, cables and more.",
-    image: "/images/feat-keyboard-mouse.jpg",
+    name: "Networking & CCTV",
+    href: "/services?cat=cctv",
+    copy: "Routers, Wi‑Fi, cameras and DVR/NVR help.",
+    image: "/images/tech-master/cat-net-cctv.jpg",
     accent: "accent-navy",
   },
   {
     name: "Spare Parts",
     href: "/spare-parts",
-    copy: "Components and replacement parts for computers.",
-    image: "/images/feat-motherboard.jpg",
+    copy: "Components and replacement parts.",
+    image: "/images/tech-master/spare-ssd.jpg",
     accent: "accent-gold",
   },
   {
-    name: "Repair & Software",
-    href: "/services",
-    copy: "Repairs, Windows install, drivers and software setup.",
-    image: "/images/svc-windows-install-ai.jpg",
+    name: "Home Service",
+    href: "/services?cat=home",
+    copy: "On-site repair — ask before you book.",
+    image: "/images/tech-master/cat-home-service.jpg",
     accent: "accent-cyan",
   },
 ] as const;
@@ -178,35 +172,35 @@ export const products = [
     category: "COMPUTERS",
     name: "Desktop Computers",
     copy: "Desktop systems, towers and complete PC setups.",
-    image: "/images/pc-06.jpg",
+    image: "/images/tech-master/pc-desktop.jpg",
     href: "/computers",
   },
   {
     category: "LAPTOPS",
     name: "Laptops",
-    copy: "New and used laptop choices for work and study.",
-    image: "/images/laptop-07.jpg",
+    copy: "Laptop choices plus expert laptop repair.",
+    image: "/images/tech-master/cat-laptop-slim.jpg",
     href: "/laptops",
   },
   {
     category: "LED TVs",
     name: "LED TVs",
-    copy: "LED TV options in 32, 40, 55 and 85 inch.",
-    image: "/images/feat-led-42.jpg",
+    copy: "Ask about display options and service.",
+    image: "/images/tech-master/tv-40.jpg",
     href: "/displays",
   },
   {
     category: "ACCESSORIES",
     name: "Computer Accessories",
     copy: "Keyboards, mice, audio, cables and more.",
-    image: "/images/feat-keyboard-mouse.jpg",
+    image: "/images/tech-master/acc-bundle.jpg",
     href: "/accessories",
   },
   {
     category: "SPARE PARTS",
     name: "Computer Spare Parts",
-    copy: "Components and replacement parts for computers.",
-    image: "/images/feat-motherboard.jpg",
+    copy: "Components and replacement parts for repairs.",
+    image: "/images/tech-master/spare-motherboard.jpg",
     href: "/spare-parts",
   },
 ] as const;
@@ -214,12 +208,18 @@ export const products = [
 export const featuredCategories = products;
 
 export type ServiceCategoryId =
-  | "desktop"
   | "laptop"
-  | "display"
+  | "mobile"
+  | "desktop"
+  | "motherboard"
+  | "lcd"
+  | "console"
+  | "gpu"
+  | "networking"
+  | "cctv"
   | "software"
   | "spares"
-  | "tools"
+  | "home"
   | "setup";
 
 export type ServiceCategory = {
@@ -229,53 +229,116 @@ export type ServiceCategory = {
   images: GalleryItem[];
 };
 
+/** Union of Google Maps + WhatsApp business services. */
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "laptop",
-    label: "Laptop Service",
-    hint: "Laptop inspection, servicing and repair.",
+    label: "Laptop Repair",
+    hint: "Diagnosis, screen, board and gaming laptop repair.",
     images: [
-      { name: "Laptop Service", image: "/images/service-repair-laptop.jpg" },
-      { name: "Screen Repair Work", image: "/images/svc-repair-screen-ai.jpg" },
-      { name: "Board-Level Repair", image: "/images/svc-repair-board-ai.jpg" },
-      { name: "Laptop Hardware Work", image: "/images/svc-broken-laptop-01.jpg" },
-      { name: "Laptop Spare Parts", image: "/images/svc-spares-02.jpg" },
-      { name: "Maintenance Work", image: "/images/svc-maintain-01.jpg" },
+      { name: "Laptop Diagnosis Bench", image: "/images/tech-master/13.png" },
+      { name: "Opened Laptop Service", image: "/images/tech-master/svc-laptop-open.jpg" },
+      { name: "Hinge & Screen Cable", image: "/images/tech-master/svc-laptop-hinge.jpg" },
+      { name: "Gaming Laptop Repair", image: "/images/tech-master/1.png" },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile Repair",
+    hint: "Phone repair including water damage and diagnostics.",
+    images: [
+      { name: "Phone Hardware Repair", image: "/images/tech-master/svc-mobile-repair.jpg" },
+      { name: "Water Damage Recovery", image: "/images/tech-master/svc-mobile-water.jpg" },
+      { name: "Screen Replacement", image: "/images/tech-master/svc-mobile-screen.jpg" },
+      { name: "Board-Level Phone Work", image: "/images/tech-master/svc-mobile-board.jpg" },
     ],
   },
   {
     id: "desktop",
-    label: "Desktop Repair",
-    hint: "PC inspection, diagnosis and repair work.",
+    label: "Desktop & PC",
+    hint: "PC builds, cleaning, upgrades and desktop repair.",
     images: [
-      { name: "Desktop Repair", image: "/images/service-repair-desktop.jpg" },
-      { name: "Opened PC Repair", image: "/images/svc-broken-pc-01.jpg" },
-      { name: "Board Diagnosis", image: "/images/svc-board-01.jpg" },
-      { name: "Board-Level Work", image: "/images/svc-repair-board-ai.jpg" },
-      { name: "PSU Testing", image: "/images/svc-psu-test-01.jpg" },
-      { name: "Cleaning & Maintenance", image: "/images/svc-clean-01.jpg" },
+      { name: "PC Dust Cleaning", image: "/images/tech-master/svc-pc-clean.jpg" },
+      { name: "Hardware Upgrade", image: "/images/tech-master/svc-pc-upgrade.jpg" },
+      { name: "Tower Service", image: "/images/tech-master/svc-pc-tower-work.jpg" },
+      { name: "Custom PC Build", image: "/images/tech-master/svc-pc-build.jpg" },
     ],
   },
   {
-    id: "display",
-    label: "LED TV Repair",
-    hint: "Display inspection and service enquiries.",
+    id: "motherboard",
+    label: "Motherboard / Micro-soldering",
+    hint: "Advanced micro-soldering for dead boards and chip-level repair.",
     images: [
-      { name: "Display Repair", image: "/images/service-repair-display.jpg" },
-      { name: "LED / LCD Workshop", image: "/images/svc-display-01.jpg" },
-      { name: "Display Service", image: "/images/display-32.jpg" },
-      { name: "TV Service Support", image: "/images/category-displays.jpg" },
+      { name: "Micro-soldering Station", image: "/images/tech-master/micro-solder.jpg" },
+      { name: "Hot-Air Board Work", image: "/images/tech-master/svc-board-hotair.jpg" },
+      { name: "Chip-Level Repair", image: "/images/tech-master/svc-board-chip.jpg" },
+      { name: "Board Diagnostics", image: "/images/tech-master/51.png" },
+    ],
+  },
+  {
+    id: "lcd",
+    label: "LCD / Display Repair",
+    hint: "LCD and LED panel inspection and repair service.",
+    images: [
+      { name: "LCD Panel Service", image: "/images/tech-master/lcd-panel.jpg" },
+      { name: "Display Fault Check", image: "/images/tech-master/svc-lcd-fault.jpg" },
+      { name: "Panel Installation", image: "/images/tech-master/svc-lcd-install.jpg" },
+      { name: "Screen Parts Stock", image: "/images/tech-master/svc-lcd-stock.jpg" },
+    ],
+  },
+  {
+    id: "console",
+    label: "Xbox & PlayStation",
+    hint: "Console repair for Xbox, PlayStation and gaming systems.",
+    images: [
+      { name: "PlayStation Repair", image: "/images/tech-master/console-ps.jpg" },
+      { name: "Xbox Repair", image: "/images/tech-master/console-xbox.jpg" },
+      { name: "Controller & Ports", image: "/images/tech-master/svc-console-ctrl.jpg" },
+      { name: "Console Cleaning", image: "/images/tech-master/svc-console-clean.jpg" },
+    ],
+  },
+  {
+    id: "gpu",
+    label: "Graphic Card Repair",
+    hint: "GPU diagnosis, reflow support and graphics card service.",
+    images: [
+      { name: "GPU Repair Bench", image: "/images/tech-master/gpu-repair.jpg" },
+      { name: "Thermal Paste Service", image: "/images/tech-master/svc-gpu-thermal.jpg" },
+      { name: "Fan Replacement", image: "/images/tech-master/svc-gpu-fans.jpg" },
+      { name: "Graphics Card Stock", image: "/images/tech-master/svc-gpu-stock.jpg" },
+    ],
+  },
+  {
+    id: "networking",
+    label: "Networking",
+    hint: "Routers, switches, Wi‑Fi and network setup support.",
+    images: [
+      { name: "Wi‑Fi Router", image: "/images/tech-master/net-router.jpg" },
+      { name: "Network Switch", image: "/images/tech-master/net-switch.jpg" },
+      { name: "Access Point Install", image: "/images/tech-master/svc-net-ap.jpg" },
+      { name: "Cable Termination", image: "/images/tech-master/svc-net-cable.jpg" },
+    ],
+  },
+  {
+    id: "cctv",
+    label: "CCTV",
+    hint: "CCTV camera, DVR/NVR install and service support.",
+    images: [
+      { name: "CCTV Camera", image: "/images/tech-master/cctv-cam.jpg" },
+      { name: "DVR / NVR Recorder", image: "/images/tech-master/cctv-dvr.jpg" },
+      { name: "Camera Mounting", image: "/images/tech-master/svc-cctv-mount.jpg" },
+      { name: "Monitor Live View", image: "/images/tech-master/svc-cctv-monitor.jpg" },
     ],
   },
   {
     id: "software",
     label: "Windows & Software",
-    hint: "Windows install, drivers, office and software setup.",
+    hint: "Windows install, corrupt OS fix, drivers and software setup.",
     images: [
-      { name: "Windows Installation", image: "/images/svc-windows-install-ai.jpg" },
-      { name: "Software & Drivers Setup", image: "/images/svc-software-setup-ai.jpg" },
-      { name: "Setup Support", image: "/images/service-setup-support.jpg" },
-      { name: "Desk Installation", image: "/images/svc-setup-01.jpg" },
+      { name: "Windows Installation", image: "/images/tech-master/sw-install.jpg" },
+      { name: "OS Recovery", image: "/images/tech-master/svc-sw-recovery.jpg" },
+      { name: "Drivers & Apps", image: "/images/tech-master/svc-sw-drivers.jpg" },
+      { name: "USB Install Bench", image: "/images/tech-master/svc-sw-usb.jpg" },
     ],
   },
   {
@@ -283,37 +346,35 @@ export const serviceCategories: ServiceCategory[] = [
     label: "Spare Parts",
     hint: "Hardware and replacement parts.",
     images: [
-      { name: "Spare Parts Layout", image: "/images/svc-spares-01.jpg" },
-      { name: "Laptop Spares", image: "/images/svc-spares-02.jpg" },
-      { name: "RAM Modules", image: "/images/feat-ram.jpg" },
-      { name: "SSD Storage", image: "/images/feat-storage.jpg" },
-      { name: "HDD Drive", image: "/images/part-hdd.jpg" },
-      { name: "DVD Drive", image: "/images/part-dvd.jpg" },
-      { name: "Motherboard", image: "/images/feat-motherboard.jpg" },
-      { name: "GPU Card", image: "/images/feat-gpu.jpg" },
+      { name: "Parts Assortment", image: "/images/tech-master/svc-spares-spread.jpg" },
+      { name: "SSD Storage", image: "/images/tech-master/spare-ssd.jpg" },
+      { name: "Hard Disk (HDD)", image: "/images/tech-master/spare-hdd.jpg" },
+      { name: "Laptop Battery", image: "/images/tech-master/spare-battery.jpg" },
+      { name: "Motherboard", image: "/images/tech-master/spare-motherboard.jpg" },
+      { name: "RAM / Memory", image: "/images/tech-master/spare-ram.jpg" },
+      { name: "Laptop Charger", image: "/images/tech-master/spare-charger.jpg" },
     ],
   },
   {
-    id: "tools",
-    label: "Repair Tools",
-    hint: "Workshop tools used for service work.",
+    id: "home",
+    label: "Home Service",
+    hint: "On-site / home visit repair support — ask before booking.",
     images: [
-      { name: "Repair Tools", image: "/images/svc-tools-01.jpg" },
-      { name: "Precision Toolkit", image: "/images/svc-tools-02.jpg" },
-      { name: "Board Work Tools", image: "/images/svc-board-01.jpg" },
-      { name: "PSU Test Setup", image: "/images/svc-psu-test-01.jpg" },
-      { name: "Cleaning Tools", image: "/images/svc-clean-01.jpg" },
+      { name: "Home Service Visit", image: "/images/tech-master/home-visit.jpg" },
+      { name: "Portable Repair Kit", image: "/images/tech-master/svc-home-kit.jpg" },
+      { name: "Home Desktop Help", image: "/images/tech-master/svc-home-desktop.jpg" },
+      { name: "Doorstep Support", image: "/images/tech-master/svc-home-door.jpg" },
     ],
   },
   {
     id: "setup",
     label: "Setup & Support",
-    hint: "Computer setup and maintenance enquiries.",
+    hint: "System setup, drivers and maintenance.",
     images: [
-      { name: "Setup Support", image: "/images/service-setup-support.jpg" },
-      { name: "Desk Installation", image: "/images/svc-setup-01.jpg" },
-      { name: "Maintenance", image: "/images/svc-maintain-01.jpg" },
-      { name: "Full Desktop Kit", image: "/images/pc-02.jpg" },
+      { name: "Cable & Device Setup", image: "/images/tech-master/svc-setup-cables.jpg" },
+      { name: "Monitor Setup", image: "/images/tech-master/svc-setup-monitors.jpg" },
+      { name: "System Configuration", image: "/images/tech-master/setup-support.jpg" },
+      { name: "Setup Complete", image: "/images/tech-master/svc-setup-done.jpg" },
     ],
   },
 ];
@@ -321,67 +382,74 @@ export const serviceCategories: ServiceCategory[] = [
 /**
  * Team showcase on the landing page.
  * Owner stays centered. Edit name / role (specialty) / image path here.
- * Put photos in /public/images/team/ — images are shown with object-contain (safe for any upload crop).
  */
 export type TeamMember = {
-  /** Display name */
   name: string;
-  /** Specialty / role under the name */
   role: string;
-  /** Path under /public, e.g. /images/team/owner.jpg */
   image: string;
-  /** Marks the owner card (kept in center of the coverflow) */
   isOwner?: boolean;
 };
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Owner",
-    role: "Owner · 786 Laptop House",
+    name: "Khizar",
+    role: "Owner · Tech Master",
     image: "/images/team/team-owner.jpg",
     isOwner: true,
   },
   {
-    name: "Sales Lead",
-    role: "Sales & Customer Support",
-    image: "/images/team/team-sales-1.jpg",
-  },
-  {
-    name: "Tech Specialist",
-    role: "Laptop & PC Technician",
+    name: "Ali",
+    role: "Laptop & Mobile Technician",
     image: "/images/team/team-tech-1.jpg",
   },
   {
-    name: "Repair Expert",
-    role: "Hardware Repair",
+    name: "Hassan",
+    role: "Customer Support",
+    image: "/images/team/team-sales-1.jpg",
+  },
+  {
+    name: "Usman",
+    role: "Hardware Specialist",
     image: "/images/team/team-repair-1.jpg",
   },
 ];
 
-/** Home / services highlight cards for repair + software. */
+/** Home highlight cards — Google + WhatsApp service union. */
 export const serviceHighlights = [
   {
-    title: "Laptop & PC Repair",
-    copy: "Diagnosis, board work, screen service and guaranteed repairs.",
-    image: "/images/svc-repair-board-ai.jpg",
-    href: "/services",
+    title: "Laptop & Mobile",
+    copy: "Laptop, phone and tablet repair with honest diagnosis.",
+    image: "/images/tech-master/hl-laptop-mobile.jpg",
+    href: "/services?cat=laptop",
   },
   {
-    title: "LED TV Repair",
-    copy: "Ask about display inspection and service before you visit.",
-    image: "/images/service-repair-display.jpg",
-    href: "/services",
+    title: "Motherboard Micro-soldering",
+    copy: "Dead boards fixed with advanced micro-soldering tools.",
+    image: "/images/tech-master/hl-motherboard.jpg",
+    href: "/services?cat=motherboard",
   },
   {
-    title: "Windows Installation",
-    copy: "Fresh Windows setup, drivers and essential software.",
-    image: "/images/svc-windows-install-ai.jpg",
-    href: "/services",
+    title: "LCD · GPU · Consoles",
+    copy: "LCD panels, graphic cards, Xbox and PlayStation repair.",
+    image: "/images/tech-master/hl-lcd-gpu-console.jpg",
+    href: "/services?cat=console",
   },
   {
-    title: "Software & Drivers",
-    copy: "Office apps, drivers, updates and shop-side software help.",
-    image: "/images/svc-software-setup-ai.jpg",
-    href: "/services",
+    title: "Networking · CCTV · Home",
+    copy: "Network setup, CCTV support and home service available.",
+    image: "/images/tech-master/hl-net-cctv-home.jpg",
+    href: "/services?cat=networking",
+  },
+  {
+    title: "Windows & Software",
+    copy: "Fresh Windows, corrupt OS recovery, drivers and apps.",
+    image: "/images/tech-master/hl-software.jpg",
+    href: "/services?cat=software",
+  },
+  {
+    title: "Desktop & Spare Parts",
+    copy: "PC builds, upgrades and replacement parts in stock.",
+    image: "/images/tech-master/hl-desktop-spares.jpg",
+    href: "/services?cat=desktop",
   },
 ] as const;

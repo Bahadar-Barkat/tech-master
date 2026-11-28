@@ -93,17 +93,18 @@ export async function PUT(request: Request) {
       );
     }
 
+    const fallback = defaultSiteConfig();
     const settings = await prisma.siteSettings.upsert({
       where: { id: "default" },
       create: {
         id: "default",
         ...data,
-        shortName: "786Laptops",
-        tagline: "",
-        description: "",
-        mapsHref: "",
-        directionsHref: "",
-        mapsEmbedSrc: "",
+        shortName: "TechMaster",
+        tagline: fallback.tagline,
+        description: fallback.description,
+        mapsHref: fallback.mapsHref,
+        directionsHref: fallback.directionsHref,
+        mapsEmbedSrc: fallback.mapsEmbedSrc,
       },
       update: data,
     });

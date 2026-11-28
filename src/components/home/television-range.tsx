@@ -36,7 +36,7 @@ export function TelevisionRange() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03] sm:p-5"
                   />
-                  <span className="absolute left-3 top-3 rounded-md bg-accent-gold px-2.5 py-1 font-display text-sm font-extrabold text-footer">
+                  <span className="absolute left-3 top-3 rounded-md bg-primary px-2.5 py-1 font-display text-sm font-extrabold text-white">
                     {site.ledSizes[index] ?? item.name.split(" ")[0]}
                   </span>
                 </div>

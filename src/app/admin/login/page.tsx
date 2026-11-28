@@ -40,8 +40,8 @@ export default function AdminLoginPage() {
     <div className="admin-login">
       <div className="admin-login-card">
         <div className="admin-login-brand">
-          <span className="admin-login-mark">786</span>
-          <span>786Laptops · Admin</span>
+          <span className="admin-login-mark">TECH</span>
+          <span>Tech Master · Admin</span>
         </div>
         <h1 className="admin-login-title">Welcome back</h1>
         <p className="admin-login-copy">Sign in to manage your store catalog.</p>

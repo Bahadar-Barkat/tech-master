@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Desktop Computers",
-  description: `Desktop computers, complete systems and PC towers at ${site.name}, Khanewal.`,
+  description: `Desktop computers, builds and PC repair at ${site.name}, PWD Islamabad.`,
 };
 
 export default async function ComputersPage() {

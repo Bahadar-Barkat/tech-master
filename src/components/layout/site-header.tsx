@@ -24,18 +24,23 @@ function Brand({ compact = false }: { compact?: boolean }) {
       className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
       aria-label={`${site.name} home`}
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary font-display text-[11px] font-black text-accent-gold shadow-brand transition-transform group-hover:-rotate-2 sm:size-10 sm:text-xs">
-        786
-      </span>
-      <span className="min-w-0 leading-none">
-        <strong className="block truncate font-display text-[13px] tracking-tight sm:text-[15px]">
-          Laptop House
-        </strong>
-        {!compact ? (
-          <span className="text-[9px] font-bold tracking-[0.14em] text-muted-foreground sm:text-[10px]">
-            786 COMPUTER · TVs · SERVICE
+      {/* Matches shop sign: angled red TECH box + MASTER */}
+      <span className="flex min-w-0 items-baseline gap-1.5 leading-none">
+        <span className="inline-block -skew-x-12 bg-primary px-2 py-1.5 sm:px-2.5">
+          <span className="block skew-x-12 font-display text-[11px] font-black tracking-wide text-primary-foreground sm:text-xs">
+            TECH
           </span>
-        ) : null}
+        </span>
+        <span className="min-w-0">
+          <strong className="block font-display text-[15px] font-extrabold tracking-tight text-foreground sm:text-lg">
+            MASTER
+          </strong>
+          {!compact ? (
+            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.16em] text-primary sm:text-[10px]">
+              Repairing Lab
+            </span>
+          ) : null}
+        </span>
       </span>
     </Link>
   );
@@ -48,20 +53,20 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-primary px-3 py-1.5 text-center text-[9px] font-semibold leading-snug tracking-[0.08em] text-primary-foreground sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.12em] md:text-xs">
-        <span className="sm:hidden">LAPTOPS · PCs · LED TVs · PARTS · REPAIR</span>
+      <div className="border-b border-primary/20 bg-primary px-3 py-1.5 text-center text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground sm:px-4 sm:text-[10px]">
+        <span className="sm:hidden">Laptop · Mobile · LCD · Console · CCTV</span>
         <span className="hidden sm:inline">
-          LAPTOPS <span className="text-accent-gold">•</span> COMPUTERS{" "}
-          <span className="text-accent-cyan">•</span> LED TVs 32–85{" "}
-          <span className="text-accent-gold">•</span> ACCESSORIES &amp; PARTS{" "}
-          <span className="text-accent-cyan">•</span> GUARANTEED REPAIR
+          We can fix — Laptop · Mobile · Desktop · LCD · Xbox/PS · GPU · Networking · CCTV · Home
+          Service
         </span>
       </div>
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-4 lg:px-8">
-          <Brand />
+      <header className="sticky top-0 z-40 border-b-2 border-primary bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-4 lg:gap-10 lg:px-8">
+          <div className="shrink-0 pr-2 sm:pr-4 lg:pr-6">
+            <Brand />
+          </div>
           <nav
-            className="hidden flex-1 items-center justify-center gap-2 xl:flex"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 xl:flex xl:pl-4"
             aria-label="Main navigation"
           >
             {navigation.map((item) => (
@@ -77,15 +82,6 @@ export function SiteHeader() {
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <SiteSearch />
-            <Button asChild size="sm" className="hidden lg:inline-flex">
-              <a href={site.phoneHref}>
-                <Phone />
-                Call
-              </a>
-            </Button>
-            <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
-              <Link href="/contact">Contact</Link>
-            </Button>
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -112,7 +108,9 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         className={`rounded-xl px-3 py-3.5 text-base font-semibold active:bg-muted ${
-                          pathname === item.href ? "bg-muted text-foreground" : "hover:bg-muted"
+                          pathname === item.href
+                            ? "bg-primary text-primary-foreground"
+                            : "hover:bg-muted"
                         }`}
                       >
                         {item.label}

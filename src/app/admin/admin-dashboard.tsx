@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { AdminProductsPanel } from "./admin-products-panel";
 import { AdminTeamPanel } from "./admin-team-panel";
 import { AdminSettingsPanel } from "./admin-settings-panel";
+import { AdminServicesPanel } from "./admin-services-panel";
 
-type Tab = "products" | "team" | "settings";
+type Tab = "products" | "services" | "team" | "settings";
 
 const NAV: Array<{ key: Tab; label: string }> = [
   { key: "products", label: "Products" },
+  { key: "services", label: "Services" },
   { key: "team", label: "Team" },
   { key: "settings", label: "Settings" },
 ];
@@ -30,7 +32,7 @@ export function AdminDashboard({ email }: { email: string }) {
         <div className="admin-topnav-inner">
           <div className="admin-topnav-brand">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="admin-topnav-mark">786</span>
+              <span className="admin-topnav-mark">TECH</span>
               <div className="min-w-0">
                 <p className="admin-topnav-title">Admin panel</p>
                 <p className="admin-topnav-email">{email}</p>
@@ -69,6 +71,7 @@ export function AdminDashboard({ email }: { email: string }) {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         {tab === "products" ? <AdminProductsPanel email={email} embedded /> : null}
+        {tab === "services" ? <AdminServicesPanel /> : null}
         {tab === "team" ? <AdminTeamPanel /> : null}
         {tab === "settings" ? <AdminSettingsPanel /> : null}
       </main>

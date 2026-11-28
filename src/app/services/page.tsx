@@ -1,38 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Phone } from "lucide-react";
 import { ServicesPortfolio } from "@/components/home/services-portfolio";
-import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/section";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Repair & Software Services",
-  description: `Laptop/PC/LED repair, Windows installation, drivers and software setup at ${site.name} in Khanewal.`,
+  description: `Laptop, mobile and PC hardware repair plus Windows installation and software setup at ${site.name}, PWD Islamabad.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Repair · Windows · Software"
-        title="Hardware repair and software setup"
-        copy="Guaranteed repairs plus Windows installation, drivers, office apps and software help. Contact us before you visit."
+        eyebrow="Google + WhatsApp services · Shop 240"
+        title="Everything we repair under one roof"
+        copy="Pick a department on the left — photos and details update on the right. Laptop, mobile, desktop, micro-soldering, LCD, consoles, GPU, networking, CCTV, Windows and home service."
       />
-      <section className="bg-accent-gold-soft py-12 sm:py-16 lg:py-24">
+      <section className="bg-white py-10 sm:py-14 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <ServicesPortfolio showPageLink={false} />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild>
-              <a href={site.phoneHref}>
-                <Phone />
-                Call
-              </a>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/contact">Contact</Link>
-            </Button>
-          </div>
+          <ServicesPortfolio showPageLink={false} layout="sidebar" />
         </div>
       </section>
     </>

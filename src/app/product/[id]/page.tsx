@@ -113,7 +113,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   </div>
                 ) : null}
               </dl>
-              <p className="mt-5 rounded-2xl bg-accent-gold-soft px-4 py-3 text-sm font-medium leading-6 text-foreground">
+              <p className="mt-5 rounded-2xl border border-border bg-white px-4 py-3 text-sm font-medium leading-6 text-foreground">
                 No online payment on this site. Contact the shop to confirm price, stock and visit
                 timing.
               </p>
@@ -126,7 +126,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <Button
                   asChild
                   size="lg"
-                  className="w-full justify-start bg-accent-gold text-footer hover:bg-accent-gold/90"
+                  className="w-full justify-start bg-primary text-white hover:bg-primary/90"
                 >
                   <a href={site.phoneHref}>
                     <Phone />

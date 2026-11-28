@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101a30"/>
-  <text x="32" y="39" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">786</text>
-  <path d="M17 49h30" stroke="#55a8ff" stroke-linecap="round" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TechMaster">
+  <!-- Reference-style: white padded tile + curved red/navy ribbons -->
+  <rect width="64" height="64" rx="10" fill="#ffffff"/>
+  <!-- Left red ribbon -->
+  <path fill="#e10613" d="M11 45.5c0 1.7 1.3 3 3 3h6.2c2 0 3.3-2.2 2.3-4L15.8 29c-1-1.9-.2-4.2 1.8-5l14-5.6V14c0-1.7-1.3-3-3-3h-6c-1.7 0-3 1.3-3 3v7.2L11 30.5v15z"/>
+  <!-- Center navy ribbon -->
+  <path fill="#1e3a8a" d="M20 14c0-1.7 1.3-3 3-3h8c1.7 0 3 1.3 3 3v6.5L48 29.5V14c0-1.7 1.3-3 3-3h5c1.7 0 3 1.3 3 3v36c0 1.7-1.3 3-3 3h-8c-1.7 0-3-1.3-3-3v-6.5L20 33.5V50c0 1.7-1.3 3-3 3h-5c-1.7 0-3-1.3-3-3V14c0-1.7 1.3-3 3-3h5c1.7 0 3 1.3 3 3v6.5z"/>
+  <!-- Right red ribbon -->
+  <path fill="#e10613" d="M53 18.5c0-1.7-1.3-3-3-3h-6.2c-2 0-3.3 2.2-2.3 4L48.2 35c1 1.9.2 4.2-1.8 5l-14 5.6V50c0 1.7 1.3 3 3 3h6c1.7 0 3-1.3 3-3v-7.2L53 33.5v-15z"/>
 </svg>

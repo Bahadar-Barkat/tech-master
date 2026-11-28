@@ -55,8 +55,8 @@ model TeamMember {
 // Singleton storefront settings (id = "default"). Image URLs should be Cloudinary.
 model SiteSettings {
   id             String @id @default("default")
-  name           String @default("786 Laptop House")
-  shortName      String @default("786Laptops")
+  name           String @default("Tech Master")
+  shortName      String @default("TechMaster") // browser tab brand name
   tagline        String @default("")
   description    String @default("")
   phone1         String @default("")

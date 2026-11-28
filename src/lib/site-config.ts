@@ -1,10 +1,10 @@
 import {
   categories,
-  serviceCategories,
   serviceHighlights,
   site,
   type ServiceCategoryId,
 } from "@/lib/site";
+import { buildDefaultServiceGalleries } from "@/lib/service-content";
 
 export type SitePhone = {
   number: string;
@@ -38,6 +38,8 @@ export type CategoryCard = {
 export type ServiceGalleryImage = {
   name: string;
   image: string;
+  slug?: string;
+  description?: string;
 };
 
 export type ServiceGallery = {
@@ -95,9 +97,9 @@ function defaultServiceCards(): ServiceCard[] {
 
 function defaultHeroTiles(): HeroTile[] {
   return [
-    { src: "/images/laptop-07.jpg", alt: "Laptop on desk", label: "Laptops", wide: true },
-    { src: "/images/feat-led-42.jpg", alt: "LED television", label: "LED TVs", wide: false },
-    { src: "/images/pc-06.jpg", alt: "Desktop computer", label: "PCs", wide: false },
+    { src: "/images/tech-master/micro-solder.jpg", alt: "Laptop motherboard micro-soldering", label: "Board repair", wide: true },
+    { src: "/images/tech-master/laptop-gaming.jpg", alt: "Gaming laptop service", label: "Laptops", wide: false },
+    { src: "/images/tech-master/pc-desktop.jpg", alt: "Desktop PC build and repair", label: "PCs", wide: false },
   ];
 }
 
@@ -112,12 +114,7 @@ function defaultCategoryCards(): CategoryCard[] {
 }
 
 function defaultServiceGalleries(): ServiceGallery[] {
-  return serviceCategories.map((cat) => ({
-    id: cat.id,
-    label: cat.label,
-    hint: cat.hint,
-    images: cat.images.map((img) => ({ name: img.name, image: img.image })),
-  }));
+  return buildDefaultServiceGalleries();
 }
 
 export function defaultSiteConfig(): SiteConfig {
@@ -140,10 +137,10 @@ export function defaultSiteConfig(): SiteConfig {
     mapsHref: site.mapsHref,
     directionsHref: site.directionsHref,
     mapsEmbedSrc: site.mapsEmbedSrc,
-    heroEyebrow: "786 COMPUTER · KHANEWAL",
-    heroTitle: "Laptop House",
+    heroEyebrow: "TECH MASTER REPAIRING LAB · SHOP 240 · PWD",
+    heroTitle: "Hardware & software repair you can trust",
     heroSubtitle:
-      "Buy and sell computers, laptops and LED TVs. Accessories, spare parts and guaranteed repair service at Computer Market, Khanewal.",
+      "Laptop, mobile, desktop, LCD, Xbox/PlayStation, GPU, networking and CCTV — plus Windows setup and home service. Advanced micro-soldering at Mobile Market, PWD.",
     highlights: [...site.highlights],
     ledSizes: site.ledSizes,
     serviceCards: defaultServiceCards(),
@@ -153,6 +150,6 @@ export function defaultSiteConfig(): SiteConfig {
     ownerIntroVideoUrl: "",
     ownerIntroTitle: "A word from the owner",
     ownerIntroSubtitle:
-      "Short intro to 786 Laptop House — laptops, repairs, and trusted service in Khanewal.",
+      "Short intro to Tech Master — hardware and software repair in PWD Islamabad.",
   };
 }

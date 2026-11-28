@@ -29,7 +29,7 @@ export default async function ContactPage() {
           <div className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
             <h2 className="font-display text-2xl font-bold">Get in touch</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Ask about laptops, computers, LED TVs, accessories, spare parts or repair service.
+              Ask about laptop, mobile or PC repair, Windows/software setup, parts or accessories.
             </p>
 
             <div className="mt-6 space-y-2.5">

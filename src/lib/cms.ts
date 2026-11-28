@@ -9,6 +9,7 @@ import {
   type SiteConfig,
   type SitePhone,
 } from "@/lib/site-config";
+import { mergeServiceGalleries, slugifyServiceName } from "@/lib/service-content";
 import { teamMembers as staticTeam } from "@/lib/site";
 import { hasDatabase, prisma } from "@/lib/db";
 
@@ -74,17 +75,30 @@ function parseServiceGalleries(
   raw: string | null | undefined,
   fallback: ServiceGallery[],
 ): ServiceGallery[] {
-  return parseJsonArray(raw, fallback, (item) => ({
-    id: String(item.id || ""),
-    label: String(item.label || ""),
-    hint: String(item.hint || ""),
-    images: Array.isArray(item.images)
-      ? item.images.map((img) => ({
-          name: String(img?.name || ""),
-          image: String(img?.image || ""),
-        }))
-      : [],
-  }));
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw) as ServiceGallery[];
+    if (!Array.isArray(parsed) || parsed.length === 0) return fallback;
+    const normalized = parsed.map((item) => ({
+      id: String(item.id || ""),
+      label: String(item.label || ""),
+      hint: String(item.hint || ""),
+      images: Array.isArray(item.images)
+        ? item.images.map((img) => {
+            const name = String(img?.name || "");
+            return {
+              name,
+              image: String(img?.image || ""),
+              slug: String(img?.slug || slugifyServiceName(name)),
+              description: String(img?.description || ""),
+            };
+          })
+        : [],
+    }));
+    return mergeServiceGalleries(fallback, normalized);
+  } catch {
+    return fallback;
+  }
 }
 
 function buildPhones(phone1: string, phone2: string, phone3: string, whatsappNumber: string): SitePhone[] {

@@ -21,8 +21,8 @@ function normalizeMime(raw: string | null | undefined, fileName = "") {
 
 function resolveFolder(folderRaw: string) {
   return folderRaw === "team" || folderRaw === "site" || folderRaw === "products"
-    ? `786-laptops/${folderRaw}`
-    : "786-laptops/products";
+    ? `tech-master/${folderRaw}`
+    : "tech-master/products";
 }
 
 export async function POST(request: Request) {

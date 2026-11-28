@@ -21,7 +21,7 @@ export function configureCloudinary() {
   return cloudinary;
 }
 
-export async function uploadImageBuffer(buffer: Buffer, folder = "786-laptops") {
+export async function uploadImageBuffer(buffer: Buffer, folder = "tech-master") {
   const client = configureCloudinary();
 
   return new Promise<{ url: string; publicId: string }>((resolve, reject) => {

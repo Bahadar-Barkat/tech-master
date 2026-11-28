@@ -36,6 +36,10 @@ pnpm-debug.log*
 .env*.local
 .admin-temp-pass.txt
 
+# local source dumps / temp favicon renders (site uses public/images/tech-master)
+/iamges/
+/public/_tm_fav*.png
+
 # uploaded product images (keep folder)
 /public/uploads/*
 !/public/uploads/.gitkeep

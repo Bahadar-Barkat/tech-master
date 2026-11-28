@@ -293,7 +293,7 @@ export function AdminSettingsPanel() {
           hint="Homepage top banner text only (not images)."
         >
           {field("heroEyebrow", "Small top line (eyebrow)")}
-          {field("heroTitle", "Main title (under 786)")}
+          {field("heroTitle", "Main title (under Tech Master)")}
           {field("heroSubtitle", "Short description under title", true)}
           <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, MapPin, Phone, Wrench } from "lucide-react";
-import { CategoryRail } from "@/components/home/category-rail";
-import { ImageGallery } from "@/components/home/image-gallery";
+import { ArrowRight, BadgeCheck, MapPin, MessageCircle, Phone, Wrench } from "lucide-react";
+import { HomeCategoryMarquee } from "@/components/home/home-category-marquee";
+import { HomeProductMarquee } from "@/components/home/home-product-marquee";
+import { HomeServicesMarquee } from "@/components/home/home-services-marquee";
+import { HeroTypewriter } from "@/components/home/hero-typewriter";
 import { TeamShowcase } from "@/components/home/team-showcase";
 import { OwnerIntroVideo } from "@/components/home/owner-intro-video";
-import { TelevisionRange } from "@/components/home/television-range";
 import { StoreMap } from "@/components/contact/store-map";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section";
@@ -24,69 +25,64 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Brand-first hero — text + mosaic centered for desktop first viewport */}
-      <section className="bg-hero text-on-image">
-        <div className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-[1440px] items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-16">
-          <div className="max-w-xl">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-md bg-accent-gold px-3 py-1.5 text-[11px] font-extrabold tracking-[0.14em] text-footer sm:text-xs">
+      {/* Full-bleed hero — sharp photo + clean black scrim (no pink wash) */}
+      <section className="relative isolate min-h-[calc(100svh-7rem)] overflow-hidden text-white">
+        <Image
+          src="/images/tech-master/hero-bg.jpg"
+          alt="Tech Master professional laptop repair lab"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+
+        <div className="relative mx-auto flex min-h-[calc(100svh-7rem)] max-w-[1440px] items-end px-4 py-12 sm:items-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-[11px] font-extrabold tracking-[0.18em] text-white/80 sm:text-xs">
               {site.heroEyebrow}
             </p>
-            <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-              <span className="block text-accent-gold">786</span>
-              <span className="block">{site.heroTitle}</span>
+            <h1 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl">
+              <span className="block text-primary">Tech Master</span>
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-on-image-muted sm:mt-6 sm:text-lg sm:leading-8">
+            <HeroTypewriter className="mt-4 min-h-[1.4em] font-display text-xl font-semibold leading-snug text-white sm:mt-5 sm:text-2xl lg:text-3xl" />
+            <p className="mt-4 max-w-lg text-base leading-7 text-white/85 sm:mt-5 sm:text-lg sm:leading-8">
               {site.heroSubtitle}
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="w-full bg-accent-gold text-footer hover:bg-accent-gold/90 sm:w-auto"
-              >
-                <Link href="/shop">
-                  Browse the shop
+            <p className="mt-5 inline-flex rounded-md bg-primary px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white sm:text-[11px]">
+              FREE CONSULTATION · HOME SERVICE AVAILABLE
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row">
+              <Button asChild size="lg" className="w-full bg-primary text-white hover:bg-primary/90 sm:w-auto">
+                <Link href="/services?cat=laptop">
+                  <Wrench />
+                  View services
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="contact" className="w-full sm:w-auto">
-                <Link href="/contact">Contact us</Link>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="w-full border-white bg-transparent text-white hover:bg-white hover:text-black sm:w-auto"
+              >
+                <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                  <MessageCircle />
+                  WhatsApp
+                </a>
               </Button>
             </div>
-            <p className="mt-6 flex items-start gap-2 text-sm text-on-image/75">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-accent-gold" />
+            <p className="mt-6 flex items-start gap-2 text-sm text-white/80">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>{site.address}</span>
             </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:gap-4">
-            {site.heroTiles.map((tile) => (
-              <div
-                key={tile.label}
-                className={`relative overflow-hidden rounded-2xl border border-on-image/15 bg-footer/50 ${
-                  tile.wide ? "col-span-2 aspect-[16/10] sm:aspect-[2/1]" : "aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={tile.src}
-                  alt={tile.alt}
-                  fill
-                  priority={tile.wide}
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  className="object-contain p-2 sm:p-3"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-footer/85 to-transparent" />
-                <span className="absolute bottom-3 left-3 font-display text-sm font-bold text-on-image">
-                  {tile.label}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Trust strip from shop card */}
-      <section className="border-b border-border bg-accent-gold-soft">
+      <section className="border-b border-border bg-white">
         <div className="mx-auto grid max-w-[1440px] gap-4 px-3 py-6 sm:grid-cols-3 sm:gap-6 sm:px-4 sm:py-8 lg:px-8">
           {site.highlights.map((item) => (
             <div key={item} className="flex items-start gap-3">
@@ -97,113 +93,103 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+      {/* Home = moving teaser; /services = full tabbed portfolio */}
+      <section className="overflow-hidden py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <SectionHeading
-            eyebrow="Shop departments"
-            title="What do you need today?"
-            copy="Browse a department, then contact the shop for live stock and prices."
+            eyebrow="Moving service reel"
+            title="What we fix — swipe the flow"
+            copy="Cards keep moving on the home page. Open any card (or All services) for the full tabbed repair portfolio."
           />
-          <CategoryRail />
+        </div>
+        <div className="mt-2 sm:mt-4">
+          <HomeServicesMarquee />
         </div>
       </section>
 
-      <section id="laptops" className="scroll-mt-24 border-y border-border bg-card py-12 sm:py-16 lg:py-20">
+      <section className="overflow-hidden border-y border-border bg-card py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <SectionHeading
-            eyebrow="Laptops"
-            title="New & used laptops"
-            copy="Work, study and everyday models. Admin-managed catalog — ask for current specs and pricing."
+            eyebrow="Departments on the move"
+            title="Shop lanes — opposite direction"
+            copy="Quick jumps into laptops, PCs, parts and more. Full stock grids live on each department page."
           />
-          <ImageGallery items={toGalleryItems(laptops)} cta="Call about laptops" />
+        </div>
+        <div className="mt-2 sm:mt-4">
+          <HomeCategoryMarquee />
         </div>
       </section>
 
-      <div id="displays" className="scroll-mt-24">
-        <TelevisionRange />
-      </div>
+      <section id="laptops" className="scroll-mt-24 overflow-hidden py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+          <SectionHeading
+            eyebrow="Laptops · home preview"
+            title="Laptop highlights in motion"
+            copy="A moving teaser only — open the Laptops page for the full catalog grid, prices and stock."
+          />
+          <HomeProductMarquee
+            items={toGalleryItems(laptops)}
+            href="/laptops"
+            ctaLabel="Open full laptop catalog"
+            direction="left"
+            duration={46}
+          />
+        </div>
+      </section>
 
       <section
         id="computers"
-        className="scroll-mt-24 border-y border-border bg-footer py-12 text-footer-foreground sm:py-16 lg:py-20"
+        className="scroll-mt-24 overflow-hidden border-y border-border bg-footer py-12 text-footer-foreground sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <SectionHeading
-            eyebrow="Desktop PCs"
-            title="Desktop computers & systems"
-            copy="Complete desktop setups, towers and office systems."
+            dark
+            eyebrow="Desktops · home preview"
+            title="PC builds drifting the other way"
+            copy="Home shows motion. The Computers page shows every system in a clear catalog grid."
           />
-          <ImageGallery items={toGalleryItems(computers)} dark cta="Call about desktops" />
+          <HomeProductMarquee
+            items={toGalleryItems(computers)}
+            href="/computers"
+            ctaLabel="Open full PC catalog"
+            direction="right"
+            dark
+            duration={50}
+          />
         </div>
       </section>
 
-      <section id="accessories" className="scroll-mt-24 py-12 sm:py-16 lg:py-20">
+      <section id="accessories" className="scroll-mt-24 overflow-hidden py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <SectionHeading
-            eyebrow="Accessories"
-            title="Keyboards, mice & everyday essentials"
-            copy="Input devices, audio, cables and useful add-ons for any setup."
+            eyebrow="Accessories · home preview"
+            title="Essentials sliding past"
+            copy="Peek here, shop the full accessory list on its own page."
           />
-          <ImageGallery items={toGalleryItems(accessories)} cta="Call about accessories" />
+          <HomeProductMarquee
+            items={toGalleryItems(accessories)}
+            href="/accessories"
+            ctaLabel="Open accessories catalog"
+            direction="left"
+            duration={38}
+          />
         </div>
       </section>
 
-      <section id="spare-parts" className="scroll-mt-24 border-y border-border bg-muted/50 py-12 sm:py-16 lg:py-20">
+      <section id="spare-parts" className="scroll-mt-24 overflow-hidden border-y border-border bg-muted/50 py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
           <SectionHeading
-            eyebrow="Spare parts"
-            title="Parts for repairs and upgrades"
-            copy="RAM, storage, boards and laptop parts. Ask about compatibility before you buy."
+            eyebrow="Spare parts · home preview"
+            title="Parts reel — reverse scroll"
+            copy="Home keeps it moving. Spare Parts page is the full inventory grid."
           />
-          <ImageGallery items={toGalleryItems(spareParts)} cta="Call about spare parts" />
-        </div>
-      </section>
-
-      <section className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-          <SectionHeading
-            eyebrow="Repair · Windows · Software"
-            title="Not only sales — full shop services"
-            copy="Hardware repair, Windows installation, drivers and software setup. Guaranteed work with satisfaction focus."
+          <HomeProductMarquee
+            items={toGalleryItems(spareParts)}
+            href="/spare-parts"
+            ctaLabel="Open spare parts catalog"
+            direction="right"
+            duration={52}
           />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
-            {site.serviceCards.map((item) => (
-              <Link
-                key={`${item.title}-${item.image}`}
-                href={item.href}
-                className="product-card group overflow-hidden rounded-2xl border border-border bg-card"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
-                    unoptimized={item.image.includes("res.cloudinary.com")}
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-display text-base font-bold sm:text-lg">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{item.copy}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                    Ask about this →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild>
-              <Link href="/services">
-                <Wrench />
-                Open all services
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/contact">Contact us</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
@@ -212,7 +198,7 @@ export default async function HomePage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Visit the shop</p>
             <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-              Find {site.name} in Khanewal.
+              Find {site.name} in PWD Islamabad.
             </h2>
             <p className="mt-4 leading-7 text-muted-foreground">{site.address}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -240,25 +226,26 @@ export default async function HomePage() {
       <section className="bg-contact py-12 text-footer-foreground sm:py-16">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-3 sm:px-4 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-gold">
-              Ready to buy or repair?
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+              Hardware or software issue?
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-              Visit or contact {site.name} today.
+              Call or WhatsApp {site.name} today.
             </h2>
           </div>
           <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
-            <Button
-              asChild
-              size="lg"
-              className="w-full bg-accent-gold text-footer hover:bg-accent-gold/90 md:w-auto"
-            >
+            <Button asChild size="lg" className="w-full bg-primary text-white hover:bg-primary/90 md:w-auto">
               <a href={site.phoneHref}>
                 <Phone />
                 Call
               </a>
             </Button>
-            <Button asChild size="lg" variant="contact" className="w-full md:w-auto">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full border-white bg-transparent text-white hover:bg-white hover:text-black md:w-auto"
+            >
               <Link href="/contact">Contact</Link>
             </Button>
           </div>

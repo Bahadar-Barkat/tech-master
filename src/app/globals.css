@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
-  --font-display: var(--font-outfit), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-dm-sans), "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-display: var(--font-outfit), Saira, ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -44,42 +44,41 @@
   --color-footer-foreground: var(--footer-foreground);
 }
 
-/* Shop-card palette: cool white + deep navy + cyan + yellow gold
-   Distinct from Zeeshan's warm cream + orange theme. */
+/* Clean 2-color system: white surfaces + solid brand red (no pink tint wash). */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.008 230);
-  --foreground: oklch(0.22 0.05 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 255);
-  --primary: oklch(0.32 0.09 255);
-  --primary-foreground: oklch(0.99 0.01 95);
-  --secondary: oklch(0.94 0.02 230);
-  --secondary-foreground: oklch(0.28 0.06 255);
-  --muted: oklch(0.95 0.015 230);
-  --muted-foreground: oklch(0.48 0.03 250);
-  --accent: oklch(0.93 0.04 95);
-  --accent-foreground: oklch(0.28 0.06 255);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.02 240);
-  --input: oklch(0.88 0.02 240);
-  --ring: oklch(0.72 0.14 85);
-  --accent-blue: oklch(0.42 0.12 255);
-  --accent-sky: oklch(0.72 0.12 220);
-  --accent-sky-soft: oklch(0.95 0.03 220);
-  --accent-purple: oklch(0.45 0.1 280);
-  --accent-green: oklch(0.52 0.12 155);
-  --accent-green-soft: oklch(0.95 0.03 155);
-  --accent-gold: oklch(0.82 0.16 90);
-  --accent-gold-soft: oklch(0.95 0.06 95);
-  --accent-cyan: oklch(0.72 0.12 210);
-  --on-image: oklch(0.99 0 0);
-  --on-image-muted: oklch(0.9 0.02 230);
-  --footer: oklch(0.22 0.06 255);
-  --footer-foreground: oklch(0.97 0.01 230);
+  --radius: 0.65rem;
+  --background: #ffffff;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #c81e3a;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #141414;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --accent: #f5f5f5;
+  --accent-foreground: #141414;
+  --destructive: #c81e3a;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #c81e3a;
+  --accent-blue: #141414;
+  --accent-sky: #666666;
+  --accent-sky-soft: #f5f5f5;
+  --accent-purple: #141414;
+  --accent-green: #141414;
+  --accent-green-soft: #f5f5f5;
+  --accent-gold: #c81e3a;
+  --accent-gold-soft: #f5f5f5;
+  --accent-cyan: #c81e3a;
+  --on-image: #ffffff;
+  --on-image-muted: #e8e8e8;
+  --footer: #141414;
+  --footer-foreground: #ffffff;
 }
 
 @layer base {
@@ -106,7 +105,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--accent-gold) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 28%, white);
   }
 }
 
@@ -127,43 +126,33 @@
 }
 
 @utility nav-link {
-  position: relative;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   line-height: 1rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted-foreground);
-  transition: color 180ms ease;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
   &:hover {
-    color: var(--foreground);
+    color: var(--primary);
+    background: #f5f5f5;
   }
   &[data-active="true"] {
-    color: var(--foreground);
-  }
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 100%;
-    bottom: -0.55rem;
-    height: 3px;
-    background: var(--accent-gold);
-    transition: right 180ms ease;
-  }
-  &:hover::after,
-  &[data-active="true"]::after {
-    right: 0;
+    color: #ffffff;
+    background: var(--primary);
   }
 }
 
 @utility bg-hero {
-  background:
-    radial-gradient(ellipse 70% 55% at 90% 10%, color-mix(in oklab, var(--accent-cyan) 18%, transparent), transparent 55%),
-    radial-gradient(ellipse 45% 40% at 5% 90%, color-mix(in oklab, var(--accent-gold) 16%, transparent), transparent 50%),
-    linear-gradient(160deg, var(--footer) 0%, oklch(0.28 0.08 250) 55%, oklch(0.34 0.07 230) 100%);
+  background: #141414;
 }
 
 @utility bg-contact {
-  background: linear-gradient(125deg, var(--footer) 0%, oklch(0.3 0.07 240) 100%);
+  background: #141414;
 }
 
 @utility shadow-brand {
@@ -237,6 +226,46 @@
   border-left: 4px solid var(--accent-green);
 }
 
+/* Home marquee rails — seamless LTR / RTL loops */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility animate-marquee-left {
+  animation-name: marquee-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@utility animate-marquee-right {
+  animation-name: marquee-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -244,4 +273,18 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow-x: auto;
+  }
 }
+

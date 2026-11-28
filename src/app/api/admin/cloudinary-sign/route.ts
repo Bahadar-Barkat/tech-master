@@ -12,8 +12,8 @@ export async function POST(request: Request) {
     const resourceType = body.resourceType === "video" ? "video" : "image";
     const folder =
       kind === "team" || kind === "site" || kind === "products" || kind === "intro"
-        ? `786-laptops/${kind === "intro" ? "site" : kind}`
-        : "786-laptops/site";
+        ? `tech-master/${kind === "intro" ? "site" : kind}`
+        : "tech-master/site";
 
     const signed = createCloudinaryUploadSignature({ folder, resourceType });
     return NextResponse.json(signed);

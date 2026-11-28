@@ -41,7 +41,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const session = request.cookies.get("laptops786_admin_session")?.value;
+  const session = request.cookies.get("techmaster_admin_session")?.value;
   if (!session) {
     if (isAdminApi) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

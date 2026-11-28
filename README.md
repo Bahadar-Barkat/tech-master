@@ -1,12 +1,12 @@
-# 786 Laptop House
+# Tech Master
 
-Website for **786 Laptop House** (domain: 786laptops), matching the shop card branding.
+Website for **Tech Master** — laptop, mobile and PC hardware & software repair (PWD Islamabad).
 
-**Address:** Block No. 8, Computer Market, Khanewal
+**Address:** Shop 240, Mobile Market, PWD Sector C, Islamabad, 04403
 
-**Phone:** 0313-6109002 · 0317-6468109 (WhatsApp) · 0301-0786567
+**Phone / WhatsApp:** 0311-7101110
 
-**Products and services:** Desktop computers, laptops (new & used), LED TVs (32, 40, 55 and 85 inches), accessories, spare parts and guaranteed repair services.
+**Services:** Laptop repair, mobile repair, motherboard / PC work, Windows install, software & drivers, accessories and spare parts.
 
 ## Stack
 
@@ -34,19 +34,20 @@ npm start
 
 ## Admin
 
-Product images, names, prices, quantities and categories are managed from `/admin` (upload via Cloudinary). Public catalog pages pull live admin products with static gallery fallbacks.
+Product images, names, prices, quantities, team and store settings are managed from `/admin` (upload via Cloudinary). Public catalog pages pull live admin products with static gallery fallbacks.
 
 ## Pages
 
 | Route | Page |
 | --- | --- |
-| `/` | Home and featured categories |
+| `/` | Home — repair-led hero & services |
+| `/services` | Hardware & software services |
 | `/shop` | All product categories |
 | `/computers` | Desktop computers |
 | `/laptops` | Laptops |
-| `/displays` | LED TVs |
-| `/accessories` | Computer accessories |
-| `/spare-parts` | Components and spare parts |
-| `/services` | Repair and setup services |
-| `/about` | About 786 Laptop House |
+| `/displays` | Displays |
+| `/accessories` | Accessories |
+| `/spare-parts` | Spare parts |
+| `/about` | About Tech Master |
 | `/contact` | Contact and store location |
+| `/admin` | Admin dashboard |
