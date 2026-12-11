@@ -100,18 +100,145 @@ async function main() {
 
   await sql`CREATE INDEX IF NOT EXISTS "Product_category_sortOrder_idx" ON "Product"("category", "sortOrder")`;
 
-  // Login credentials live in DB only; change later from /admin → Account.
+  await sql`
+    CREATE TABLE IF NOT EXISTS "TeamMember" (
+      "id" TEXT PRIMARY KEY,
+      "name" TEXT NOT NULL,
+      "role" TEXT NOT NULL DEFAULT '',
+      "image" TEXT NOT NULL,
+      "isOwner" BOOLEAN NOT NULL DEFAULT false,
+      "sortOrder" INTEGER NOT NULL DEFAULT 0,
+      "active" BOOLEAN NOT NULL DEFAULT true
+    );
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS "TeamMember_sortOrder_idx" ON "TeamMember"("sortOrder")`;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS "SiteSettings" (
+      "id" TEXT PRIMARY KEY DEFAULT 'default',
+      "name" TEXT NOT NULL DEFAULT 'Tech Master',
+      "shortName" TEXT NOT NULL DEFAULT 'TechMaster',
+      "tagline" TEXT NOT NULL DEFAULT '',
+      "description" TEXT NOT NULL DEFAULT '',
+      "phone1" TEXT NOT NULL DEFAULT '',
+      "phone2" TEXT NOT NULL DEFAULT '',
+      "phone3" TEXT NOT NULL DEFAULT '',
+      "whatsappNumber" TEXT NOT NULL DEFAULT '',
+      "address" TEXT NOT NULL DEFAULT '',
+      "mapsHref" TEXT NOT NULL DEFAULT '',
+      "directionsHref" TEXT NOT NULL DEFAULT '',
+      "mapsEmbedSrc" TEXT NOT NULL DEFAULT '',
+      "heroEyebrow" TEXT NOT NULL DEFAULT '',
+      "heroTitle" TEXT NOT NULL DEFAULT '',
+      "heroSubtitle" TEXT NOT NULL DEFAULT '',
+      "highlight1" TEXT NOT NULL DEFAULT '',
+      "highlight2" TEXT NOT NULL DEFAULT '',
+      "highlight3" TEXT NOT NULL DEFAULT '',
+      "serviceCards" TEXT NOT NULL DEFAULT '[]',
+      "heroTiles" TEXT NOT NULL DEFAULT '[]',
+      "categoryCards" TEXT NOT NULL DEFAULT '[]',
+      "serviceGalleries" TEXT NOT NULL DEFAULT '[]',
+      "ownerIntroVideoUrl" TEXT NOT NULL DEFAULT '',
+      "ownerIntroTitle" TEXT NOT NULL DEFAULT '',
+      "ownerIntroSubtitle" TEXT NOT NULL DEFAULT ''
+    );
+  `;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "shortName" TEXT NOT NULL DEFAULT 'TechMaster'`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "serviceGalleries" TEXT NOT NULL DEFAULT '[]'`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroVideoUrl" TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroTitle" TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE "SiteSettings" ADD COLUMN IF NOT EXISTS "ownerIntroSubtitle" TEXT NOT NULL DEFAULT ''`;
+
+  // Tech Master storefront defaults (safe to re-run — fills blanks / upserts identity fields).
+  await sql`
+    INSERT INTO "SiteSettings" (
+      "id", "name", "shortName", "tagline", "description",
+      "phone1", "whatsappNumber", "address",
+      "mapsHref", "directionsHref", "mapsEmbedSrc",
+      "heroEyebrow", "heroTitle", "heroSubtitle",
+      "highlight1", "highlight2", "highlight3",
+      "ownerIntroTitle", "ownerIntroSubtitle"
+    ) VALUES (
+      'default',
+      'Tech Master',
+      'TechMaster',
+      'Laptop · Computers · Smartphone · Tablet · Fix',
+      'Tech Master — laptop, computer, phone/tablet and chip-level repair, plus networking and IT solutions. Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad.',
+      '0311-7101110',
+      '0311-7101110',
+      'Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad',
+      'https://www.google.com/maps/place/Tech+Master+laptop+Repairing+%7C+Mobile+Repairing/@33.567703,73.1384837,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfed9ac7dd0ffd:0x8563422099b1462a!8m2!3d33.567703!4d73.1384837!16s%2Fg%2F11ssf956pt?entry=ttu',
+      'https://www.google.com/maps/dir/?api=1&destination=33.567703,73.1384837',
+      'https://maps.google.com/maps?cid=9628855828732347946&hl=en&z=17&output=embed',
+      'TECH MASTER · SHOP #240 · PWD ISLAMABAD',
+      'Laptop, computer & phone repair you can trust',
+      'Chip-level repair, networking and IT solutions — Khizar Hayat at Shop #240 Basement, Mobile Market, Main PWD Double Road, Islamabad.',
+      'Laptop, computer, phone & tablet repair',
+      'Chip-level repair · networking · IT solutions',
+      'Shop #240 Basement Mobile Market · PWD Islamabad',
+      'A word from the owner',
+      'Short intro from Khizar Hayat — Tech Master repair lab in PWD Islamabad.'
+    )
+    ON CONFLICT ("id") DO UPDATE SET
+      "name" = EXCLUDED."name",
+      "shortName" = EXCLUDED."shortName",
+      "tagline" = EXCLUDED."tagline",
+      "description" = EXCLUDED."description",
+      "phone1" = CASE WHEN "SiteSettings"."phone1" = '' THEN EXCLUDED."phone1" ELSE "SiteSettings"."phone1" END,
+      "whatsappNumber" = CASE WHEN "SiteSettings"."whatsappNumber" = '' THEN EXCLUDED."whatsappNumber" ELSE "SiteSettings"."whatsappNumber" END,
+      "address" = CASE WHEN "SiteSettings"."address" = '' THEN EXCLUDED."address" ELSE "SiteSettings"."address" END,
+      "mapsHref" = CASE WHEN "SiteSettings"."mapsHref" = '' THEN EXCLUDED."mapsHref" ELSE "SiteSettings"."mapsHref" END,
+      "directionsHref" = CASE WHEN "SiteSettings"."directionsHref" = '' THEN EXCLUDED."directionsHref" ELSE "SiteSettings"."directionsHref" END,
+      "mapsEmbedSrc" = CASE WHEN "SiteSettings"."mapsEmbedSrc" = '' THEN EXCLUDED."mapsEmbedSrc" ELSE "SiteSettings"."mapsEmbedSrc" END,
+      "heroEyebrow" = CASE WHEN "SiteSettings"."heroEyebrow" = '' THEN EXCLUDED."heroEyebrow" ELSE "SiteSettings"."heroEyebrow" END,
+      "heroTitle" = CASE WHEN "SiteSettings"."heroTitle" = '' THEN EXCLUDED."heroTitle" ELSE "SiteSettings"."heroTitle" END,
+      "heroSubtitle" = CASE WHEN "SiteSettings"."heroSubtitle" = '' THEN EXCLUDED."heroSubtitle" ELSE "SiteSettings"."heroSubtitle" END,
+      "highlight1" = CASE WHEN "SiteSettings"."highlight1" = '' THEN EXCLUDED."highlight1" ELSE "SiteSettings"."highlight1" END,
+      "highlight2" = CASE WHEN "SiteSettings"."highlight2" = '' THEN EXCLUDED."highlight2" ELSE "SiteSettings"."highlight2" END,
+      "highlight3" = CASE WHEN "SiteSettings"."highlight3" = '' THEN EXCLUDED."highlight3" ELSE "SiteSettings"."highlight3" END,
+      "ownerIntroTitle" = CASE WHEN "SiteSettings"."ownerIntroTitle" = '' THEN EXCLUDED."ownerIntroTitle" ELSE "SiteSettings"."ownerIntroTitle" END,
+      "ownerIntroSubtitle" = CASE WHEN "SiteSettings"."ownerIntroSubtitle" = '' THEN EXCLUDED."ownerIntroSubtitle" ELSE "SiteSettings"."ownerIntroSubtitle" END
+  `;
+  console.log("SiteSettings ready (Tech Master).");
+
+  // Create default admin only if none exists — never wipe production credentials.
   const email = "admin@gmail.com";
   const password = "admin@123";
-  const passwordHash = await bcrypt.hash(password, 12);
-  const adminId = "admin_" + Date.now();
+  const existingAdmins = await sql`SELECT COUNT(*)::int AS count FROM "AdminUser"`;
+  const adminCount = Number(existingAdmins[0]?.count || 0);
+  if (adminCount === 0) {
+    const passwordHash = await bcrypt.hash(password, 12);
+    const adminId = "admin_" + Date.now();
+    await sql`
+      INSERT INTO "AdminUser" ("id", "email", "passwordHash", "createdAt", "updatedAt")
+      VALUES (${adminId}, ${email}, ${passwordHash}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    `;
+    console.log("Admin created:", email);
+  } else {
+    console.log("Skipped admin seed —", adminCount, "already exist.");
+  }
 
-  await sql`DELETE FROM "AdminUser"`;
-  await sql`
-    INSERT INTO "AdminUser" ("id", "email", "passwordHash", "createdAt", "updatedAt")
-    VALUES (${adminId}, ${email}, ${passwordHash}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-  `;
-  console.log("Admin saved in DB:", email);
+  const teamSeed = [
+    ["Khizar Hayat", "Owner · Tech Master", "/images/team/team-owner.jpg", true, 0],
+    ["Ali", "Laptop & Mobile Technician", "/images/team/team-tech-1.jpg", false, 1],
+    ["Hassan", "Customer Support", "/images/team/team-sales-1.jpg", false, 2],
+    ["Usman", "Hardware Specialist", "/images/team/team-repair-1.jpg", false, 3],
+  ];
+  const existingTeam = await sql`SELECT COUNT(*)::int AS count FROM "TeamMember"`;
+  const teamCount = Number(existingTeam[0]?.count || 0);
+  if (teamCount === 0) {
+    for (let i = 0; i < teamSeed.length; i++) {
+      const [name, role, image, isOwner, sortOrder] = teamSeed[i];
+      const id = "team_" + Date.now() + "_" + i;
+      await sql`
+        INSERT INTO "TeamMember" ("id", "name", "role", "image", "isOwner", "sortOrder", "active")
+        VALUES (${id}, ${name}, ${role}, ${image}, ${isOwner}, ${sortOrder}, true)
+      `;
+    }
+    console.log("Seeded", teamSeed.length, "team members.");
+  } else {
+    console.log("Skipped team seed —", teamCount, "already exist.");
+  }
 
   const existing = await sql`SELECT COUNT(*)::int AS count FROM "Product"`;
   const count = Number(existing[0]?.count || 0);

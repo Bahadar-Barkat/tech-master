@@ -57,8 +57,8 @@ try {
   await sql`
     CREATE TABLE IF NOT EXISTS "SiteSettings" (
       "id" TEXT PRIMARY KEY DEFAULT 'default',
-      "name" TEXT NOT NULL DEFAULT '786 Laptop House',
-      "shortName" TEXT NOT NULL DEFAULT '786Laptops',
+      "name" TEXT NOT NULL DEFAULT 'Tech Master',
+      "shortName" TEXT NOT NULL DEFAULT 'TechMaster',
       "tagline" TEXT NOT NULL DEFAULT '',
       "description" TEXT NOT NULL DEFAULT '',
       "phone1" TEXT NOT NULL DEFAULT '',

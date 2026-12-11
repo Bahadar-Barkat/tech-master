@@ -13,6 +13,9 @@ type SettingsForm = {
   phone3: string;
   whatsappNumber: string;
   address: string;
+  mapsHref: string;
+  directionsHref: string;
+  mapsEmbedSrc: string;
   heroEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -168,6 +171,9 @@ export function AdminSettingsPanel() {
           phone3: s.phone3 || "",
           whatsappNumber: s.whatsappNumber || "",
           address: s.address || "",
+          mapsHref: s.mapsHref || "",
+          directionsHref: s.directionsHref || "",
+          mapsEmbedSrc: s.mapsEmbedSrc || "",
           heroEyebrow: s.heroEyebrow || "",
           heroTitle: s.heroTitle || "",
           heroSubtitle: s.heroSubtitle || "",
@@ -278,7 +284,7 @@ export function AdminSettingsPanel() {
       <div>
         <h2 className="text-lg font-bold sm:text-xl">Settings</h2>
         <p className="mt-0.5 text-sm text-slate-500">
-          Each block is separate. Save website settings once after editing blocks 1–3. Login is
+          Each block is separate. Save website settings once after editing blocks 1–4. Login is
           saved separately.
         </p>
       </div>
@@ -324,6 +330,16 @@ export function AdminSettingsPanel() {
 
         <SettingsBlock
           step="3"
+          title="Google Maps links"
+          hint="Contact page map + Get directions buttons."
+        >
+          {field("mapsHref", "Google Maps place link")}
+          {field("directionsHref", "Directions link")}
+          {field("mapsEmbedSrc", "Map embed URL", true)}
+        </SettingsBlock>
+
+        <SettingsBlock
+          step="4"
           title="Owner intro video"
           hint="Homepage under team. Title/intro are fixed. Any ratio OK (16:9, 9:16, square). Max 5 min / 100MB. Thumbnail = Owner photo."
         >
@@ -384,7 +400,7 @@ export function AdminSettingsPanel() {
           disabled={savingSite || uploadingVideo}
           className="w-full rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60 sm:w-auto"
         >
-          {savingSite ? "Saving…" : "Save website settings (1–3)"}
+          {savingSite ? "Saving…" : "Save website settings (1–4)"}
         </button>
       </form>
 
@@ -394,7 +410,7 @@ export function AdminSettingsPanel() {
       >
         <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3">
           <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-800 text-sm font-bold text-white">
-            4
+            5
           </span>
           <div className="min-w-0">
             <h3 className="text-base font-bold sm:text-lg">Admin login</h3>
